@@ -1,0 +1,558 @@
+package com.crossthreads.bible.ui.reader
+
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.media.MediaPlayer
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
+import android.util.Log
+import androidx.compose.runtime.*
+import com.crossthreads.bible.data.model.BibleVerse
+import java.util.Locale
+
+enum class SleepTimerOption(val label: String, val minutes: Int?) {
+    OFF("Off", null),
+    FIFTEEN_MIN("15m", 15),
+    THIRTY_MIN("30m", 30),
+    FORTY_FIVE_MIN("45m", 45),
+    END_OF_CHAPTER("End of Ch.", null)
+}
+
+data class TtsVoiceOption(
+    val name: String,
+    val label: String,
+    val isOffline: Boolean,
+    val isHighQuality: Boolean = true,
+    val region: String = "OTHER",
+    val toneCategory: String = "Standard"
+)
+
+fun openSystemTtsSettings(context: Context) {
+    try {
+        val intent = Intent("com.android.settings.TTS_SETTINGS").apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        context.startActivity(intent)
+    } catch (e: Exception) {
+        try {
+            val fallbackIntent = Intent(Settings.ACTION_SETTINGS).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            context.startActivity(fallbackIntent)
+        } catch (_: Exception) {}
+    }
+}
+
+class BibleAudioController(private val context: Context) : TextToSpeech.OnInitListener {
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val audioPrefs: SharedPreferences =
+        context.getSharedPreferences("crossthreads_audio_prefs", Context.MODE_PRIVATE)
+
+    private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
+    private var mediaPlayer: MediaPlayer? = null
+
+    var isPlaying by mutableStateOf(false)
+        private set
+
+    var isPaused by mutableStateOf(false)
+        private set
+
+    var isRecordedAudio by mutableStateOf(false)
+        private set
+
+    var activeVerseNumber by mutableStateOf<Int?>(null)
+        private set
+
+    var speechRate by mutableFloatStateOf(audioPrefs.getFloat("speech_rate", 1.0f))
+        private set
+
+    var pitch by mutableFloatStateOf(audioPrefs.getFloat("pitch", 0.95f))
+        private set
+
+    var continuousPlayback by mutableStateOf(audioPrefs.getBoolean("continuous_playback", false))
+        private set
+
+    var sleepTimerOption by mutableStateOf(SleepTimerOption.OFF)
+        private set
+
+    var sleepTimerRemainingSeconds by mutableStateOf<Int?>(null)
+        private set
+
+    var availableVoices by mutableStateOf<List<TtsVoiceOption>>(emptyList())
+        private set
+
+    var selectedVoiceName by mutableStateOf<String?>(audioPrefs.getString("selected_voice_name", null))
+        private set
+
+    var favoriteVoiceNames by mutableStateOf<Set<String>>(audioPrefs.getStringSet("favorite_voice_names", emptySet()) ?: emptySet())
+        private set
+
+    var onRequestNextChapter: (() -> Unit)? = null
+
+    private var currentVerses: List<BibleVerse> = emptyList()
+    private var currentIndex: Int = 0
+    private var isTtsInitialized = false
+
+    private val timerRunnable = object : Runnable {
+        override fun run() {
+            if (isPlaying && !isPaused) {
+                val rem = sleepTimerRemainingSeconds
+                if (rem != null) {
+                    if (rem <= 1) {
+                        sleepTimerRemainingSeconds = 0
+                        stop()
+                        setSleepTimer(SleepTimerOption.OFF)
+                        return
+                    } else {
+                        sleepTimerRemainingSeconds = rem - 1
+                    }
+                }
+            }
+            mainHandler.postDelayed(this, 1000L)
+        }
+    }
+
+    init {
+        setupTtsProgressListener()
+        mainHandler.postDelayed(timerRunnable, 1000L)
+    }
+
+    override fun onInit(status: Int) {
+        if (status == TextToSpeech.SUCCESS) {
+            val result = tts?.setLanguage(Locale.US)
+            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                tts?.setLanguage(Locale.getDefault())
+            }
+            tts?.setPitch(pitch)
+            isTtsInitialized = true
+            loadAndApplyVoices()
+        }
+    }
+
+    private fun loadAndApplyVoices() {
+        val ttsInstance = tts ?: return
+        try {
+            val allVoices = ttsInstance.voices ?: emptySet()
+            val englishCandidateVoices = allVoices.filter { voice ->
+                val loc = voice.locale
+                loc != null && (loc.language.equals("en", ignoreCase = true) || loc == Locale.US || loc == Locale.ENGLISH)
+            }.sortedWith(
+                compareBy<Voice> { it.isNetworkConnectionRequired }
+                    .thenBy { it.name }
+            )
+
+            for (v in englishCandidateVoices) {
+                Log.d(
+                    "CrossThreadsTTS",
+                    "Voice: name=${v.name}, locale=${v.locale}, quality=${v.quality}, latency=${v.latency}, networkRequired=${v.isNetworkConnectionRequired}"
+                )
+            }
+
+            val regionCounters = mutableMapOf<String, Int>()
+
+            val voiceOptions = englishCandidateVoices.map { v ->
+                val isOffline = !v.isNetworkConnectionRequired
+                val country = v.locale?.country?.uppercase(Locale.US) ?: ""
+                val regionCategory = when (country) {
+                    "US", "USA" -> "US"
+                    "GB", "UK" -> "UK"
+                    "AU" -> "Australian"
+                    "IN" -> "Indian"
+                    else -> "Other"
+                }
+
+                val count = (regionCounters[regionCategory] ?: 0) + 1
+                regionCounters[regionCategory] = count
+
+                val label = "$regionCategory Voice $count"
+
+                val lowerName = v.name.lowercase(Locale.US)
+                val toneCategory = when {
+                    lowerName.contains("male") || lowerName.contains("lower") || lowerName.contains("deep") || lowerName.contains("low") -> "Deeper / Lower"
+                    lowerName.contains("female") || lowerName.contains("higher") || lowerName.contains("bright") || lowerName.contains("high") -> "Brighter / Higher"
+                    else -> "Standard"
+                }
+
+                TtsVoiceOption(
+                    name = v.name,
+                    label = label,
+                    isOffline = isOffline,
+                    isHighQuality = true,
+                    region = regionCategory,
+                    toneCategory = toneCategory
+                )
+            }
+
+            availableVoices = voiceOptions
+
+            val savedName = selectedVoiceName
+            if (!savedName.isNullOrEmpty()) {
+                val match = englishCandidateVoices.firstOrNull { it.name == savedName }
+                if (match != null) {
+                    ttsInstance.voice = match
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("CrossThreadsTTS", "Failed to load TTS voices", e)
+        }
+    }
+
+    fun updateContinuousPlayback(enabled: Boolean) {
+        continuousPlayback = enabled
+        audioPrefs.edit().putBoolean("continuous_playback", enabled).apply()
+    }
+
+    fun setSleepTimer(option: SleepTimerOption) {
+        sleepTimerOption = option
+        if (option.minutes != null) {
+            sleepTimerRemainingSeconds = option.minutes * 60
+        } else {
+            sleepTimerRemainingSeconds = null
+        }
+    }
+
+    fun formatRemainingTime(seconds: Int): String {
+        val m = seconds / 60
+        val s = seconds % 60
+        return String.format(Locale.US, "%d:%02d", m, s)
+    }
+
+    fun isFavoriteVoice(voiceName: String): Boolean {
+        return favoriteVoiceNames.contains(voiceName)
+    }
+
+    fun toggleFavoriteVoice(voiceName: String) {
+        val current = favoriteVoiceNames.toMutableSet()
+        if (current.contains(voiceName)) {
+            current.remove(voiceName)
+        } else {
+            current.add(voiceName)
+        }
+        favoriteVoiceNames = current
+        audioPrefs.edit().putStringSet("favorite_voice_names", current).apply()
+    }
+
+    fun selectVoice(voiceName: String) {
+        selectedVoiceName = voiceName
+        audioPrefs.edit().putString("selected_voice_name", voiceName).apply()
+
+        val ttsInstance = tts ?: return
+        try {
+            val matchingVoice = ttsInstance.voices?.firstOrNull { it.name == voiceName }
+            if (matchingVoice != null) {
+                ttsInstance.voice = matchingVoice
+                if (isPlaying && !isPaused && !isRecordedAudio && currentVerses.isNotEmpty()) {
+                    speakCurrentIndex()
+                } else if (!isPlaying && !isPaused) {
+                    previewVoice(voiceName)
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("CrossThreadsTTS", "Failed to set voice $voiceName", e)
+        }
+    }
+
+    fun previewVoice(
+        voiceName: String = selectedVoiceName ?: "",
+        sampleText: String = "In the beginning was the Word, and the Word was with God, and the Word was God."
+    ) {
+        val ttsInstance = tts ?: return
+        if (!isTtsInitialized) return
+
+        try {
+            if (voiceName.isNotEmpty()) {
+                val matchingVoice = ttsInstance.voices?.firstOrNull { it.name == voiceName }
+                if (matchingVoice != null) {
+                    ttsInstance.voice = matchingVoice
+                }
+            }
+            ttsInstance.setPitch(pitch)
+            ttsInstance.setSpeechRate(speechRate)
+            ttsInstance.speak(sampleText, TextToSpeech.QUEUE_FLUSH, null, "voice_preview")
+        } catch (e: Exception) {
+            Log.e("CrossThreadsTTS", "Failed to preview voice $voiceName", e)
+        }
+    }
+
+    fun updatePitch(value: Float) {
+        val clamped = value.coerceIn(0.75f, 1.20f)
+        pitch = clamped
+        audioPrefs.edit().putFloat("pitch", clamped).apply()
+        tts?.setPitch(clamped)
+        if (isPlaying && !isPaused && !isRecordedAudio && currentVerses.isNotEmpty()) {
+            speakCurrentIndex()
+        }
+    }
+
+    fun resetAudioDefaults() {
+        speechRate = 1.0f
+        audioPrefs.edit().putFloat("speech_rate", 1.0f).apply()
+        updatePitch(0.95f)
+        setSleepTimer(SleepTimerOption.OFF)
+        updateContinuousPlayback(false)
+        if (isPlaying && !isPaused && !isRecordedAudio && currentVerses.isNotEmpty()) {
+            speakCurrentIndex()
+        }
+    }
+
+    private fun handleChapterCompletion() {
+        if (sleepTimerOption == SleepTimerOption.END_OF_CHAPTER) {
+            stop()
+            setSleepTimer(SleepTimerOption.OFF)
+        } else if (continuousPlayback && onRequestNextChapter != null) {
+            mainHandler.post {
+                onRequestNextChapter?.invoke()
+            }
+        } else {
+            stop()
+        }
+    }
+
+    private fun setupTtsProgressListener() {
+        tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) {
+                if (utteranceId == "voice_preview") return
+                mainHandler.post {
+                    if (!isPaused && !isRecordedAudio) {
+                        isPlaying = true
+                    }
+                }
+            }
+
+            override fun onDone(utteranceId: String?) {
+                if (utteranceId == "voice_preview") return
+                mainHandler.postDelayed({
+                    if (isPlaying && !isPaused && !isRecordedAudio) {
+                        if (currentIndex + 1 in currentVerses.indices) {
+                            currentIndex++
+                            speakCurrentIndex()
+                        } else {
+                            handleChapterCompletion()
+                        }
+                    }
+                }, 200L)
+            }
+
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) {
+                if (utteranceId == "voice_preview") return
+                mainHandler.postDelayed({
+                    if (isPlaying && !isPaused && !isRecordedAudio && currentIndex + 1 in currentVerses.indices) {
+                        currentIndex++
+                        speakCurrentIndex()
+                    } else {
+                        handleChapterCompletion()
+                    }
+                }, 200L)
+            }
+        })
+    }
+
+    fun hasPreRecordedAudio(bookId: String, chapter: Int): Boolean {
+        val assetPath = "audio/${bookId.lowercase()}_$chapter.mp3"
+        return try {
+            val afd = context.assets.openFd(assetPath)
+            afd.close()
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    fun playChapter(
+        bookId: String,
+        chapter: Int,
+        verses: List<BibleVerse>,
+        startVerseIndex: Int = 0,
+        forceTts: Boolean = false
+    ) {
+        stop()
+
+        if (verses.isEmpty()) return
+        currentVerses = verses
+        currentIndex = startVerseIndex.coerceIn(0, verses.size - 1)
+
+        if (!forceTts && startVerseIndex == 0 && hasPreRecordedAudio(bookId, chapter)) {
+            playPreRecordedAudio(bookId, chapter)
+        } else {
+            isRecordedAudio = false
+            isPlaying = true
+            isPaused = false
+            speakCurrentIndex()
+        }
+    }
+
+    private fun playPreRecordedAudio(bookId: String, chapter: Int) {
+        val assetPath = "audio/${bookId.lowercase()}_$chapter.mp3"
+        try {
+            releaseMediaPlayer()
+            val afd = context.assets.openFd(assetPath)
+            val mp = MediaPlayer()
+            mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            afd.close()
+
+            mp.setOnCompletionListener {
+                mainHandler.post { handleChapterCompletion() }
+            }
+
+            mp.prepare()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                try {
+                    val params = mp.playbackParams
+                    params.speed = speechRate
+                    mp.playbackParams = params
+                } catch (_: Exception) {}
+            }
+
+            mp.start()
+            mediaPlayer = mp
+            isRecordedAudio = true
+            isPlaying = true
+            isPaused = false
+            activeVerseNumber = null
+        } catch (e: Exception) {
+            isRecordedAudio = false
+            isPlaying = true
+            isPaused = false
+            speakCurrentIndex()
+        }
+    }
+
+    private fun speakCurrentIndex() {
+        if (!isTtsInitialized || currentIndex !in currentVerses.indices) return
+        val verse = currentVerses[currentIndex]
+        activeVerseNumber = verse.verseNumber
+        isPlaying = true
+        isPaused = false
+
+        tts?.setPitch(pitch)
+        tts?.setSpeechRate(speechRate)
+        val utteranceId = "verse_${verse.verseNumber}"
+        tts?.speak(verse.text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+    }
+
+    fun pause() {
+        if (isPlaying) {
+            if (isRecordedAudio) {
+                try {
+                    mediaPlayer?.pause()
+                } catch (_: Exception) {}
+            } else {
+                tts?.stop()
+            }
+            isPaused = true
+            isPlaying = false
+        }
+    }
+
+    fun resume() {
+        if (isPaused) {
+            if (isRecordedAudio) {
+                try {
+                    mediaPlayer?.start()
+                    isPlaying = true
+                    isPaused = false
+                } catch (e: Exception) {
+                    stop()
+                }
+            } else if (currentVerses.isNotEmpty()) {
+                isPlaying = true
+                isPaused = false
+                speakCurrentIndex()
+            }
+        }
+    }
+
+    fun stop() {
+        releaseMediaPlayer()
+        if (tts != null) {
+            try {
+                tts?.stop()
+            } catch (_: Exception) {}
+        }
+        isPlaying = false
+        isPaused = false
+        isRecordedAudio = false
+        activeVerseNumber = null
+        currentVerses = emptyList()
+        currentIndex = 0
+    }
+
+    fun skipNext() {
+        if (!isRecordedAudio && currentVerses.isNotEmpty() && currentIndex + 1 in currentVerses.indices) {
+            currentIndex++
+            speakCurrentIndex()
+        }
+    }
+
+    fun skipPrevious() {
+        if (!isRecordedAudio && currentVerses.isNotEmpty() && currentIndex - 1 in currentVerses.indices) {
+            currentIndex--
+            speakCurrentIndex()
+        }
+    }
+
+    fun cycleSpeed() {
+        val nextRate = when (speechRate) {
+            0.85f -> 1.0f
+            1.0f -> 1.15f
+            1.25f -> 0.85f
+            else -> 0.85f
+        }
+        setSpeed(nextRate)
+    }
+
+    fun setSpeed(rate: Float) {
+        val clamped = rate.coerceIn(0.75f, 1.30f)
+        speechRate = clamped
+        audioPrefs.edit().putFloat("speech_rate", clamped).apply()
+        if (isRecordedAudio) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && mediaPlayer?.isPlaying == true) {
+                try {
+                    val params = mediaPlayer!!.playbackParams
+                    params.speed = speechRate
+                    mediaPlayer!!.playbackParams = params
+                } catch (_: Exception) {}
+            }
+        } else if (isPlaying && !isPaused && currentVerses.isNotEmpty()) {
+            speakCurrentIndex()
+        }
+    }
+
+    private fun releaseMediaPlayer() {
+        mediaPlayer?.let { mp ->
+            try {
+                if (mp.isPlaying) {
+                    mp.stop()
+                }
+                mp.release()
+            } catch (_: Exception) {}
+        }
+        mediaPlayer = null
+    }
+
+    fun shutdown() {
+        mainHandler.removeCallbacksAndMessages(null)
+        stop()
+        tts?.shutdown()
+        tts = null
+    }
+}
+
+@Composable
+fun rememberBibleAudioController(context: Context): BibleAudioController {
+    val controller = remember(context) { BibleAudioController(context) }
+    DisposableEffect(controller) {
+        onDispose {
+            controller.shutdown()
+        }
+    }
+    return controller
+}
