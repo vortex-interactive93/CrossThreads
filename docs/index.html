@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
     <title>CrossThreads — Offline Study Bible with Scripture Intersections</title>
     <meta name="description" content="CrossThreads is a clean, distraction-free offline Study Bible Android app featuring the full 66-book BSB, 344,000+ cross-reference intersections, Study Trail breadcrumbs, multi-color highlights, custom narration, and offline reading plans.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,14 +12,15 @@
 
     <style>
         :root {
+            color-scheme: dark;
             --bg-dark: #0B101E;
             --bg-surface: #131B2E;
             --bg-card: #1C273E;
             --border-gold: #D4AF37;
-            --border-muted: rgba(212, 175, 55, 0.25);
+            --border-muted: rgba(212, 175, 55, 0.35);
             --gold-light: #F3E5AB;
-            --text-primary: #F8FAFC;
-            --text-secondary: #94A3B8;
+            --text-primary: #F5F2EB;
+            --text-secondary: #D8D4CC;
             --accent-sage: #7F9A65;
             --accent-sapphire: #5A82A6;
             --accent-rose: #A85865;
@@ -31,7 +33,8 @@
             padding: 0;
         }
 
-        html {
+        html, body {
+            color-scheme: dark;
             scroll-behavior: smooth;
         }
 
@@ -39,10 +42,10 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-dark);
             color: var(--text-primary);
-            line-height: 1.6;
+            line-height: 1.65;
             overflow-x: hidden;
             background-image:
-                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 60%),
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 60%),
                 radial-gradient(circle at 90% 40%, rgba(90, 130, 166, 0.08) 0%, transparent 50%),
                 radial-gradient(circle at 10% 80%, rgba(127, 154, 101, 0.08) 0%, transparent 50%);
         }
@@ -58,7 +61,7 @@
             position: sticky;
             top: 20px;
             z-index: 1000;
-            background: rgba(19, 27, 46, 0.88);
+            background: rgba(19, 27, 46, 0.92);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-muted);
@@ -122,22 +125,26 @@
         }
 
         .btn-gold {
-            background: linear-gradient(135deg, var(--border-gold), #B59021);
-            color: var(--bg-dark);
-            font-weight: 700;
+            background: linear-gradient(135deg, #D4AF37 0%, #C9A227 100%);
+            color: #0B101E;
+            font-weight: 800;
             padding: 10px 22px;
             border-radius: 30px;
             text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            letter-spacing: 0.3px;
         }
 
-        .btn-gold:hover {
+        .btn-gold:hover, .btn-gold:focus {
+            background: linear-gradient(135deg, #E5BE3B 0%, #D4AF37 100%);
+            color: #05070B;
             transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+            box-shadow: 0 6px 28px rgba(212, 175, 55, 0.55);
         }
 
         /* Hero Section */
@@ -151,7 +158,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(212, 175, 55, 0.12);
+            background: rgba(212, 175, 55, 0.14);
             border: 1px solid var(--border-muted);
             border-radius: 30px;
             padding: 6px 16px;
@@ -178,6 +185,7 @@
             max-width: 760px;
             margin: 0 auto 36px auto;
             font-weight: 400;
+            line-height: 1.65;
         }
 
         .hero-cta-group {
@@ -224,7 +232,7 @@
             font-family: 'Lora', serif;
             font-size: 18px;
             line-height: 1.8;
-            color: #E2E8F0;
+            color: var(--text-primary);
         }
 
         .verse-num {
@@ -277,6 +285,7 @@
             text-align: center;
             color: var(--text-secondary);
             font-size: 16px;
+            line-height: 1.65;
             max-width: 600px;
             margin: 0 auto 50px auto;
         }
@@ -318,7 +327,7 @@
         .feature-desc {
             color: var(--text-secondary);
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         /* Reading Plans Section */
@@ -342,19 +351,151 @@
             margin-bottom: 12px;
         }
 
-        /* Footer */
+        /* Footer & Scroll to Top Button */
         .footer {
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 50px 0 30px 0;
+            padding: 50px 0 90px 0;
             text-align: center;
             color: var(--text-secondary);
             font-size: 14px;
+            position: relative;
         }
 
-        @media (max-width: 768px) {
-            .hero-title { font-size: 38px; }
-            .plans-card { grid-template-columns: 1fr; }
-            .navbar { flex-direction: column; gap: 16px; border-radius: 24px; }
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 32px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(19, 27, 46, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-gold);
+            color: var(--border-gold);
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.25s ease, bottom 0.25s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.25);
+            z-index: 900;
+        }
+
+        #scrollTopBtn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #scrollTopBtn:hover {
+            background: var(--border-gold);
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Responsive Mobile Styles */
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+                padding: 12px 18px;
+                border-radius: 20px;
+                margin: 12px auto 28px auto;
+            }
+
+            .nav-links {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-section {
+                padding: 30px 0 50px 0;
+            }
+
+            .hero-title {
+                font-size: 32px;
+                line-height: 1.2;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+                line-height: 1.65;
+                margin-bottom: 28px;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .btn-gold, .btn-outline {
+                justify-content: center;
+                text-align: center;
+                width: 100%;
+            }
+
+            .preview-frame {
+                padding: 14px;
+                border-radius: 18px;
+            }
+
+            .preview-scripture-box {
+                padding: 18px;
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .section-subtitle {
+                font-size: 15px;
+                line-height: 1.65;
+                margin-bottom: 32px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                margin-bottom: 50px;
+            }
+
+            .feature-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .plans-card {
+                grid-template-columns: 1fr;
+                padding: 24px;
+                gap: 24px;
+                border-radius: 18px;
+                margin-bottom: 50px;
+            }
+
+            .footer {
+                padding: 32px 0 100px 0;
+            }
+
+            #scrollTopBtn {
+                bottom: 24px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
         }
     </style>
 </head>
@@ -486,7 +627,7 @@
         <h2 class="section-title">Download CrossThreads</h2>
         <p class="section-subtitle">100% Free, Private, and Offline. No Ads, No Tracking, No Cloud Required.</p>
 
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: 20.dp; padding: 40px; max-width: 600px; margin: 0 auto;">
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: 20px; padding: 40px; max-width: 600px; margin: 0 auto;">
             <p style="font-size: 16px; margin-bottom: 20px;">Current Version: <strong>1.0.0 (Release)</strong></p>
             <a href="#" class="btn-gold" style="font-size: 18px; padding: 14px 32px;">
                 <span>Download Android APK / Bundle</span>
@@ -504,6 +645,36 @@
             <p style="font-size: 12px; margin-top: 8px; color: #64748B;">Soli Deo Gloria</p>
         </div>
     </footer>
+
+    <!-- Floating Scroll to Top Button -->
+    <button id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+
+    <script>
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY || document.documentElement.scrollTop;
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+            if (scrolled > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+
+            // Dynamically lift button clear of Soli Deo Gloria footer text when near page end
+            const distanceToBottom = totalHeight - scrolled;
+            const baseBottom = window.innerWidth <= 640 ? 24 : 32;
+            if (distanceToBottom < 140) {
+                scrollTopBtn.style.bottom = (140 - distanceToBottom + baseBottom) + 'px';
+            } else {
+                scrollTopBtn.style.bottom = baseBottom + 'px';
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 
 </body>
 </html>
