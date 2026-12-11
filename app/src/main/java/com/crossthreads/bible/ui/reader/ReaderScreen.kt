@@ -67,10 +67,12 @@ fun ReaderScreen(
     targetVerseNumber: Int? = null,
     currentTheme: ThemeMode,
     currentFontSizeSp: Float,
+    wordsOfChristEnabled: Boolean = true,
     studyTrail: List<TrailStop> = emptyList(),
     onChapterChanged: (String, Int, Int?) -> Unit,
     onThemeChanged: (ThemeMode) -> Unit,
     onFontSizeChanged: (Float) -> Unit,
+    onWordsOfChristToggle: (Boolean) -> Unit = {},
     onClearTargetVerse: () -> Unit = {},
     onAddTrailIntersection: (BibleVerse, String, Int, Int, String) -> Unit = { _, _, _, _, _ -> },
     onSelectTrailStop: (Int, TrailStop) -> Unit = { _, _ -> },
@@ -311,6 +313,8 @@ fun ReaderScreen(
                             currentBook = currentBook,
                             currentBookId = currentBookId,
                             currentChapter = currentChapter,
+                            currentTheme = currentTheme,
+                            wordsOfChristEnabled = wordsOfChristEnabled,
                             listState = listState,
                             currentFontSizeSp = currentFontSizeSp,
                             versesWithThreads = versesWithThreads,
@@ -347,6 +351,8 @@ fun ReaderScreen(
                             IntersectionsPaneContent(
                                 verse = verse,
                                 isBookmarked = isBookmarked,
+                                currentTheme = currentTheme,
+                                wordsOfChristEnabled = wordsOfChristEnabled,
                                 onToggleBookmark = {
                                     bookmarkRepo.toggleBookmark(verse.canonicalKey)
                                     bookmarkRefreshTrigger++
@@ -379,6 +385,8 @@ fun ReaderScreen(
                         currentBook = currentBook,
                         currentBookId = currentBookId,
                         currentChapter = currentChapter,
+                        currentTheme = currentTheme,
+                        wordsOfChristEnabled = wordsOfChristEnabled,
                         listState = listState,
                         currentFontSizeSp = currentFontSizeSp,
                         versesWithThreads = versesWithThreads,
@@ -405,6 +413,8 @@ fun ReaderScreen(
                         IntersectionsBottomSheet(
                             verse = verse,
                             isBookmarked = isBookmarked,
+                            currentTheme = currentTheme,
+                            wordsOfChristEnabled = wordsOfChristEnabled,
                             onToggleBookmark = {
                                 bookmarkRepo.toggleBookmark(verse.canonicalKey)
                                 bookmarkRefreshTrigger++
@@ -448,10 +458,12 @@ fun ReaderScreen(
         FontThemePopover(
             currentTheme = currentTheme,
             currentFontSizeSp = currentFontSizeSp,
+            wordsOfChristEnabled = wordsOfChristEnabled,
             availableVoices = audioController.availableVoices,
             selectedVoiceName = audioController.selectedVoiceName,
             onThemeSelected = onThemeChanged,
             onFontSizeChanged = onFontSizeChanged,
+            onWordsOfChristToggle = onWordsOfChristToggle,
             onVoiceSelected = { voiceName -> audioController.selectVoice(voiceName) },
             onOpenNarratorSettings = { showNarratorSettingsSheet = true },
             onDismissRequest = { showFontThemePopover = false }
@@ -473,6 +485,8 @@ private fun ScriptureContent(
     currentBook: Book?,
     currentBookId: String,
     currentChapter: Int,
+    currentTheme: ThemeMode,
+    wordsOfChristEnabled: Boolean,
     listState: LazyListState,
     currentFontSizeSp: Float,
     versesWithThreads: Set<String>,
@@ -547,6 +561,8 @@ private fun ScriptureContent(
                 VerseRow(
                     verse = verse,
                     fontSizeSp = currentFontSizeSp,
+                    currentTheme = currentTheme,
+                    wordsOfChristEnabled = wordsOfChristEnabled,
                     hasCrossReferences = hasThreads,
                     annotation = annotation,
                     isSelected = isSelected,
@@ -608,6 +624,14 @@ private fun ScriptureContent(
                 }
             }
         }
+    }
+}
+
+private fun getWordsOfChristColor(themeMode: ThemeMode): Color {
+    return when (themeMode) {
+        ThemeMode.DARK -> Color(0xFFE06C65) // Warm coral-crimson for Midnight & Gold
+        ThemeMode.LIGHT -> Color(0xFF9E1B1B) // Deep rubric crimson for Parchment
+        ThemeMode.SEPIA -> Color(0xFF8F321E) // Warm oxblood / burnt rust for Sepia
     }
 }
 
@@ -865,6 +889,8 @@ private fun StudyTrailBar(
 private fun VerseRow(
     verse: BibleVerse,
     fontSizeSp: Float,
+    currentTheme: ThemeMode,
+    wordsOfChristEnabled: Boolean,
     hasCrossReferences: Boolean,
     isSelected: Boolean,
     isPulseTarget: Boolean,
@@ -908,6 +934,8 @@ private fun VerseRow(
                 .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalAlignment = Alignment.Top
         ) {
+            val wordsOfChristColor = getWordsOfChristColor(currentTheme)
+
             val annotatedText = buildAnnotatedString {
                 withStyle(
                     style = SpanStyle(
@@ -919,14 +947,64 @@ private fun VerseRow(
                 ) {
                     append("${verse.verseNumber}  ")
                 }
-                withStyle(
-                    style = SpanStyle(
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontFamily = ScriptureFontFamily,
-                        fontSize = fontSizeSp.sp
-                    )
-                ) {
-                    append(verse.text)
+
+                if (wordsOfChristEnabled && verse.text.contains("<wj>")) {
+                    val regex = Regex("""<wj>(.*?)</wj>""")
+                    var lastEnd = 0
+                    for (match in regex.findAll(verse.text)) {
+                        val start = match.range.first
+                        val end = match.range.last + 1
+                        val spokenText = match.groupValues[1]
+
+                        if (start > lastEnd) {
+                            val normalText = verse.text.substring(lastEnd, start)
+                            withStyle(
+                                style = SpanStyle(
+                                    color = MaterialTheme.colorScheme.onBackground,
+                                    fontFamily = ScriptureFontFamily,
+                                    fontSize = fontSizeSp.sp
+                                )
+                            ) {
+                                append(normalText)
+                            }
+                        }
+
+                        withStyle(
+                            style = SpanStyle(
+                                color = wordsOfChristColor,
+                                fontFamily = ScriptureFontFamily,
+                                fontSize = fontSizeSp.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        ) {
+                            append(spokenText)
+                        }
+                        lastEnd = end
+                    }
+
+                    if (lastEnd < verse.text.length) {
+                        val normalText = verse.text.substring(lastEnd)
+                        withStyle(
+                            style = SpanStyle(
+                                color = MaterialTheme.colorScheme.onBackground,
+                                fontFamily = ScriptureFontFamily,
+                                fontSize = fontSizeSp.sp
+                            )
+                        ) {
+                            append(normalText)
+                        }
+                    }
+                } else {
+                    val cleanText = verse.plainText
+                    withStyle(
+                        style = SpanStyle(
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontFamily = ScriptureFontFamily,
+                            fontSize = fontSizeSp.sp
+                        )
+                    ) {
+                        append(cleanText)
+                    }
                 }
             }
 

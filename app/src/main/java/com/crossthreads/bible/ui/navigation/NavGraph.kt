@@ -50,6 +50,7 @@ fun MainScreen(
     var targetVerseNumber by remember { mutableStateOf<Int?>(initialVerse) }
     var currentTheme by remember { mutableStateOf(readerPrefs.themeMode) }
     var currentFontSizeSp by remember { mutableFloatStateOf(readerPrefs.fontSizeSp) }
+    var wordsOfChristEnabled by remember { mutableStateOf(readerPrefs.wordsOfChristEnabled) }
     var studyTrail by remember { mutableStateOf<List<TrailStop>>(emptyList()) }
 
     CrossThreadsTheme(
@@ -200,6 +201,7 @@ fun MainScreen(
                         targetVerseNumber = targetVerseNumber,
                         currentTheme = currentTheme,
                         currentFontSizeSp = currentFontSizeSp,
+                        wordsOfChristEnabled = wordsOfChristEnabled,
                         studyTrail = studyTrail,
                         onChapterChanged = { newBookId, newChapter, newVerseNum ->
                             currentBookId = newBookId
@@ -215,6 +217,10 @@ fun MainScreen(
                         onFontSizeChanged = { newSize ->
                             currentFontSizeSp = newSize
                             readerPrefs.fontSizeSp = newSize
+                        },
+                        onWordsOfChristToggle = { enabled ->
+                            wordsOfChristEnabled = enabled
+                            readerPrefs.wordsOfChristEnabled = enabled
                         },
                         onClearTargetVerse = {
                             targetVerseNumber = null

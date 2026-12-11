@@ -13,4 +13,7 @@ data class BibleVerse(
 
     val canonicalKey: String
         get() = "$bookId $chapter:$verseNumber"
+
+    val plainText: String
+        get() = text.replace("<wj>", "").replace("</wj>", "")
 }

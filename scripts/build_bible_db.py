@@ -156,6 +156,8 @@ class USJParser:
                 elif itype == 'char':
                     if self.current_chapter > 0 and self.current_verse > 0:
                         txt = extract_text(item)
+                        if imarker == 'wj' and txt.strip():
+                            txt = f"<wj>{txt}</wj>"
                         key = (self.current_chapter, self.current_verse)
                         self.verses.setdefault(key, []).append(txt)
                 else:
@@ -242,6 +244,8 @@ def build_database():
                 for (ch, v), text_list in parser.verses.items():
                     raw = ''.join(text_list)
                     cleaned = re.sub(r'\s+', ' ', raw).strip()
+                    # Consolidate adjacent <wj> tags e.g. </wj> <wj> -> single space
+                    cleaned = re.sub(r'</wj>\s*<wj>', ' ', cleaned)
                     cleaned_verses[(ch, v)] = cleaned
 
                 book_name = parser.book_name if parser.book_name else default_name
@@ -268,20 +272,17 @@ def build_database():
     xref_rows = []
     with zipfile.ZipFile(xref_zip_path) as z:
         with z.open('cross_references.txt') as f:
-            for line_bytes in f:
-                line = line_bytes.decode('utf-8', errors='ignore').strip()
-                if not line or line.startswith('From Verse') or line.startswith('#'):
+            for line in f:
+                decoded = line.decode('utf-8').strip()
+                if not decoded or decoded.startswith('#'):
                     continue
-                parts = line.split('\t')
+                parts = decoded.split('\t')
                 if len(parts) >= 3:
-                    from_key = parse_openbible_ref(parts[0])
-                    to_key = parse_openbible_ref(parts[1])
-                    try:
-                        votes = int(parts[2])
-                    except ValueError:
-                        votes = 0
-                    if from_key and to_key:
-                        xref_rows.append((from_key, to_key, votes))
+                    from_ref = parse_openbible_ref(parts[0])
+                    to_ref = parse_openbible_ref(parts[1])
+                    votes = int(parts[2]) if parts[2].isdigit() else 0
+                    if from_ref and to_ref:
+                        xref_rows.append((from_ref, to_ref, votes))
 
     cursor.executemany(
         "INSERT INTO cross_references (from_key, to_key, votes) VALUES (?, ?, ?)",
@@ -289,33 +290,19 @@ def build_database():
     )
     xrefs_inserted = len(xref_rows)
 
-    # Create Indexes
     print("Creating database indexes...")
-    cursor.execute("CREATE INDEX idx_verses_book_chapter ON verses(book_id, chapter);")
-    cursor.execute("CREATE INDEX idx_verses_canonical_key ON verses(canonical_key);")
+    cursor.execute("CREATE INDEX idx_verses_book_ch ON verses(book_id, chapter);")
+    cursor.execute("CREATE INDEX idx_verses_canonical ON verses(canonical_key);")
     cursor.execute("CREATE INDEX idx_xref_from_votes ON cross_references(from_key, votes DESC);")
 
     conn.commit()
-
-    # Query counts for verification
-    cursor.execute("SELECT COUNT(*) FROM books;")
-    books_count = cursor.fetchone()[0]
-
-    cursor.execute("SELECT COUNT(*) FROM verses;")
-    verses_count = cursor.fetchone()[0]
-
-    cursor.execute("SELECT COUNT(*) FROM cross_references;")
-    xrefs_count = cursor.fetchone()[0]
-
     conn.close()
 
-    db_size_mb = os.path.getsize(db_path) / (1024 * 1024)
+    print(f"\n=== BUILD COMPLETE ===")
+    print(f"Books inserted: {len(USFM_ORDER)}")
+    print(f"Verses inserted: {verses_inserted}")
+    print(f"Cross-references inserted: {xrefs_inserted}")
+    print(f"Database size: {os.path.getsize(db_path) / (1024*1024):.2f} MB")
 
-    print("\n=== BUILD COMPLETE ===")
-    print(f"Books inserted: {books_count}")
-    print(f"Verses inserted: {verses_count}")
-    print(f"Cross-references inserted: {xrefs_count}")
-    print(f"Database size: {db_size_mb:.2f} MB")
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     build_database()

@@ -26,8 +26,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.model.BibleVerse
@@ -37,12 +40,15 @@ import com.crossthreads.bible.data.repository.AnnotationRepository
 import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
+import com.crossthreads.bible.ui.theme.ThemeMode
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IntersectionsBottomSheet(
     verse: BibleVerse,
     isBookmarked: Boolean,
+    currentTheme: ThemeMode = ThemeMode.DARK,
+    wordsOfChristEnabled: Boolean = true,
     onToggleBookmark: () -> Unit,
     onJumpToVerse: (String, Int, Int, String) -> Unit,
     onListenFromHere: () -> Unit = {},
@@ -57,6 +63,8 @@ fun IntersectionsBottomSheet(
         IntersectionsPaneContent(
             verse = verse,
             isBookmarked = isBookmarked,
+            currentTheme = currentTheme,
+            wordsOfChristEnabled = wordsOfChristEnabled,
             onToggleBookmark = onToggleBookmark,
             onJumpToVerse = onJumpToVerse,
             onListenFromHere = onListenFromHere,
@@ -74,6 +82,8 @@ fun IntersectionsBottomSheet(
 fun IntersectionsPaneContent(
     verse: BibleVerse,
     isBookmarked: Boolean,
+    currentTheme: ThemeMode = ThemeMode.DARK,
+    wordsOfChristEnabled: Boolean = true,
     onToggleBookmark: () -> Unit,
     onJumpToVerse: (String, Int, Int, String) -> Unit,
     onListenFromHere: () -> Unit = {},
@@ -99,6 +109,8 @@ fun IntersectionsPaneContent(
 
     var connectedVerses by remember { mutableStateOf<List<Pair<CrossReference, BibleVerse>>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
+
+    val wordsOfChristColor = getWordsOfChristColor(currentTheme)
 
     LaunchedEffect(verse.canonicalKey) {
         isLoading = true
@@ -197,8 +209,15 @@ fun IntersectionsPaneContent(
                         }
                     }
 
+                    val selectedVerseAnnotatedText = buildWordsOfChristAnnotatedText(
+                        rawText = verse.text,
+                        wordsOfChristEnabled = wordsOfChristEnabled,
+                        wordsOfChristColor = wordsOfChristColor,
+                        normalColor = MaterialTheme.colorScheme.onSurface
+                    )
+
                     Text(
-                        text = "\"${verse.text}\"",
+                        text = selectedVerseAnnotatedText,
                         style = MaterialTheme.typography.bodyMedium.copy(fontFamily = ScriptureFontFamily),
                         fontStyle = FontStyle.Italic,
                         color = MaterialTheme.colorScheme.onSurface
@@ -412,6 +431,8 @@ fun IntersectionsPaneContent(
                 CrossReferenceCard(
                     ref = ref,
                     targetVerse = targetVerse,
+                    currentTheme = currentTheme,
+                    wordsOfChristEnabled = wordsOfChristEnabled,
                     onJumpToVerse = {
                         onJumpToVerse(
                             targetVerse.bookId,
@@ -430,8 +451,12 @@ fun IntersectionsPaneContent(
 private fun CrossReferenceCard(
     ref: CrossReference,
     targetVerse: BibleVerse,
+    currentTheme: ThemeMode,
+    wordsOfChristEnabled: Boolean,
     onJumpToVerse: () -> Unit
 ) {
+    val wordsOfChristColor = getWordsOfChristColor(currentTheme)
+
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surface,
@@ -490,7 +515,12 @@ private fun CrossReferenceCard(
             }
 
             Text(
-                text = targetVerse.text,
+                text = buildWordsOfChristAnnotatedText(
+                    rawText = targetVerse.text,
+                    wordsOfChristEnabled = wordsOfChristEnabled,
+                    wordsOfChristColor = wordsOfChristColor,
+                    normalColor = MaterialTheme.colorScheme.onSurface
+                ),
                 style = MaterialTheme.typography.bodyMedium.copy(fontFamily = ScriptureFontFamily),
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -516,6 +546,78 @@ private fun CrossReferenceCard(
                     Text("Jump to Verse")
                 }
             }
+        }
+    }
+}
+
+private fun getWordsOfChristColor(themeMode: ThemeMode): Color {
+    return when (themeMode) {
+        ThemeMode.DARK -> Color(0xFFE06C65) // Warm coral-crimson for Midnight & Gold
+        ThemeMode.LIGHT -> Color(0xFF9E1B1B) // Deep rubric crimson for Parchment
+        ThemeMode.SEPIA -> Color(0xFF8F321E) // Warm oxblood / burnt rust for Sepia
+    }
+}
+
+private fun buildWordsOfChristAnnotatedText(
+    rawText: String,
+    wordsOfChristEnabled: Boolean,
+    wordsOfChristColor: Color,
+    normalColor: Color
+) = buildAnnotatedString {
+    val cleanRaw = rawText.trim()
+
+    if (wordsOfChristEnabled && cleanRaw.contains("<wj>")) {
+        val regex = Regex("""<wj>(.*?)</wj>""")
+        var lastEnd = 0
+        for (match in regex.findAll(cleanRaw)) {
+            val start = match.range.first
+            val end = match.range.last + 1
+            val spokenText = match.groupValues[1]
+
+            if (start > lastEnd) {
+                val normalText = cleanRaw.substring(lastEnd, start)
+                withStyle(
+                    style = SpanStyle(
+                        color = normalColor,
+                        fontFamily = ScriptureFontFamily
+                    )
+                ) {
+                    append(normalText)
+                }
+            }
+
+            withStyle(
+                style = SpanStyle(
+                    color = wordsOfChristColor,
+                    fontFamily = ScriptureFontFamily,
+                    fontWeight = FontWeight.SemiBold
+                )
+            ) {
+                append(spokenText)
+            }
+            lastEnd = end
+        }
+
+        if (lastEnd < cleanRaw.length) {
+            val normalText = cleanRaw.substring(lastEnd)
+            withStyle(
+                style = SpanStyle(
+                    color = normalColor,
+                    fontFamily = ScriptureFontFamily
+                )
+            ) {
+                append(normalText)
+            }
+        }
+    } else {
+        val cleanText = cleanRaw.replace("<wj>", "").replace("</wj>", "")
+        withStyle(
+            style = SpanStyle(
+                color = normalColor,
+                fontFamily = ScriptureFontFamily
+            )
+        ) {
+            append(cleanText)
         }
     }
 }

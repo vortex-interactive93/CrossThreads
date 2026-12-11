@@ -27,10 +27,12 @@ import com.crossthreads.bible.ui.theme.*
 fun FontThemePopover(
     currentTheme: ThemeMode,
     currentFontSizeSp: Float,
+    wordsOfChristEnabled: Boolean = true,
     availableVoices: List<TtsVoiceOption> = emptyList(),
     selectedVoiceName: String? = null,
     onThemeSelected: (ThemeMode) -> Unit,
     onFontSizeChanged: (Float) -> Unit,
+    onWordsOfChristToggle: (Boolean) -> Unit = {},
     onVoiceSelected: (String) -> Unit = {},
     onOpenNarratorSettings: () -> Unit = {},
     onDismissRequest: () -> Unit
@@ -141,6 +143,38 @@ fun FontThemePopover(
                             Icon(Icons.Default.Add, contentDescription = "Increase Font Size")
                         }
                     }
+                }
+
+                HorizontalDivider()
+
+                // Words of Christ (Red-Letter) Toggle
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Words of Christ",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "Highlight the spoken words of Jesus in theme-aware crimson",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    Switch(
+                        checked = wordsOfChristEnabled,
+                        onCheckedChange = onWordsOfChristToggle,
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = MaterialTheme.colorScheme.surface,
+                            checkedTrackColor = AntiqueGold
+                        )
+                    )
                 }
 
                 HorizontalDivider()

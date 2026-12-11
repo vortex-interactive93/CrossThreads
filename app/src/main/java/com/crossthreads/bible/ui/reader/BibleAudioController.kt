@@ -434,8 +434,9 @@ class BibleAudioController(private val context: Context) : TextToSpeech.OnInitLi
 
         tts?.setPitch(pitch)
         tts?.setSpeechRate(speechRate)
+        val cleanText = verse.plainText
         val utteranceId = "verse_${verse.verseNumber}"
-        tts?.speak(verse.text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+        tts?.speak(cleanText, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
     }
 
     fun pause() {

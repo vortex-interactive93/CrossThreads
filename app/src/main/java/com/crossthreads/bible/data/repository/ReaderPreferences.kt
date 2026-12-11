@@ -13,6 +13,7 @@ class ReaderPreferences(context: Context) {
         private const val KEY_LAST_CHAPTER = "last_chapter"
         private const val KEY_THEME_MODE = "theme_mode"
         private const val KEY_FONT_SIZE_SP = "font_size_sp"
+        private const val KEY_WORDS_OF_CHRIST = "words_of_christ_enabled"
     }
 
     var lastBookId: String
@@ -37,4 +38,8 @@ class ReaderPreferences(context: Context) {
     var fontSizeSp: Float
         get() = prefs.getFloat(KEY_FONT_SIZE_SP, 18f)
         set(value) = prefs.edit().putFloat(KEY_FONT_SIZE_SP, value).apply()
+
+    var wordsOfChristEnabled: Boolean
+        get() = prefs.getBoolean(KEY_WORDS_OF_CHRIST, true)
+        set(value) = prefs.edit().putBoolean(KEY_WORDS_OF_CHRIST, value).apply()
 }

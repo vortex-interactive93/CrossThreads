@@ -275,8 +275,9 @@ private fun SearchResultCard(
             }
 
             // Highlighted Scripture Text
+            val cleanResultText = result.text.replace("<wj>", "").replace("</wj>", "")
             Text(
-                text = buildHighlightedScriptureText(result.text, query),
+                text = buildHighlightedScriptureText(cleanResultText, query),
                 style = TextStyle(
                     fontFamily = ScriptureFontFamily,
                     fontSize = 15.sp,

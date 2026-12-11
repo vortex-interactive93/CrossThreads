@@ -8,7 +8,7 @@ class BibleDatabaseHelper private constructor(private val context: Context) {
 
     companion object {
         private const val DB_NAME = "crossthreads.db"
-        private const val DB_VERSION = 2
+        private const val DB_VERSION = 3
         private const val PREF_DB_VERSION = "pref_db_version"
         private const val PREFS_NAME = "crossthreads_db_prefs"
 
