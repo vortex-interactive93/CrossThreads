@@ -54,6 +54,7 @@ import com.crossthreads.bible.data.model.CrossReference
 import com.crossthreads.bible.data.model.ScriptureScenesCatalog
 import com.crossthreads.bible.data.model.TrailStop
 import com.crossthreads.bible.data.repository.BibleRepository
+import com.crossthreads.bible.data.repository.BibleTranslation
 import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.common.JournalEntryDialog
 import com.crossthreads.bible.ui.common.SceneDetailDialog
@@ -71,6 +72,9 @@ fun IntersectionsBottomSheet(
     isBookmarked: Boolean,
     currentTheme: ThemeMode = ThemeMode.DARK,
     wordsOfChristEnabled: Boolean = true,
+    activeTranslation: BibleTranslation = BibleTranslation.BSB,
+    onSelectTranslation: (BibleTranslation) -> Unit = {},
+    onSearchWordInBible: ((String) -> Unit)? = null,
     onToggleBookmark: () -> Unit,
     onJumpToVerse: (String, Int, Int, String) -> Unit,
     onOpenSideBySide: ((String, Int, Int) -> Unit)? = null,
@@ -114,6 +118,9 @@ fun IntersectionsBottomSheet(
                 isBookmarked = isBookmarked,
                 currentTheme = currentTheme,
                 wordsOfChristEnabled = wordsOfChristEnabled,
+                activeTranslation = activeTranslation,
+                onSelectTranslation = onSelectTranslation,
+                onSearchWordInBible = onSearchWordInBible,
                 onToggleBookmark = onToggleBookmark,
                 onJumpToVerse = onJumpToVerse,
                 onListenFromHere = onListenFromHere,
@@ -138,6 +145,9 @@ fun IntersectionsPaneContent(
     isBookmarked: Boolean,
     currentTheme: ThemeMode = ThemeMode.DARK,
     wordsOfChristEnabled: Boolean = true,
+    activeTranslation: BibleTranslation = BibleTranslation.BSB,
+    onSelectTranslation: (BibleTranslation) -> Unit = {},
+    onSearchWordInBible: ((String) -> Unit)? = null,
     onToggleBookmark: () -> Unit,
     onJumpToVerse: (String, Int, Int, String) -> Unit,
     onOpenSideBySide: ((String, Int, Int) -> Unit)? = null,
@@ -175,6 +185,8 @@ fun IntersectionsPaneContent(
     var showThreadMap by remember { mutableStateOf(true) }
     var isLoading by remember { mutableStateOf(true) }
     var showShareDialog by remember { mutableStateOf(false) }
+    var showCompareDialog by remember { mutableStateOf(false) }
+    var showWordStudyDialog by remember { mutableStateOf(false) }
     var showJournalDialog by remember { mutableStateOf(false) }
 
     val filteredThreads = remember(connectedVerses, selectedThreadTestament) {
@@ -322,6 +334,8 @@ fun IntersectionsPaneContent(
                 },
                 onOpenJournalDialog = { showJournalDialog = true },
                 onOpenShareDialog = { showShareDialog = true },
+                onOpenCompareDialog = { showCompareDialog = true },
+                onOpenWordStudyDialog = { showWordStudyDialog = true },
                 onListenFromHere = onListenFromHere,
                 onToggleBookmark = onToggleBookmark
             )
@@ -506,6 +520,23 @@ fun IntersectionsPaneContent(
             initialTheme = currentTheme,
             wordsOfChristEnabled = wordsOfChristEnabled,
             onDismissRequest = { showShareDialog = false }
+        )
+    }
+
+    if (showCompareDialog) {
+        TranslationCompareSheet(
+            verse = verse,
+            activeTranslation = activeTranslation,
+            onSelectTranslation = onSelectTranslation,
+            onDismissRequest = { showCompareDialog = false }
+        )
+    }
+
+    if (showWordStudyDialog) {
+        WordStudySheet(
+            anchorVerse = verse,
+            onSearchWordInBible = onSearchWordInBible,
+            onDismissRequest = { showWordStudyDialog = false }
         )
     }
 

@@ -67,9 +67,11 @@ import com.crossthreads.bible.data.model.Book
 import com.crossthreads.bible.data.model.ReadingHistoryItem
 import com.crossthreads.bible.data.model.TrailStop
 import com.crossthreads.bible.data.repository.BibleRepository
+import com.crossthreads.bible.data.repository.BibleTranslation
 import com.crossthreads.bible.data.repository.ChapterBookArc
 import com.crossthreads.bible.data.repository.ChapterReference
 import com.crossthreads.bible.data.repository.LineSpacingMode
+import com.crossthreads.bible.data.repository.StudyLibraryRepository
 import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.common.rememberIsWideStudySpread
 import com.crossthreads.bible.ui.theme.AntiqueGold
@@ -94,6 +96,7 @@ fun ReaderScreen(
     useSerifScripture: Boolean = true,
     showVerseNumbers: Boolean = true,
     dropCapEnabled: Boolean = true,
+    activeTranslation: BibleTranslation = BibleTranslation.BSB,
     returnToTriviaLabel: String? = null,
     openBottomSheetOnVerseNumber: Int? = null,
     studyTrail: List<TrailStop> = emptyList(),
@@ -104,6 +107,8 @@ fun ReaderScreen(
     onUseSerifToggle: (Boolean) -> Unit = {},
     onShowVerseNumbersToggle: (Boolean) -> Unit = {},
     onDropCapToggle: (Boolean) -> Unit = {},
+    onTranslationChanged: (BibleTranslation) -> Unit = {},
+    onSearchWordInBible: (String) -> Unit = {},
     onWordsOfChristToggle: (Boolean) -> Unit = {},
     onCleanReaderModeToggle: (Boolean) -> Unit = {},
     onReturnToTrivia: () -> Unit = {},
@@ -271,7 +276,7 @@ fun ReaderScreen(
         }
     }
 
-    LaunchedEffect(currentBookId, currentChapter) {
+    LaunchedEffect(currentBookId, currentChapter, activeTranslation) {
         val newChapterKey = "$currentBookId $currentChapter"
         val wasAutoPlay = autoPlayNextChapter
         autoPlayNextChapter = false
@@ -283,7 +288,20 @@ fun ReaderScreen(
 
         isLoading = true
         currentBook = BibleRepository.getBookById(currentBookId)
-        verses = BibleRepository.getVerses(currentBookId, currentChapter)
+        val bsbVerses = BibleRepository.getVerses(currentBookId, currentChapter)
+        verses = if (activeTranslation == BibleTranslation.BSB) {
+            bsbVerses
+        } else {
+            val altMap = StudyLibraryRepository.getChapterTexts(activeTranslation, currentBookId, currentChapter)
+            bsbVerses.map { v ->
+                val altText = altMap[v.verseNumber]
+                if (!altText.isNullOrBlank()) {
+                    v.copy(text = altText, translation = activeTranslation.code)
+                } else {
+                    v
+                }
+            }
+        }
         versesWithThreads = BibleRepository.getVersesWithThreadsInChapter(currentBookId, currentChapter)
         chapterAnnotations = annotationRepo.getAnnotationsForChapter(currentBookId, currentChapter)
         prevChapterRef = BibleRepository.getPreviousChapter(currentBookId, currentChapter)
@@ -460,7 +478,7 @@ fun ReaderScreen(
                                     maxLines = 1
                                 )
                                 Text(
-                                    text = "BSB",
+                                    text = activeTranslation.code,
                                     style = MaterialTheme.typography.labelSmall,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
@@ -744,6 +762,9 @@ fun ReaderScreen(
                                 isBookmarked = isBookmarked,
                                 currentTheme = currentTheme,
                                 wordsOfChristEnabled = wordsOfChristEnabled,
+                                activeTranslation = activeTranslation,
+                                onSelectTranslation = onTranslationChanged,
+                                onSearchWordInBible = onSearchWordInBible,
                                 studyTrail = studyTrail,
                                 onSelectTrailStop = { index, stop ->
                                     onSelectTrailStop(index, stop)
@@ -837,6 +858,9 @@ fun ReaderScreen(
                             isBookmarked = isBookmarked,
                             currentTheme = currentTheme,
                             wordsOfChristEnabled = wordsOfChristEnabled,
+                            activeTranslation = activeTranslation,
+                            onSelectTranslation = onTranslationChanged,
+                            onSearchWordInBible = onSearchWordInBible,
                             studyTrail = studyTrail,
                             onSelectTrailStop = { index, stop ->
                                 onSelectTrailStop(index, stop)
@@ -891,6 +915,7 @@ fun ReaderScreen(
             useSerifScripture = useSerifScripture,
             showVerseNumbers = showVerseNumbers,
             dropCapEnabled = dropCapEnabled,
+            activeTranslation = activeTranslation,
             availableVoices = audioController.availableVoices,
             selectedVoiceName = audioController.selectedVoiceName,
             activeSoundscapeLabel = soundscapeController?.let {
@@ -902,6 +927,7 @@ fun ReaderScreen(
             onUseSerifToggle = onUseSerifToggle,
             onShowVerseNumbersToggle = onShowVerseNumbersToggle,
             onDropCapToggle = onDropCapToggle,
+            onTranslationSelected = onTranslationChanged,
             onWordsOfChristToggle = onWordsOfChristToggle,
             onVoiceSelected = { voiceName -> audioController.selectVoice(voiceName) },
             onOpenNarratorSettings = { showNarratorSettingsSheet = true },

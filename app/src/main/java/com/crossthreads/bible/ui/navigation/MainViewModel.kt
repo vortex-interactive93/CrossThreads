@@ -15,6 +15,7 @@ import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.SavedStudyTrail
 import com.crossthreads.bible.data.model.TrailStop
 import com.crossthreads.bible.data.model.TriviaSessionState
+import com.crossthreads.bible.data.repository.BibleTranslation
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.di.AppContainer
 import com.crossthreads.bible.ui.reader.AmbientSoundscapeController
@@ -68,6 +69,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         private set
     var dropCapEnabled by mutableStateOf(readerPrefs.dropCapEnabled)
         private set
+    var activeTranslation by mutableStateOf(BibleTranslation.fromCode(readerPrefs.activeTranslationCode))
+        private set
+    var pendingSearchQuery by mutableStateOf<String?>(null)
+        private set
+
+    fun requestSearch(query: String) {
+        pendingSearchQuery = query
+    }
+
+    fun consumePendingSearchQuery(): String? {
+        val q = pendingSearchQuery
+        pendingSearchQuery = null
+        return q
+    }
 
     var studyTrail by mutableStateOf<List<TrailStop>>(emptyList())
         private set
@@ -180,6 +195,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun updateDropCapEnabled(enabled: Boolean) {
         dropCapEnabled = enabled
         readerPrefs.dropCapEnabled = enabled
+    }
+
+    fun updateTranslation(translation: BibleTranslation) {
+        activeTranslation = translation
+        readerPrefs.activeTranslationCode = translation.code
     }
 
     fun addTrailIntersection(

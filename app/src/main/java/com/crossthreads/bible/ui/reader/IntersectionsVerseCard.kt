@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Check
@@ -30,6 +31,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -165,6 +167,8 @@ internal fun SelectedVerseAnnotationCard(
     onDeleteNote: () -> Unit,
     onOpenJournalDialog: () -> Unit,
     onOpenShareDialog: () -> Unit,
+    onOpenCompareDialog: () -> Unit = {},
+    onOpenWordStudyDialog: () -> Unit = {},
     onListenFromHere: () -> Unit,
     onToggleBookmark: () -> Unit
 ) {
@@ -253,6 +257,70 @@ internal fun SelectedVerseAnnotationCard(
                 fontStyle = FontStyle.Italic,
                 color = MaterialTheme.colorScheme.onSurface
             )
+
+            // Quick Study Actions: Compare Translations & Strong's Word Study
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Surface(
+                    onClick = onOpenCompareDialog,
+                    shape = RoundedCornerShape(10.dp),
+                    color = AntiqueGold.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f)),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.CompareArrows,
+                            contentDescription = "Compare Translations",
+                            tint = AntiqueGold,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = "Compare",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = AntiqueGold,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+                Surface(
+                    onClick = onOpenWordStudyDialog,
+                    shape = RoundedCornerShape(10.dp),
+                    color = AntiqueGold.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f)),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Translate,
+                            contentDescription = "Hebrew and Greek Word Study",
+                            tint = AntiqueGold,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = "Word Study",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = AntiqueGold,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
 
             HorizontalDivider()
 

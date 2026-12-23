@@ -214,6 +214,7 @@ fun MainScreen(
                             useSerifScripture = viewModel.useSerifScripture,
                             showVerseNumbers = viewModel.showVerseNumbers,
                             dropCapEnabled = viewModel.dropCapEnabled,
+                            activeTranslation = viewModel.activeTranslation,
                             returnToTriviaLabel = viewModel.returnToTriviaLabel,
                             openBottomSheetOnVerseNumber = viewModel.autoOpenBottomSheetVerseNumber,
                             studyTrail = viewModel.studyTrail,
@@ -230,6 +231,11 @@ fun MainScreen(
                             onUseSerifToggle = viewModel::updateUseSerif,
                             onShowVerseNumbersToggle = viewModel::updateShowVerseNumbers,
                             onDropCapToggle = viewModel::updateDropCapEnabled,
+                            onTranslationChanged = viewModel::updateTranslation,
+                            onSearchWordInBible = { word ->
+                                viewModel.requestSearch(word)
+                                navController.navigateToTab(Screen.Search.route)
+                            },
                             onReturnToTrivia = {
                                 viewModel.consumeReturnToTrivia()
                                 navController.navigateToTab(Screen.Plans.route)
@@ -247,6 +253,8 @@ fun MainScreen(
 
                     composable(Screen.Search.route) {
                         SearchScreen(
+                            initialQuery = viewModel.pendingSearchQuery,
+                            onConsumeInitialQuery = { viewModel.consumePendingSearchQuery() },
                             onNavigateToVerse = { bookId, chapter, verseNum ->
                                 viewModel.navigateToPassage(
                                     bookId = bookId,

@@ -899,9 +899,9 @@ fun VerseCardCanvas(
                         }
 
                         val refText = if (pairedVerse != null) {
-                            "${verse.canonicalKey} ↔ ${pairedVerse.canonicalKey} • BSB"
+                            "${verse.canonicalKey} ↔ ${pairedVerse.canonicalKey} • ${verse.translation}"
                         } else {
-                            "${verse.verseKey.uppercase()} • BSB"
+                            "${verse.verseKey.uppercase()} • ${verse.translation}"
                         }
                         val refFontSize = when {
                             refText.length > 25 -> if (isStory || isSquare) 7.5.sp else 8.5.sp

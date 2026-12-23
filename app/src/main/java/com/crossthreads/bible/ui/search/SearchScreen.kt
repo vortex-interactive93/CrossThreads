@@ -17,6 +17,8 @@ import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Spa
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -31,8 +33,11 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.repository.BibleRepository
+import com.crossthreads.bible.data.repository.HeartTopic
+import com.crossthreads.bible.data.repository.HeartTopicCatalog
 import com.crossthreads.bible.data.repository.SearchVerseResult
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
+import com.crossthreads.bible.ui.reader.WordStudySheet
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
@@ -43,6 +48,8 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(
+    initialQuery: String? = null,
+    onConsumeInitialQuery: () -> Unit = {},
     onNavigateToVerse: (String, Int, Int) -> Unit,
     onOpenThread: (String, Int, Int, String) -> Unit = { _, _, _, _ -> }
 ) {
@@ -50,6 +57,19 @@ fun SearchScreen(
     var searchQuery by remember { mutableStateOf("") }
     var results by remember { mutableStateOf<List<SearchVerseResult>>(emptyList()) }
     var isSearching by remember { mutableStateOf(false) }
+    var showLexiconSheet by remember { mutableStateOf(false) }
+    var selectedHeartTopic by remember { mutableStateOf<HeartTopic?>(null) }
+
+    LaunchedEffect(initialQuery) {
+        if (!initialQuery.isNullOrBlank()) {
+            searchQuery = initialQuery
+            onConsumeInitialQuery()
+        }
+    }
+
+    val matchedTopics = remember(searchQuery) {
+        HeartTopicCatalog.matchTopics(searchQuery, maxResults = 2)
+    }
 
     var selectedTestament by remember { mutableStateOf("ALL") } // "ALL", "OT", "NT"
     var selectedBookFilter by remember { mutableStateOf<String?>(null) } // null or bookId
@@ -138,6 +158,15 @@ fun SearchScreen(
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { showLexiconSheet = true }) {
+                        Icon(
+                            imageVector = Icons.Default.Translate,
+                            contentDescription = "Hebrew and Greek Lexicon",
+                            tint = AntiqueGold
                         )
                     }
                 },
@@ -302,8 +331,80 @@ fun SearchScreen(
                             }
                         }
                     }
+
+                    // Smart Offline Heart & Topic Study Finder
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Spa,
+                                contentDescription = "What's on Your Heart",
+                                tint = AntiqueGold,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = "SMART HEART & TOPIC FINDER · OFFLINE",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = AntiqueGold,
+                                letterSpacing = 1.sp
+                            )
+                        }
+
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            items(
+                                items = HeartTopicCatalog.topics,
+                                key = { t -> "heart_topic_${t.id}" }
+                            ) { topic ->
+                                val isSel = selectedHeartTopic?.id == topic.id
+                                Surface(
+                                    onClick = {
+                                        selectedHeartTopic = if (isSel) null else topic
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = if (isSel) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surface,
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (isSel) AntiqueGold else AntiqueGold.copy(alpha = 0.35f)
+                                    )
+                                ) {
+                                    Text(
+                                        text = topic.title,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (isSel) AntiqueGold else MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        selectedHeartTopic?.let { topic ->
+                            HeartTopicCard(
+                                topic = topic,
+                                onSelectVerse = { ref ->
+                                    onNavigateToVerse(ref.bookId, ref.chapter, ref.verseNumber)
+                                }
+                            )
+                        }
+                    }
                 }
             } else {
+                // Live Smart Topic Guide Banner when query matches a feeling or topic
+                if (matchedTopics.isNotEmpty()) {
+                    HeartTopicCard(
+                        topic = matchedTopics.first(),
+                        onSelectVerse = { ref ->
+                            onNavigateToVerse(ref.bookId, ref.chapter, ref.verseNumber)
+                        }
+                    )
+                }
+
                 // Testament Filter Pills (ALL, OT, NT)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -460,7 +561,17 @@ fun SearchScreen(
                 }
             }
         }
+
+    if (showLexiconSheet) {
+        WordStudySheet(
+            anchorVerse = null,
+            onSearchWordInBible = { word ->
+                searchQuery = word
+            },
+            onDismissRequest = { showLexiconSheet = false }
+        )
     }
+}
 
 @Composable
 private fun SearchResultCard(
@@ -582,6 +693,61 @@ private fun SearchResultCard(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text("Read Verse", color = AntiqueGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeartTopicCard(
+    topic: HeartTopic,
+    onSelectVerse: (com.crossthreads.bible.data.repository.HeartVerseRef) -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = topic.title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = AntiqueGold
+            )
+            Text(
+                text = topic.prompt,
+                style = MaterialTheme.typography.bodySmall.copy(fontFamily = ScriptureFontFamily),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                items(
+                    items = topic.verses,
+                    key = { v -> "ht_${topic.id}_${v.bookId}_${v.chapter}_${v.verseNumber}" }
+                ) { vRef ->
+                    Surface(
+                        onClick = { onSelectVerse(vRef) },
+                        shape = RoundedCornerShape(10.dp),
+                        color = AntiqueGold.copy(alpha = 0.16f),
+                        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f))
+                    ) {
+                        Text(
+                            text = vRef.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = AntiqueGold,
+                            maxLines = 1,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                        )
+                    }
                 }
             }
         }

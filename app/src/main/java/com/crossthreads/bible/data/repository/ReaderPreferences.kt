@@ -25,6 +25,7 @@ class ReaderPreferences(context: Context) {
         private const val KEY_USE_SERIF_SCRIPTURE = "use_serif_scripture"
         private const val KEY_SHOW_VERSE_NUMBERS = "show_verse_numbers"
         private const val KEY_DROP_CAP_ENABLED = "drop_cap_enabled"
+        private const val KEY_TRANSLATION_CODE = "active_translation_code"
     }
 
     var lastBookId: String
@@ -80,4 +81,8 @@ class ReaderPreferences(context: Context) {
     var dropCapEnabled: Boolean
         get() = prefs.getBoolean(KEY_DROP_CAP_ENABLED, true)
         set(value) = prefs.edit().putBoolean(KEY_DROP_CAP_ENABLED, value).apply()
+
+    var activeTranslationCode: String
+        get() = prefs.getString(KEY_TRANSLATION_CODE, BibleTranslation.BSB.code) ?: BibleTranslation.BSB.code
+        set(value) = prefs.edit().putString(KEY_TRANSLATION_CODE, value).apply()
 }

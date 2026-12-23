@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.crossthreads.bible.data.repository.BibleTranslation
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.theme.*
@@ -41,6 +42,7 @@ fun FontThemePopover(
     useSerifScripture: Boolean = true,
     showVerseNumbers: Boolean = true,
     dropCapEnabled: Boolean = true,
+    activeTranslation: BibleTranslation = BibleTranslation.BSB,
     availableVoices: List<TtsVoiceOption> = emptyList(),
     selectedVoiceName: String? = null,
     activeSoundscapeLabel: String? = null,
@@ -50,6 +52,7 @@ fun FontThemePopover(
     onUseSerifToggle: (Boolean) -> Unit = {},
     onShowVerseNumbersToggle: (Boolean) -> Unit = {},
     onDropCapToggle: (Boolean) -> Unit = {},
+    onTranslationSelected: (BibleTranslation) -> Unit = {},
     onWordsOfChristToggle: (Boolean) -> Unit = {},
     onVoiceSelected: (String) -> Unit = {},
     onOpenNarratorSettings: () -> Unit = {},
@@ -112,6 +115,36 @@ fun FontThemePopover(
                 }
 
                 HorizontalDivider()
+
+                // Translation Switcher (100% Offline Public Domain)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "TRANSLATION",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        letterSpacing = 1.sp
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        BibleTranslation.entries.forEach { translation ->
+                            PillOptionCard(
+                                title = translation.code,
+                                isSelected = activeTranslation == translation,
+                                onClick = { onTranslationSelected(translation) },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                    Text(
+                        text = "${activeTranslation.displayName} (${activeTranslation.year}) · ${activeTranslation.subtitle}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 11.sp
+                    )
+                }
 
                 // Theme Mode Selection
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
