@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -56,7 +57,10 @@ import com.crossthreads.bible.data.repository.StudyNoteRepository
 import com.crossthreads.bible.data.repository.StudyTrailRepository
 import androidx.compose.material.icons.filled.CheckCircle
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
+import com.crossthreads.bible.ui.memory.MemoryStudioDialog
 import com.crossthreads.bible.ui.navigation.Screen
+import com.crossthreads.bible.ui.quiettime.DailyScriptoriumDialog
+import com.crossthreads.bible.ui.reader.BibleAudioController
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.PerspectiveLensEmblem
@@ -64,6 +68,7 @@ import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.UiFontFamily
 import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
+import kotlinx.coroutines.launch
 import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,6 +79,7 @@ fun HomeScreen(
     onNavigateToTab: (Screen) -> Unit,
     onOpenTrivia: () -> Unit = { onNavigateToTab(Screen.Plans) },
     onOpenWidgetConfig: () -> Unit = {},
+    audioController: BibleAudioController? = null,
     studyTrail: List<TrailStop> = emptyList(),
     onSelectTrailStop: (Int, TrailStop) -> Unit = { _, _ -> },
     onSaveTrail: (List<TrailStop>) -> Unit = {}
@@ -84,7 +90,11 @@ fun HomeScreen(
     val planRepo = appContainer.readingPlanRepository
     val studyNoteRepo = appContainer.studyNoteRepository
     val studyTrailRepo = appContainer.studyTrailRepository
+    val bookmarkRepo = appContainer.bookmarkRepository
+    val memoryRepo = appContainer.memoryPracticeRepository
     var trailSaveTrigger by remember { mutableIntStateOf(0) }
+    var showDailyScriptorium by remember { mutableStateOf(false) }
+    var memoryVerseTarget by remember { mutableStateOf<BibleVerse?>(null) }
 
     val lastBookId = readerPrefs.lastBookId
     val lastChapter = readerPrefs.lastChapter
@@ -353,6 +363,97 @@ fun HomeScreen(
                     onClick = onOpenWidgetConfig,
                     modifier = Modifier.weight(1f)
                 )
+            }
+
+            // 5-Minute Daily Scriptorium + Scripture Memory Launch Row
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Surface(
+                    onClick = { showDailyScriptorium = true },
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier
+                        .weight(1.35f)
+                        .goldLeafFoilBorder(shape = RoundedCornerShape(16.dp), borderWidth = 1.dp, alpha = 0.72f)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Spa,
+                            contentDescription = null,
+                            tint = AntiqueGold,
+                            modifier = Modifier.size(22.dp)
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Daily Scriptorium",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1
+                            )
+                            Text(
+                                text = "5-min stillness, reading & prayer",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 10.sp,
+                                color = AntiqueGold,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
+
+                val coroutineScope = rememberCoroutineScope()
+                Surface(
+                    onClick = {
+                        coroutineScope.launch {
+                            val keys = bookmarkRepo.getBookmarkedVerseKeys()
+                            val dueKey = memoryRepo.getNextDueKey(keys)
+                                ?: spotlightNote?.canonicalKey
+                                ?: "PRO 3:5"
+                            memoryVerseTarget = BibleRepository.getVerseByKey(dueKey)
+                                ?: BibleRepository.getVerseByKey("PRO 3:5")
+                        }
+                    },
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.weight(0.95f)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Psychology,
+                            contentDescription = null,
+                            tint = AntiqueGold,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Column {
+                            Text(
+                                text = "Memorize",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1
+                            )
+                            Text(
+                                text = "SM-2 studio",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 10.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
             }
 
             // "What's on Your Heart?" Guided Perspectives Row
@@ -773,6 +874,23 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
         }
+    }
+
+    if (showDailyScriptorium) {
+        DailyScriptoriumDialog(
+            spotlightNote = spotlightNote,
+            audioController = audioController,
+            onOpenInReader = { bId, ch, vNum -> onNavigateToReader(bId, ch, vNum) },
+            onOpenThreads = { bId, ch, vNum -> onNavigateToThread(bId, ch, vNum) },
+            onDismissRequest = { showDailyScriptorium = false }
+        )
+    }
+
+    memoryVerseTarget?.let { targetVerse ->
+        MemoryStudioDialog(
+            verse = targetVerse,
+            onDismissRequest = { memoryVerseTarget = null }
+        )
     }
 }
 

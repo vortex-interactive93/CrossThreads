@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -303,7 +304,9 @@ internal fun HistoryItemCard(
 @Composable
 internal fun SavedItemCard(
     item: SavedHubItem,
+    masteryStage: Int? = null,
     onReadVerse: () -> Unit,
+    onMemorizeVerse: () -> Unit = {},
     onRemoveBookmark: () -> Unit
 ) {
     val verse = item.verse
@@ -370,6 +373,22 @@ internal fun SavedItemCard(
                             )
                         }
                     }
+
+                    if (masteryStage != null && masteryStage > 0) {
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = AntiqueGold.copy(alpha = 0.20f)
+                        ) {
+                            Text(
+                                text = if (masteryStage >= 3) "Mastered" else "Memory $masteryStage/4",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = AntiqueGold,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
                 }
 
                 IconButton(
@@ -420,8 +439,20 @@ internal fun SavedItemCard(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                TextButton(onClick = onMemorizeVerse) {
+                    Icon(
+                        imageVector = Icons.Default.Psychology,
+                        contentDescription = "Memorize",
+                        modifier = Modifier.size(16.dp),
+                        tint = AntiqueGold
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Memorize", color = AntiqueGold)
+                }
+
                 TextButton(onClick = onReadVerse) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.MenuBook,

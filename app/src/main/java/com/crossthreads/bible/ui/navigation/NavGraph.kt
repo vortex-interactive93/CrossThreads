@@ -178,6 +178,7 @@ fun MainScreen(
                                 }
                                 context.startActivity(intent)
                             },
+                            audioController = viewModel.audioController,
                             studyTrail = viewModel.studyTrail,
                             onSelectTrailStop = { index, stop ->
                                 viewModel.selectTrailStop(index, stop)

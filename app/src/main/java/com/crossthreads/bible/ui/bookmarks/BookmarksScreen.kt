@@ -71,6 +71,7 @@ import com.crossthreads.bible.data.repository.StudyBackupManager
 import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.common.JournalEntryDialog
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
+import com.crossthreads.bible.ui.memory.MemoryStudioDialog
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -98,6 +99,7 @@ fun BookmarksScreen(
     val journalRepo = appContainer.journalRepository
     val studyTrailRepo = appContainer.studyTrailRepository
     val cloudSyncRepo = appContainer.cloudSyncRepository
+    val memoryRepo = appContainer.memoryPracticeRepository
 
     var selectedFilter by remember { mutableStateOf("All") }
     var selectedColorFilter by remember { mutableStateOf<HighlightColor?>(null) }
@@ -129,6 +131,8 @@ fun BookmarksScreen(
     var editingJournalEntry by remember { mutableStateOf<JournalEntry?>(null) }
     var showImportTrailDialog by remember { mutableStateOf(false) }
     var shareCodeInput by remember { mutableStateOf("") }
+    var memorizeVerseTarget by remember { mutableStateOf<BibleVerse?>(null) }
+    val memoryProgressMap = remember(refreshTrigger, studyDataVersion) { memoryRepo.getAllProgress() }
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
@@ -596,9 +600,11 @@ fun BookmarksScreen(
                                 items(filteredItems, key = { "all_item_${it.verse.canonicalKey}" }) { item ->
                                     SavedItemCard(
                                         item = item,
+                                        masteryStage = memoryProgressMap[item.verse.canonicalKey]?.masteryStage,
                                         onReadVerse = {
                                             onNavigateToVerse(item.verse.bookId, item.verse.chapter, item.verse.verseNumber)
                                         },
+                                        onMemorizeVerse = { memorizeVerseTarget = item.verse },
                                         onRemoveBookmark = { removeSavedItem(item) }
                                     )
                                 }
@@ -626,9 +632,11 @@ fun BookmarksScreen(
                         items(filteredItems, key = { "saved_item_${it.verse.canonicalKey}" }) { item ->
                             SavedItemCard(
                                 item = item,
+                                masteryStage = memoryProgressMap[item.verse.canonicalKey]?.masteryStage,
                                 onReadVerse = {
                                     onNavigateToVerse(item.verse.bookId, item.verse.chapter, item.verse.verseNumber)
                                 },
+                                onMemorizeVerse = { memorizeVerseTarget = item.verse },
                                 onRemoveBookmark = { removeSavedItem(item) }
                             )
                         }
@@ -679,6 +687,14 @@ fun BookmarksScreen(
                 }
             },
             onDismiss = { showImportTrailDialog = false }
+        )
+    }
+
+    memorizeVerseTarget?.let { targetVerse ->
+        MemoryStudioDialog(
+            verse = targetVerse,
+            onPracticeSaved = { refreshTrigger++ },
+            onDismissRequest = { memorizeVerseTarget = null }
         )
     }
 }

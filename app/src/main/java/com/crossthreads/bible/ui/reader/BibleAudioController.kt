@@ -147,6 +147,8 @@ class BibleAudioController(
                 loc != null && (loc.language.equals("en", ignoreCase = true) || loc == Locale.US || loc == Locale.ENGLISH)
             }.sortedWith(
                 compareBy<Voice> { it.isNetworkConnectionRequired }
+                    .thenByDescending { it.quality }
+                    .thenBy { it.latency }
                     .thenBy { it.name }
             )
 
@@ -157,6 +159,7 @@ class BibleAudioController(
                 )
             }
 
+            val friendlyNames = listOf("Warm Narrator", "Classic Studio", "Calm Storyteller", "Clear Reader", "Gentle Guide", "Deep Baritone")
             val regionCounters = mutableMapOf<String, Int>()
 
             val voiceOptions = englishCandidateVoices.map { v ->
@@ -173,7 +176,9 @@ class BibleAudioController(
                 val count = (regionCounters[regionCategory] ?: 0) + 1
                 regionCounters[regionCategory] = count
 
-                val label = "$regionCategory Voice $count"
+                val friendlySlot = friendlyNames[(count - 1) % friendlyNames.size]
+                val suffix = if (count > friendlyNames.size) " ${(count - 1) / friendlyNames.size + 1}" else ""
+                val label = "$regionCategory · $friendlySlot$suffix"
 
                 val lowerName = v.name.lowercase(Locale.US)
                 val toneCategory = when {
@@ -186,7 +191,7 @@ class BibleAudioController(
                     name = v.name,
                     label = label,
                     isOffline = isOffline,
-                    isHighQuality = true,
+                    isHighQuality = v.quality >= Voice.QUALITY_HIGH,
                     region = regionCategory,
                     toneCategory = toneCategory
                 )

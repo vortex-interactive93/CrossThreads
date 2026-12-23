@@ -15,6 +15,7 @@ import com.crossthreads.bible.data.repository.CloudSyncRepository
 import com.crossthreads.bible.data.repository.ContentPackRepository
 import com.crossthreads.bible.data.repository.GuidedPerspectivesRepository
 import com.crossthreads.bible.data.repository.JournalRepository
+import com.crossthreads.bible.data.repository.MemoryPracticeRepository
 import com.crossthreads.bible.data.repository.ReaderPreferences
 import com.crossthreads.bible.data.repository.ReadingHistoryRepository
 import com.crossthreads.bible.data.repository.ReadingPlanRepository
@@ -44,6 +45,7 @@ class AppContainer(context: Context) {
     val bookmarkRepository: BookmarkRepository by lazy { BookmarkRepository(appContext) }
     val annotationRepository: AnnotationRepository by lazy { AnnotationRepository(appContext) }
     val journalRepository: JournalRepository by lazy { JournalRepository(appContext) }
+    val memoryPracticeRepository: MemoryPracticeRepository by lazy { MemoryPracticeRepository(appContext) }
     val readingHistoryRepository: ReadingHistoryRepository by lazy { ReadingHistoryRepository(appContext) }
     val studyTrailRepository: StudyTrailRepository by lazy { StudyTrailRepository(appContext) }
     val cloudSyncRepository: CloudSyncRepository by lazy { CloudSyncRepository(appContext) }

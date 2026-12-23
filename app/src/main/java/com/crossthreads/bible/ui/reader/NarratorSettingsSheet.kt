@@ -174,7 +174,7 @@ fun NarratorSettingsSheet(
                         contentPadding = PaddingValues(8.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        items(displayedVoices) { voice ->
+                        items(displayedVoices, key = { "voice_${it.name}" }) { voice ->
                             val isSelected = audioController.selectedVoiceName == voice.name
                             val isFav = audioController.isFavoriteVoice(voice.name)
 
@@ -187,14 +187,15 @@ fun NarratorSettingsSheet(
                             ) {
                                 Row(
                                     modifier = Modifier
-                                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                                        .padding(horizontal = 10.dp, vertical = 7.dp)
                                         .fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        modifier = Modifier.weight(1f)
                                     ) {
                                         IconButton(
                                             onClick = { audioController.toggleFavoriteVoice(voice.name) },
@@ -212,21 +213,39 @@ fun NarratorSettingsSheet(
                                             text = voice.label,
                                             style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                            color = if (isSelected) AntiqueGold else MaterialTheme.colorScheme.onSurface
+                                            color = if (isSelected) AntiqueGold else MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1
                                         )
                                     }
 
-                                    if (voice.isOffline) {
-                                        Surface(
-                                            shape = RoundedCornerShape(8.dp),
-                                            color = AntiqueGold.copy(alpha = 0.12f)
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        if (voice.isOffline) {
+                                            Surface(
+                                                shape = RoundedCornerShape(8.dp),
+                                                color = AntiqueGold.copy(alpha = 0.12f)
+                                            ) {
+                                                Text(
+                                                    text = "Offline",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontSize = 10.sp,
+                                                    color = AntiqueGold,
+                                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                )
+                                            }
+                                        }
+
+                                        IconButton(
+                                            onClick = { audioController.previewVoice(voice.name) },
+                                            modifier = Modifier.size(28.dp)
                                         ) {
-                                            Text(
-                                                text = "Offline",
-                                                style = MaterialTheme.typography.labelSmall,
-                                                fontSize = 10.sp,
-                                                color = AntiqueGold,
-                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                            Icon(
+                                                imageVector = Icons.Default.PlayArrow,
+                                                contentDescription = "Preview ${voice.label}",
+                                                tint = AntiqueGold,
+                                                modifier = Modifier.size(18.dp)
                                             )
                                         }
                                     }
