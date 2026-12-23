@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.Tune
@@ -39,16 +40,20 @@ fun FontThemePopover(
     lineSpacingMode: LineSpacingMode = LineSpacingMode.COMFORTABLE,
     useSerifScripture: Boolean = true,
     showVerseNumbers: Boolean = true,
+    dropCapEnabled: Boolean = true,
     availableVoices: List<TtsVoiceOption> = emptyList(),
     selectedVoiceName: String? = null,
+    activeSoundscapeLabel: String? = null,
     onThemeSelected: (ThemeMode) -> Unit,
     onFontSizeChanged: (Float) -> Unit,
     onLineSpacingSelected: (LineSpacingMode) -> Unit = {},
     onUseSerifToggle: (Boolean) -> Unit = {},
     onShowVerseNumbersToggle: (Boolean) -> Unit = {},
+    onDropCapToggle: (Boolean) -> Unit = {},
     onWordsOfChristToggle: (Boolean) -> Unit = {},
     onVoiceSelected: (String) -> Unit = {},
     onOpenNarratorSettings: () -> Unit = {},
+    onOpenSoundscape: (() -> Unit)? = null,
     onDismissRequest: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -327,6 +332,35 @@ fun FontThemePopover(
                             )
                         )
                     }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Illuminated Drop Cap",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "Style the opening letter of verse 1 like a classic manuscript",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Switch(
+                            checked = dropCapEnabled,
+                            onCheckedChange = onDropCapToggle,
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = MaterialTheme.colorScheme.surface,
+                                checkedTrackColor = AntiqueGold
+                            )
+                        )
+                    }
                 }
 
                 HorizontalDivider()
@@ -351,6 +385,30 @@ fun FontThemePopover(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("Choose Narrator Voice & Tuning", fontWeight = FontWeight.SemiBold)
+                }
+
+                if (onOpenSoundscape != null) {
+                    OutlinedButton(
+                        onClick = {
+                            onOpenSoundscape()
+                            onDismissRequest()
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f)),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = AntiqueGold
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.GraphicEq,
+                            contentDescription = "Scriptorium Soundscapes",
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        val suffix = activeSoundscapeLabel?.let { " · $it" }.orEmpty()
+                        Text("Scriptorium Soundscapes$suffix", fontWeight = FontWeight.SemiBold)
+                    }
                 }
             }
         }

@@ -48,6 +48,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -79,6 +81,7 @@ fun MemoryStudioDialog(
 ) {
     val appContainer = rememberAppContainer()
     val memoryRepo = appContainer.memoryPracticeRepository
+    val haptic = LocalHapticFeedback.current
     val existingProgress = remember(verse.canonicalKey) { memoryRepo.getProgress(verse.canonicalKey) }
 
     var stage by remember(verse.canonicalKey) { mutableIntStateOf(0) }
@@ -381,7 +384,10 @@ fun MemoryStudioDialog(
                                                     color = AntiqueGold
                                                 )
                                                 OutlinedButton(
-                                                    onClick = { isRecallRevealed = true },
+                                                    onClick = {
+                                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                        isRecallRevealed = true
+                                                    },
                                                     shape = RoundedCornerShape(12.dp),
                                                     border = BorderStroke(1.dp, AntiqueGold),
                                                     colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold)
@@ -415,6 +421,7 @@ fun MemoryStudioDialog(
                                                     val isAgain = grade == MemoryGrade.AGAIN
                                                     Button(
                                                         onClick = {
+                                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                             val result = memoryRepo.recordReview(verse.canonicalKey, grade)
                                                             completedProgress = result
                                                             appContainer.notifyStudyDataChanged()
@@ -483,7 +490,10 @@ fun MemoryStudioDialog(
 
                             if (stage < 3) {
                                 Button(
-                                    onClick = { stage++ },
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        stage++
+                                    },
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
                                     modifier = Modifier.weight(1f)

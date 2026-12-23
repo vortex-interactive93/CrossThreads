@@ -33,6 +33,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -63,6 +64,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -77,7 +80,9 @@ import com.crossthreads.bible.data.model.StudyNote
 import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.common.rememberIsWideStudySpread
+import com.crossthreads.bible.ui.reader.AmbientSoundscapeController
 import com.crossthreads.bible.ui.reader.BibleAudioController
+import com.crossthreads.bible.ui.reader.SoundscapeSheet
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
@@ -96,13 +101,16 @@ private val QuietStages = listOf("Stillness", "Scripture", "Reflect", "Pray")
 fun DailyScriptoriumDialog(
     spotlightNote: StudyNote?,
     audioController: BibleAudioController? = null,
+    soundscapeController: AmbientSoundscapeController? = null,
     onOpenInReader: (String, Int, Int) -> Unit,
     onOpenThreads: (String, Int, Int) -> Unit,
     onDismissRequest: () -> Unit
 ) {
     val appContainer = rememberAppContainer()
     val coroutineScope = rememberCoroutineScope()
+    val haptic = LocalHapticFeedback.current
 
+    var showSoundscapeSheet by remember { mutableStateOf(false) }
     var stage by remember { mutableIntStateOf(0) }
     var remainingSeconds by remember { mutableIntStateOf(60) }
     var isTimerRunning by remember { mutableStateOf(true) }
@@ -196,8 +204,57 @@ fun DailyScriptoriumDialog(
                             }
                         }
 
-                        IconButton(onClick = onDismissRequest) {
-                            Icon(Icons.Default.Close, contentDescription = "Close Daily Scriptorium")
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            if (soundscapeController != null) {
+                                Surface(
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        showSoundscapeSheet = true
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = if (soundscapeController.isPlaying) {
+                                        AntiqueGold.copy(alpha = 0.22f)
+                                    } else {
+                                        MaterialTheme.colorScheme.surfaceVariant
+                                    },
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (soundscapeController.isPlaying) AntiqueGold.copy(alpha = 0.65f)
+                                        else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+                                    )
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.GraphicEq,
+                                            contentDescription = "Ambience",
+                                            tint = if (soundscapeController.isPlaying) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(13.dp)
+                                        )
+                                        Text(
+                                            text = if (soundscapeController.isPlaying) {
+                                                soundscapeController.selectedSoundscape.title
+                                            } else {
+                                                "Ambience"
+                                            },
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (soundscapeController.isPlaying) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 1
+                                        )
+                                    }
+                                }
+                            }
+
+                            IconButton(onClick = onDismissRequest) {
+                                Icon(Icons.Default.Close, contentDescription = "Close Daily Scriptorium")
+                            }
                         }
                     }
 
@@ -590,7 +647,10 @@ fun DailyScriptoriumDialog(
 
                             if (stage < 3) {
                                 Button(
-                                    onClick = { stage++ },
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        stage++
+                                    },
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
                                     modifier = Modifier.weight(1f)
@@ -602,6 +662,7 @@ fun DailyScriptoriumDialog(
                             } else {
                                 Button(
                                     onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         val verse = spotlightVerse
                                         val body = prayerText.trim()
                                         if (body.isNotEmpty()) {
@@ -633,5 +694,12 @@ fun DailyScriptoriumDialog(
                 }
             }
         }
+    }
+
+    if (showSoundscapeSheet && soundscapeController != null) {
+        SoundscapeSheet(
+            soundscapeController = soundscapeController,
+            onDismissRequest = { showSoundscapeSheet = false }
+        )
     }
 }

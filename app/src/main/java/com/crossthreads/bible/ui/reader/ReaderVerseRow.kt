@@ -8,9 +8,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EditNote
@@ -45,6 +47,58 @@ import com.crossthreads.bible.ui.theme.spokenVerseHalo
 
 private val WORDS_OF_CHRIST_REGEX = Regex("""<wj>(.*?)</wj>""")
 
+internal data class DropCapParts(
+    val leadingPrefix: String,
+    val initialChar: Char,
+    val remainderText: String,
+    val isWordsOfChrist: Boolean
+)
+
+/**
+ * Extracts the opening alphabetic character from [rawText] for an illuminated manuscript Drop Cap,
+ * safely skipping opening `<wj>` tags and leading quotes/punctuation without breaking `<wj>...</wj>` pairs.
+ */
+internal fun extractDropCap(rawText: String): DropCapParts? {
+    if (rawText.isBlank()) return null
+
+    var index = 0
+    var insideWj = false
+    val leadingPrefix = StringBuilder()
+
+    while (index < rawText.length) {
+        if (rawText.startsWith("<wj>", index)) {
+            insideWj = true
+            index += 4
+            continue
+        }
+        if (rawText.startsWith("</wj>", index)) {
+            insideWj = false
+            index += 5
+            continue
+        }
+        val ch = rawText[index]
+        if (ch.isLetter()) {
+            val tail = rawText.substring(index + 1)
+            val remainder = if (insideWj && !tail.startsWith("</wj>")) {
+                "<wj>$tail"
+            } else {
+                tail.removePrefix("</wj>")
+            }
+            return DropCapParts(
+                leadingPrefix = leadingPrefix.toString(),
+                initialChar = ch.uppercaseChar(),
+                remainderText = remainder,
+                isWordsOfChrist = insideWj
+            )
+        }
+        if (!ch.isWhitespace()) {
+            leadingPrefix.append(ch)
+        }
+        index++
+    }
+    return null
+}
+
 internal fun getWordsOfChristColor(themeMode: ThemeMode): Color {
     return when (themeMode) {
         ThemeMode.DARK -> Color(0xFFE06C65) // Warm coral-crimson for Midnight & Gold
@@ -65,6 +119,7 @@ internal fun VerseRow(
     lineSpacingMode: LineSpacingMode = LineSpacingMode.COMFORTABLE,
     useSerifScripture: Boolean = true,
     showVerseNumbers: Boolean = true,
+    dropCapEnabled: Boolean = true,
     isSelected: Boolean,
     isPulseTarget: Boolean,
     pulseAlphaValue: Float,
@@ -124,9 +179,15 @@ internal fun VerseRow(
         ) {
             val wordsOfChristColor = getWordsOfChristColor(currentTheme)
             val scriptureFont = if (useSerifScripture) ScriptureFontFamily else UiFontFamily
+            val dropCapParts = if (dropCapEnabled && verse.verseNumber == 1) {
+                extractDropCap(verse.text)
+            } else {
+                null
+            }
+            val bodySourceText = dropCapParts?.remainderText ?: verse.text
 
             val annotatedText = buildAnnotatedString {
-                if (showVerseNumbers) {
+                if (showVerseNumbers && dropCapParts == null) {
                     withStyle(
                         style = SpanStyle(
                             color = AntiqueGold,
@@ -139,15 +200,31 @@ internal fun VerseRow(
                     }
                 }
 
-                if (wordsOfChristEnabled && verse.text.contains("<wj>")) {
+                if (dropCapParts != null && dropCapParts.leadingPrefix.isNotEmpty()) {
+                    withStyle(
+                        style = SpanStyle(
+                            color = if (dropCapParts.isWordsOfChrist && wordsOfChristEnabled) {
+                                wordsOfChristColor
+                            } else {
+                                MaterialTheme.colorScheme.onBackground
+                            },
+                            fontFamily = scriptureFont,
+                            fontSize = fontSizeSp.sp
+                        )
+                    ) {
+                        append(dropCapParts.leadingPrefix)
+                    }
+                }
+
+                if (wordsOfChristEnabled && bodySourceText.contains("<wj>")) {
                     var lastEnd = 0
-                    for (match in WORDS_OF_CHRIST_REGEX.findAll(verse.text)) {
+                    for (match in WORDS_OF_CHRIST_REGEX.findAll(bodySourceText)) {
                         val start = match.range.first
                         val end = match.range.last + 1
                         val spokenText = match.groupValues[1]
 
                         if (start > lastEnd) {
-                            val normalText = verse.text.substring(lastEnd, start)
+                            val normalText = bodySourceText.substring(lastEnd, start)
                             withStyle(
                                 style = SpanStyle(
                                     color = MaterialTheme.colorScheme.onBackground,
@@ -172,8 +249,8 @@ internal fun VerseRow(
                         lastEnd = end
                     }
 
-                    if (lastEnd < verse.text.length) {
-                        val normalText = verse.text.substring(lastEnd)
+                    if (lastEnd < bodySourceText.length) {
+                        val normalText = bodySourceText.substring(lastEnd)
                         withStyle(
                             style = SpanStyle(
                                 color = MaterialTheme.colorScheme.onBackground,
@@ -185,7 +262,11 @@ internal fun VerseRow(
                         }
                     }
                 } else {
-                    val cleanText = verse.plainText
+                    val cleanText = if (dropCapParts != null) {
+                        bodySourceText.replace("<wj>", "").replace("</wj>", "")
+                    } else {
+                        verse.plainText
+                    }
                     withStyle(
                         style = SpanStyle(
                             color = MaterialTheme.colorScheme.onBackground,
@@ -196,6 +277,34 @@ internal fun VerseRow(
                         append(cleanText)
                     }
                 }
+            }
+
+            if (dropCapParts != null) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = AntiqueGold.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f)),
+                    modifier = Modifier.padding(top = 3.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = dropCapParts.initialChar.toString(),
+                            fontFamily = ScriptureFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = (fontSizeSp * 1.95f).sp,
+                            lineHeight = (fontSizeSp * 1.95f).sp,
+                            color = if (dropCapParts.isWordsOfChrist && wordsOfChristEnabled) {
+                                wordsOfChristColor
+                            } else {
+                                AntiqueGold
+                            }
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(10.dp))
             }
 
             Text(

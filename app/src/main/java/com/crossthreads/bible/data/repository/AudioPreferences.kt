@@ -8,7 +8,9 @@ data class AudioPreferencesSnapshot(
     val speechRate: Float = 1.0f,
     val pitch: Float = 0.95f,
     val continuousPlayback: Boolean = false,
-    val favoriteVoices: Set<String> = emptySet()
+    val favoriteVoices: Set<String> = emptySet(),
+    val ambientSoundscapeId: String = "OFF",
+    val ambientVolume: Float = 0.40f
 )
 
 class AudioPreferences(context: Context) {
@@ -23,6 +25,8 @@ class AudioPreferences(context: Context) {
         private const val KEY_PITCH = "pitch"
         private const val KEY_CONTINUOUS_PLAYBACK = "continuous_playback"
         private const val KEY_FAVORITE_VOICES = "favorite_voice_names"
+        private const val KEY_AMBIENT_SOUNDSCAPE = "ambient_soundscape_id"
+        private const val KEY_AMBIENT_VOLUME = "ambient_volume"
     }
 
     var selectedVoiceName: String?
@@ -45,13 +49,23 @@ class AudioPreferences(context: Context) {
         get() = prefs.getStringSet(KEY_FAVORITE_VOICES, emptySet())?.toSet() ?: emptySet()
         set(value) = prefs.edit().putStringSet(KEY_FAVORITE_VOICES, value.toSet()).apply()
 
+    var ambientSoundscapeId: String
+        get() = prefs.getString(KEY_AMBIENT_SOUNDSCAPE, "OFF") ?: "OFF"
+        set(value) = prefs.edit().putString(KEY_AMBIENT_SOUNDSCAPE, value).apply()
+
+    var ambientVolume: Float
+        get() = prefs.getFloat(KEY_AMBIENT_VOLUME, 0.40f).coerceIn(0.05f, 1.0f)
+        set(value) = prefs.edit().putFloat(KEY_AMBIENT_VOLUME, value.coerceIn(0.05f, 1.0f)).apply()
+
     fun exportSnapshot(): AudioPreferencesSnapshot {
         return AudioPreferencesSnapshot(
             selectedVoiceName = selectedVoiceName.orEmpty(),
             speechRate = speechRate,
             pitch = pitch,
             continuousPlayback = continuousPlayback,
-            favoriteVoices = favoriteVoiceNames
+            favoriteVoices = favoriteVoiceNames,
+            ambientSoundscapeId = ambientSoundscapeId,
+            ambientVolume = ambientVolume
         )
     }
 
@@ -64,6 +78,8 @@ class AudioPreferences(context: Context) {
         editor.putFloat(KEY_PITCH, snapshot.pitch.coerceIn(0.75f, 1.20f))
         editor.putBoolean(KEY_CONTINUOUS_PLAYBACK, snapshot.continuousPlayback)
         editor.putStringSet(KEY_FAVORITE_VOICES, snapshot.favoriteVoices.toSet())
+        editor.putString(KEY_AMBIENT_SOUNDSCAPE, snapshot.ambientSoundscapeId)
+        editor.putFloat(KEY_AMBIENT_VOLUME, snapshot.ambientVolume.coerceIn(0.05f, 1.0f))
         editor.apply()
     }
 }

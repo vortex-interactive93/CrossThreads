@@ -4,9 +4,13 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -14,6 +18,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -28,6 +34,7 @@ import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -43,9 +50,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -71,6 +81,7 @@ fun ReaderScreen(
     currentBookId: String,
     currentChapter: Int,
     audioController: BibleAudioController = rememberBibleAudioController(LocalContext.current),
+    soundscapeController: AmbientSoundscapeController? = null,
     targetVerseNumber: Int? = null,
     currentTheme: ThemeMode,
     currentFontSizeSp: Float,
@@ -79,6 +90,7 @@ fun ReaderScreen(
     lineSpacingMode: LineSpacingMode = LineSpacingMode.COMFORTABLE,
     useSerifScripture: Boolean = true,
     showVerseNumbers: Boolean = true,
+    dropCapEnabled: Boolean = true,
     returnToTriviaLabel: String? = null,
     openBottomSheetOnVerseNumber: Int? = null,
     studyTrail: List<TrailStop> = emptyList(),
@@ -88,6 +100,7 @@ fun ReaderScreen(
     onLineSpacingChanged: (LineSpacingMode) -> Unit = {},
     onUseSerifToggle: (Boolean) -> Unit = {},
     onShowVerseNumbersToggle: (Boolean) -> Unit = {},
+    onDropCapToggle: (Boolean) -> Unit = {},
     onWordsOfChristToggle: (Boolean) -> Unit = {},
     onCleanReaderModeToggle: (Boolean) -> Unit = {},
     onReturnToTrivia: () -> Unit = {},
@@ -191,6 +204,30 @@ fun ReaderScreen(
     var showBookPicker by remember { mutableStateOf(false) }
     var showFontThemePopover by remember { mutableStateOf(false) }
     var showNarratorSettingsSheet by remember { mutableStateOf(false) }
+    var showSoundscapeSheet by remember { mutableStateOf(false) }
+    val latestFontSizeSp by rememberUpdatedState(currentFontSizeSp)
+    val latestOnFontSizeChanged by rememberUpdatedState(onFontSizeChanged)
+    val rawScrollProgress by remember {
+        derivedStateOf {
+            val total = listState.layoutInfo.totalItemsCount
+            if (total <= 1) {
+                0f
+            } else {
+                val visible = listState.layoutInfo.visibleItemsInfo.size.coerceAtLeast(1)
+                val maxIndex = (total - visible).coerceAtLeast(1)
+                if (!listState.canScrollForward && listState.firstVisibleItemIndex > 0) {
+                    1f
+                } else {
+                    (listState.firstVisibleItemIndex.toFloat() / maxIndex.toFloat()).coerceIn(0f, 1f)
+                }
+            }
+        }
+    }
+    val smoothScrollProgress by animateFloatAsState(
+        targetValue = rawScrollProgress,
+        animationSpec = tween(durationMillis = 180),
+        label = "ChapterReadProgress"
+    )
     var activeVerseForBottomSheet by remember { mutableStateOf<BibleVerse?>(null) }
     var bookmarkRefreshTrigger by remember { mutableIntStateOf(0) }
     var annotationRefreshTrigger by remember { mutableIntStateOf(0) }
@@ -323,6 +360,7 @@ fun ReaderScreen(
             lineSpacingMode = lineSpacingMode,
             useSerifScripture = useSerifScripture,
             showVerseNumbers = showVerseNumbers,
+            dropCapEnabled = dropCapEnabled,
             activePlanDay = activePlanDay,
             activeCompletedDays = activeCompletedDays,
             onMarkDayCompleted = { dayNum -> onMarkDayCompletedLambda(dayNum) },
@@ -562,6 +600,18 @@ fun ReaderScreen(
                         }
                     )
                 }
+
+                // Antique Gold Reading Progress Hairline
+                if (!isLoading && verses.isNotEmpty()) {
+                    LinearProgressIndicator(
+                        progress = { smoothScrollProgress },
+                        color = AntiqueGold,
+                        trackColor = Color.Transparent,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(2.dp)
+                    )
+                }
             }
         },
         bottomBar = {
@@ -595,6 +645,26 @@ fun ReaderScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .scriptoriumBackground(currentTheme)
+                .pointerInput(Unit) {
+                    // Only intercept two-finger pinch-to-zoom so 1-finger scrolling stays native
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false)
+                        do {
+                            val event = awaitPointerEvent()
+                            val pressedCount = event.changes.count { it.pressed }
+                            if (pressedCount >= 2) {
+                                val zoomChange = event.calculateZoom()
+                                if (zoomChange != 1f) {
+                                    val updatedSize = (latestFontSizeSp * zoomChange).coerceIn(14f, 28f)
+                                    latestOnFontSizeChanged(updatedSize)
+                                    event.changes.forEach { change ->
+                                        if (change.pressed) change.consume()
+                                    }
+                                }
+                            }
+                        } while (event.changes.any { it.pressed })
+                    }
+                }
         ) {
             val isWideScreen = maxWidth >= 600.dp
 
@@ -732,16 +802,26 @@ fun ReaderScreen(
             lineSpacingMode = lineSpacingMode,
             useSerifScripture = useSerifScripture,
             showVerseNumbers = showVerseNumbers,
+            dropCapEnabled = dropCapEnabled,
             availableVoices = audioController.availableVoices,
             selectedVoiceName = audioController.selectedVoiceName,
+            activeSoundscapeLabel = soundscapeController?.let {
+                if (it.isPlaying) it.selectedSoundscape.title else "Off"
+            },
             onThemeSelected = onThemeChanged,
             onFontSizeChanged = onFontSizeChanged,
             onLineSpacingSelected = onLineSpacingChanged,
             onUseSerifToggle = onUseSerifToggle,
             onShowVerseNumbersToggle = onShowVerseNumbersToggle,
+            onDropCapToggle = onDropCapToggle,
             onWordsOfChristToggle = onWordsOfChristToggle,
             onVoiceSelected = { voiceName -> audioController.selectVoice(voiceName) },
             onOpenNarratorSettings = { showNarratorSettingsSheet = true },
+            onOpenSoundscape = if (soundscapeController != null) {
+                { showSoundscapeSheet = true }
+            } else {
+                null
+            },
             onDismissRequest = { showFontThemePopover = false }
         )
     }
@@ -749,7 +829,20 @@ fun ReaderScreen(
     if (showNarratorSettingsSheet) {
         NarratorSettingsSheet(
             audioController = audioController,
+            soundscapeController = soundscapeController,
+            onOpenSoundscape = if (soundscapeController != null) {
+                { showSoundscapeSheet = true }
+            } else {
+                null
+            },
             onDismissRequest = { showNarratorSettingsSheet = false }
+        )
+    }
+
+    if (showSoundscapeSheet && soundscapeController != null) {
+        SoundscapeSheet(
+            soundscapeController = soundscapeController,
+            onDismissRequest = { showSoundscapeSheet = false }
         )
     }
 }

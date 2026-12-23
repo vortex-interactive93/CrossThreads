@@ -97,6 +97,7 @@ class BibleAudioController(
         private set
 
     var onRequestNextChapter: (() -> Unit)? = null
+    var onSleepTimerFinished: (() -> Unit)? = null
 
     private var currentVerses: List<BibleVerse> = emptyList()
     private var currentIndex: Int = 0
@@ -111,6 +112,7 @@ class BibleAudioController(
                         sleepTimerRemainingSeconds = 0
                         stop()
                         setSleepTimer(SleepTimerOption.OFF)
+                        onSleepTimerFinished?.invoke()
                         return
                     } else {
                         sleepTimerRemainingSeconds = rem - 1
@@ -313,6 +315,7 @@ class BibleAudioController(
         if (sleepTimerOption == SleepTimerOption.END_OF_CHAPTER) {
             stop()
             setSleepTimer(SleepTimerOption.OFF)
+            onSleepTimerFinished?.invoke()
         } else if (continuousPlayback && onRequestNextChapter != null) {
             mainHandler.post {
                 onRequestNextChapter?.invoke()

@@ -1,5 +1,7 @@
 package com.crossthreads.bible.ui.reader
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -31,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,7 +50,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontStyle
@@ -102,6 +107,16 @@ internal fun CrossThreadGraphCard(
     }
     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
     val textMeasurer = rememberTextMeasurer()
+    val haptic = LocalHapticFeedback.current
+
+    val drawProgress = remember(anchorVerse.canonicalKey) { Animatable(0f) }
+    LaunchedEffect(anchorVerse.canonicalKey) {
+        drawProgress.snapTo(0f)
+        drawProgress.animateTo(
+            targetValue = 1f,
+            animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing)
+        )
+    }
 
     val transition = rememberInfiniteTransition(label = "ThreadMapPulse")
     val pulseProgress by transition.animateFloat(
@@ -165,6 +180,7 @@ internal fun CrossThreadGraphCard(
                                 hypot(tapOffset.x - node.position.x, tapOffset.y - node.position.y)
                             }
                             if (hit != null && hypot(tapOffset.x - hit.position.x, tapOffset.y - hit.position.y) <= 70f) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 selectedCanonicalKey = hit.verse.canonicalKey
                             }
                         }
@@ -190,7 +206,10 @@ internal fun CrossThreadGraphCard(
                     style = Stroke(width = 1.dp.toPx())
                 )
 
-                // Draw curved Bézier threads + traveling light bead
+                val sweepFraction = drawProgress.value
+                val nodeReveal = ((sweepFraction - 0.50f) / 0.50f).coerceIn(0f, 1f)
+
+                // Draw curved Bézier threads sweeping outward + traveling light bead
                 nodes.forEachIndexed { index, node ->
                     val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
                     val threadColor = if (node.isOldTestament) OtThreadColor else NtThreadColor
@@ -198,10 +217,7 @@ internal fun CrossThreadGraphCard(
                     val controlY = center.y + (node.position.y - center.y) * 0.18f + (if (index % 2 == 0) -18f else 18f)
                     val p1 = Offset(controlX, controlY)
 
-                    val path = Path().apply {
-                        moveTo(center.x, center.y)
-                        quadraticTo(p1.x, p1.y, node.position.x, node.position.y)
-                    }
+                    val path = buildPartialQuadraticPath(center, p1, node.position, sweepFraction)
 
                     if (node.isKeyThread || isSelected) {
                         drawPath(
@@ -224,38 +240,46 @@ internal fun CrossThreadGraphCard(
                         )
                     )
 
-                    val t = ((pulseProgress + index * 0.14f) % 1f)
-                    val pulsePos = evalQuadraticBezier(center, p1, node.position, t)
-                    drawCircle(
-                        color = HighlightThreadColor.copy(alpha = if (isSelected) 0.95f else 0.55f),
-                        radius = if (isSelected) 3.4.dp.toPx() else 2.2.dp.toPx(),
-                        center = pulsePos
-                    )
+                    if (nodeReveal > 0f) {
+                        val t = ((pulseProgress + index * 0.14f) % 1f)
+                        val pulsePos = evalQuadraticBezier(center, p1, node.position, t)
+                        drawCircle(
+                            color = HighlightThreadColor.copy(alpha = (if (isSelected) 0.95f else 0.55f) * nodeReveal),
+                            radius = (if (isSelected) 3.4.dp.toPx() else 2.2.dp.toPx()) * (0.4f + 0.6f * nodeReveal),
+                            center = pulsePos
+                        )
+                    }
                 }
 
-                // Draw satellite verse nodes
-                nodes.forEach { node ->
-                    val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
-                    val nodeColor = if (node.isOldTestament) OtThreadColor else NtThreadColor
-                    val baseRadius = when {
-                        isSelected -> 9.5.dp.toPx()
-                        node.isKeyThread -> 7.dp.toPx()
-                        else -> 5.5.dp.toPx()
-                    }
+                // Draw satellite verse nodes fading/scaling in as threads arrive
+                if (nodeReveal > 0f) {
+                    nodes.forEach { node ->
+                        val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
+                        val nodeColor = if (node.isOldTestament) OtThreadColor else NtThreadColor
+                        val baseRadius = when {
+                            isSelected -> 9.5.dp.toPx()
+                            node.isKeyThread -> 7.dp.toPx()
+                            else -> 5.5.dp.toPx()
+                        } * (0.35f + 0.65f * nodeReveal)
 
-                    if (isSelected) {
+                        if (isSelected) {
+                            drawCircle(
+                                color = HighlightThreadColor.copy(alpha = 0.25f * nodeReveal),
+                                radius = baseRadius + 6.dp.toPx(),
+                                center = node.position
+                            )
+                        }
                         drawCircle(
-                            color = HighlightThreadColor.copy(alpha = 0.25f),
-                            radius = baseRadius + 6.dp.toPx(),
+                            color = Color(0xFF141821).copy(alpha = nodeReveal),
+                            radius = baseRadius + 1.5.dp.toPx(),
+                            center = node.position
+                        )
+                        drawCircle(
+                            color = (if (isSelected) HighlightThreadColor else nodeColor).copy(alpha = nodeReveal),
+                            radius = baseRadius,
                             center = node.position
                         )
                     }
-                    drawCircle(color = Color(0xFF141821), radius = baseRadius + 1.5.dp.toPx(), center = node.position)
-                    drawCircle(
-                        color = if (isSelected) HighlightThreadColor else nodeColor,
-                        radius = baseRadius,
-                        center = node.position
-                    )
                 }
 
                 // Draw glowing central anchor node
@@ -291,41 +315,43 @@ internal fun CrossThreadGraphCard(
                 drawText(anchorLayout, topLeft = Offset(anchorLeft, anchorTop))
 
                 // Draw satellite labels centered on node, placed above upper-arc nodes and below lower-arc nodes, clamped to canvas
-                val padX = 4.dp.toPx()
-                val padY = 1.5.dp.toPx()
-                nodes.forEach { node ->
-                    val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
-                    val layout = textMeasurer.measure(
-                        text = node.verse.canonicalKey,
-                        style = TextStyle(
-                            fontSize = if (isSelected) 9.sp else 8.sp,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            color = if (isSelected) HighlightThreadColor else Color(0xFFD0D5E0)
+                if (nodeReveal > 0.05f) {
+                    val padX = 4.dp.toPx()
+                    val padY = 1.5.dp.toPx()
+                    nodes.forEach { node ->
+                        val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
+                        val layout = textMeasurer.measure(
+                            text = node.verse.canonicalKey,
+                            style = TextStyle(
+                                fontSize = if (isSelected) 9.sp else 8.sp,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                color = (if (isSelected) HighlightThreadColor else Color(0xFFD0D5E0)).copy(alpha = nodeReveal)
+                            )
                         )
-                    )
-                    val placeAbove = node.position.y < center.y - 6.dp.toPx()
-                    val desiredX = node.position.x - layout.size.width / 2f
-                    val clampedX = desiredX.coerceIn(
-                        edgePad + padX,
-                        (size.width - layout.size.width - edgePad - padX).coerceAtLeast(edgePad + padX)
-                    )
-                    val desiredY = if (placeAbove) {
-                        node.position.y - 12.dp.toPx() - layout.size.height
-                    } else {
-                        node.position.y + 11.dp.toPx()
-                    }
-                    val clampedY = desiredY.coerceIn(
-                        edgePad + padY,
-                        (size.height - layout.size.height - edgePad - padY).coerceAtLeast(edgePad + padY)
-                    )
+                        val placeAbove = node.position.y < center.y - 6.dp.toPx()
+                        val desiredX = node.position.x - layout.size.width / 2f
+                        val clampedX = desiredX.coerceIn(
+                            edgePad + padX,
+                            (size.width - layout.size.width - edgePad - padX).coerceAtLeast(edgePad + padX)
+                        )
+                        val desiredY = if (placeAbove) {
+                            node.position.y - 12.dp.toPx() - layout.size.height
+                        } else {
+                            node.position.y + 11.dp.toPx()
+                        }
+                        val clampedY = desiredY.coerceIn(
+                            edgePad + padY,
+                            (size.height - layout.size.height - edgePad - padY).coerceAtLeast(edgePad + padY)
+                        )
 
-                    drawRoundRect(
-                        color = if (isSelected) Color(0xE6151923) else Color(0xCC0E1117),
-                        topLeft = Offset(clampedX - padX, clampedY - padY),
-                        size = Size(layout.size.width + padX * 2, layout.size.height + padY * 2),
-                        cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
-                    )
-                    drawText(layout, topLeft = Offset(clampedX, clampedY))
+                        drawRoundRect(
+                            color = (if (isSelected) Color(0xE6151923) else Color(0xCC0E1117)).copy(alpha = 0.85f * nodeReveal),
+                            topLeft = Offset(clampedX - padX, clampedY - padY),
+                            size = Size(layout.size.width + padX * 2, layout.size.height + padY * 2),
+                            cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                        )
+                        drawText(layout, topLeft = Offset(clampedX, clampedY))
+                    }
                 }
             }
 
@@ -483,4 +509,21 @@ private fun evalQuadraticBezier(p0: Offset, p1: Offset, p2: Offset, t: Float): O
     val x = inv * inv * p0.x + 2f * inv * t * p1.x + t * t * p2.x
     val y = inv * inv * p0.y + 2f * inv * t * p1.y + t * t * p2.y
     return Offset(x, y)
+}
+
+private fun lerpOffset(a: Offset, b: Offset, t: Float): Offset =
+    Offset(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+
+/**
+ * De Casteljau subdivision returning the prefix sub-curve [0..fraction] of a quadratic Bézier.
+ */
+private fun buildPartialQuadraticPath(p0: Offset, p1: Offset, p2: Offset, fraction: Float): Path {
+    val t = fraction.coerceIn(0f, 1f)
+    val q0 = lerpOffset(p0, p1, t)
+    val q1 = lerpOffset(p1, p2, t)
+    val end = lerpOffset(q0, q1, t)
+    return Path().apply {
+        moveTo(p0.x, p0.y)
+        quadraticTo(q0.x, q0.y, end.x, end.y)
+    }
 }

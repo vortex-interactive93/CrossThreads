@@ -9,6 +9,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Refresh
@@ -29,6 +30,8 @@ import java.util.Locale
 @Composable
 fun NarratorSettingsSheet(
     audioController: BibleAudioController,
+    soundscapeController: AmbientSoundscapeController? = null,
+    onOpenSoundscape: (() -> Unit)? = null,
     onDismissRequest: () -> Unit
 ) {
     val context = LocalContext.current
@@ -419,6 +422,33 @@ fun NarratorSettingsSheet(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text("Reset Defaults", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+
+            // Ambient Soundscapes Shortcut (plays gently beneath Read Aloud)
+            if (soundscapeController != null && onOpenSoundscape != null) {
+                OutlinedButton(
+                    onClick = {
+                        onOpenSoundscape()
+                        onDismissRequest()
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.GraphicEq,
+                        contentDescription = "Scriptorium Soundscapes",
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    val stateLabel = if (soundscapeController.isPlaying) {
+                        soundscapeController.selectedSoundscape.title
+                    } else {
+                        "Off"
+                    }
+                    Text("Scriptorium Soundscapes · $stateLabel", fontWeight = FontWeight.SemiBold)
                 }
             }
 

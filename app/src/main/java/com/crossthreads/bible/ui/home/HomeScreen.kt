@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Psychology
@@ -61,7 +62,9 @@ import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.memory.MemoryStudioDialog
 import com.crossthreads.bible.ui.navigation.Screen
 import com.crossthreads.bible.ui.quiettime.DailyScriptoriumDialog
+import com.crossthreads.bible.ui.reader.AmbientSoundscapeController
 import com.crossthreads.bible.ui.reader.BibleAudioController
+import com.crossthreads.bible.ui.reader.SoundscapeSheet
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.PerspectiveLensEmblem
@@ -69,6 +72,7 @@ import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.UiFontFamily
 import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
+import com.crossthreads.bible.ui.theme.rememberDeviceTilt
 import kotlinx.coroutines.launch
 import java.util.Calendar
 
@@ -81,6 +85,7 @@ fun HomeScreen(
     onOpenTrivia: () -> Unit = { onNavigateToTab(Screen.Plans) },
     onOpenWidgetConfig: () -> Unit = {},
     audioController: BibleAudioController? = null,
+    soundscapeController: AmbientSoundscapeController? = null,
     studyTrail: List<TrailStop> = emptyList(),
     onSelectTrailStop: (Int, TrailStop) -> Unit = { _, _ -> },
     onSaveTrail: (List<TrailStop>) -> Unit = {}
@@ -95,7 +100,9 @@ fun HomeScreen(
     val memoryRepo = appContainer.memoryPracticeRepository
     var trailSaveTrigger by remember { mutableIntStateOf(0) }
     var showDailyScriptorium by remember { mutableStateOf(false) }
+    var showSoundscapeSheet by remember { mutableStateOf(false) }
     var memoryVerseTarget by remember { mutableStateOf<BibleVerse?>(null) }
+    val deviceTilt by rememberDeviceTilt()
 
     val lastBookId = readerPrefs.lastBookId
     val lastChapter = readerPrefs.lastChapter
@@ -174,6 +181,21 @@ fun HomeScreen(
                         }
                     }
                 },
+                actions = {
+                    if (soundscapeController != null) {
+                        IconButton(onClick = { showSoundscapeSheet = true }) {
+                            Icon(
+                                imageVector = Icons.Default.GraphicEq,
+                                contentDescription = "Scriptorium Soundscapes",
+                                tint = if (soundscapeController.isPlaying) {
+                                    AntiqueGold
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                            )
+                        }
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )
@@ -199,7 +221,12 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(240.dp)
-                    .goldLeafFoilBorder(shape = RoundedCornerShape(24.dp), borderWidth = 1.2.dp, alpha = 0.8f)
+                    .goldLeafFoilBorder(
+                        shape = RoundedCornerShape(24.dp),
+                        borderWidth = 1.2.dp,
+                        alpha = 0.8f,
+                        tiltOffset = deviceTilt
+                    )
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     // Scriptorium WebP Artwork Background
@@ -880,9 +907,17 @@ fun HomeScreen(
         DailyScriptoriumDialog(
             spotlightNote = spotlightNote,
             audioController = audioController,
+            soundscapeController = soundscapeController,
             onOpenInReader = { bId, ch, vNum -> onNavigateToReader(bId, ch, vNum) },
             onOpenThreads = { bId, ch, vNum -> onNavigateToThread(bId, ch, vNum) },
             onDismissRequest = { showDailyScriptorium = false }
+        )
+    }
+
+    if (showSoundscapeSheet && soundscapeController != null) {
+        SoundscapeSheet(
+            soundscapeController = soundscapeController,
+            onDismissRequest = { showSoundscapeSheet = false }
         )
     }
 

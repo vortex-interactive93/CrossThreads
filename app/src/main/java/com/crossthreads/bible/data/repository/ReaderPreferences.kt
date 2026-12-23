@@ -24,6 +24,7 @@ class ReaderPreferences(context: Context) {
         private const val KEY_LINE_SPACING_MODE = "line_spacing_mode"
         private const val KEY_USE_SERIF_SCRIPTURE = "use_serif_scripture"
         private const val KEY_SHOW_VERSE_NUMBERS = "show_verse_numbers"
+        private const val KEY_DROP_CAP_ENABLED = "drop_cap_enabled"
     }
 
     var lastBookId: String
@@ -75,4 +76,8 @@ class ReaderPreferences(context: Context) {
     var showVerseNumbers: Boolean
         get() = prefs.getBoolean(KEY_SHOW_VERSE_NUMBERS, true)
         set(value) = prefs.edit().putBoolean(KEY_SHOW_VERSE_NUMBERS, value).apply()
+
+    var dropCapEnabled: Boolean
+        get() = prefs.getBoolean(KEY_DROP_CAP_ENABLED, true)
+        set(value) = prefs.edit().putBoolean(KEY_DROP_CAP_ENABLED, value).apply()
 }

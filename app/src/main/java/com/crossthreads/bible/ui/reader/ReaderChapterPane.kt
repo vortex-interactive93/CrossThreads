@@ -58,6 +58,19 @@ import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.UiFontFamily
 import java.util.Locale
+import kotlin.math.ceil
+
+internal fun estimateReadingMinutes(verses: List<BibleVerse>): Int {
+    if (verses.isEmpty()) return 1
+    var words = 0
+    verses.forEach { verse ->
+        val trimmed = verse.plainText.trim()
+        if (trimmed.isNotEmpty()) {
+            words += trimmed.split(Regex("""\s+""")).size
+        }
+    }
+    return ceil(words / 200.0).toInt().coerceAtLeast(1)
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,6 +86,7 @@ internal fun ScriptureContent(
     lineSpacingMode: LineSpacingMode = LineSpacingMode.COMFORTABLE,
     useSerifScripture: Boolean = true,
     showVerseNumbers: Boolean = true,
+    dropCapEnabled: Boolean = true,
     activePlanDay: PlanDay? = null,
     activeCompletedDays: Set<Int> = emptySet(),
     onMarkDayCompleted: (Int) -> Unit = {},
@@ -127,6 +141,8 @@ internal fun ScriptureContent(
         }
         var showChapterSceneDetail by remember { mutableStateOf(false) }
 
+        val estimatedMinutes = remember(verses) { estimateReadingMinutes(verses) }
+
         LazyColumn(
             state = listState,
             modifier = Modifier
@@ -163,6 +179,14 @@ internal fun ScriptureContent(
                             .width(160.dp)
                             .height(14.dp),
                         tint = AntiqueGold
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = "${verses.size} VERSES · ~$estimatedMinutes MIN READ",
+                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = UiFontFamily),
+                        fontSize = 10.sp,
+                        letterSpacing = 1.1.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f)
                     )
                 }
             }
@@ -274,6 +298,7 @@ internal fun ScriptureContent(
                     lineSpacingMode = lineSpacingMode,
                     useSerifScripture = useSerifScripture,
                     showVerseNumbers = showVerseNumbers,
+                    dropCapEnabled = dropCapEnabled,
                     annotation = annotation,
                     isSelected = isSelected,
                     isPulseTarget = isPulseTarget,

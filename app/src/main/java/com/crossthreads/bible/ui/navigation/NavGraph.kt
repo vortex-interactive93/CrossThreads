@@ -179,6 +179,7 @@ fun MainScreen(
                                 context.startActivity(intent)
                             },
                             audioController = viewModel.audioController,
+                            soundscapeController = viewModel.soundscapeController,
                             studyTrail = viewModel.studyTrail,
                             onSelectTrailStop = { index, stop ->
                                 viewModel.selectTrailStop(index, stop)
@@ -193,6 +194,7 @@ fun MainScreen(
                     composable(Screen.Reader.route) {
                         ReaderScreen(
                             audioController = viewModel.audioController,
+                            soundscapeController = viewModel.soundscapeController,
                             currentBookId = viewModel.currentBookId,
                             currentChapter = viewModel.currentChapter,
                             targetVerseNumber = viewModel.targetVerseNumber,
@@ -203,6 +205,7 @@ fun MainScreen(
                             lineSpacingMode = viewModel.lineSpacingMode,
                             useSerifScripture = viewModel.useSerifScripture,
                             showVerseNumbers = viewModel.showVerseNumbers,
+                            dropCapEnabled = viewModel.dropCapEnabled,
                             returnToTriviaLabel = viewModel.returnToTriviaLabel,
                             openBottomSheetOnVerseNumber = viewModel.autoOpenBottomSheetVerseNumber,
                             studyTrail = viewModel.studyTrail,
@@ -218,6 +221,7 @@ fun MainScreen(
                             onLineSpacingChanged = viewModel::updateLineSpacing,
                             onUseSerifToggle = viewModel::updateUseSerif,
                             onShowVerseNumbersToggle = viewModel::updateShowVerseNumbers,
+                            onDropCapToggle = viewModel::updateDropCapEnabled,
                             onReturnToTrivia = {
                                 viewModel.consumeReturnToTrivia()
                                 navController.navigateToTab(Screen.Plans.route)

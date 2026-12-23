@@ -1,6 +1,11 @@
 package com.crossthreads.bible.ui.theme
 
+import android.content.Context
 import android.graphics.RuntimeShader
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.os.Build
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -9,7 +14,10 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -22,8 +30,12 @@ import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlin.math.sin
 
 private const val VELLUM_SHADER_SRC = """
@@ -59,13 +71,14 @@ half4 main(float2 fragCoord) {
 private const val GOLD_FOIL_SHADER_SRC = """
 uniform float2 uSize;
 uniform float uTime;
+uniform float2 uTilt;
 uniform half4 uDeepGold;
 uniform half4 uMidGold;
 uniform half4 uBrightGold;
 
 half4 main(float2 fragCoord) {
     float2 uv = fragCoord / max(uSize, float2(1.0, 1.0));
-    float sweep = fract(uTime * 0.16);
+    float sweep = fract(uTime * 0.14 + uTilt.x * 0.24 + uTilt.y * 0.16);
     float diag = (uv.x * 0.72 + uv.y * 0.48);
     float band1 = exp(-pow((diag - sweep) * 6.5, 2.0));
     float band2 = exp(-pow((diag - fract(sweep + 0.5)) * 9.0, 2.0)) * 0.45;
@@ -137,7 +150,79 @@ fun Modifier.scriptoriumVellumBackground(themeMode: ThemeMode): Modifier = drawW
 }
 
 /**
- * Anisotropic metallic gold-leaf foil border that sweeps softly across the frame.
+ * Lifecycle-aware smoothed device tilt vector normalized to [-1, 1] on x and y.
+ * Uses [Sensor.TYPE_GRAVITY] (falling back to [Sensor.TYPE_ACCELEROMETER]) and unregisters
+ * automatically on pause/dispose so battery impact is zero off-screen.
+ */
+@Composable
+fun rememberDeviceTilt(): State<Offset> {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val tiltState = remember { mutableStateOf(Offset.Zero) }
+
+    DisposableEffect(context, lifecycleOwner) {
+        val sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+        val sensor = sensorManager?.getDefaultSensor(Sensor.TYPE_GRAVITY)
+            ?: sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+
+        if (sensorManager == null || sensor == null) {
+            return@DisposableEffect onDispose {}
+        }
+
+        var smoothX = 0f
+        var smoothY = 0f
+        val alpha = 0.12f
+
+        val listener = object : SensorEventListener {
+            override fun onSensorChanged(event: SensorEvent) {
+                val nx = (event.values[0] / SensorManager.GRAVITY_EARTH).coerceIn(-1f, 1f)
+                val ny = (event.values[1] / SensorManager.GRAVITY_EARTH).coerceIn(-1f, 1f)
+                smoothX += (nx - smoothX) * alpha
+                smoothY += (ny - smoothY) * alpha
+                tiltState.value = Offset(smoothX, smoothY)
+            }
+
+            override fun onAccuracyChanged(s: Sensor?, accuracy: Int) = Unit
+        }
+
+        var registered = false
+        fun register() {
+            if (!registered) {
+                registered = sensorManager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
+            }
+        }
+        fun unregister() {
+            if (registered) {
+                sensorManager.unregisterListener(listener)
+                registered = false
+            }
+        }
+
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> register()
+                Lifecycle.Event.ON_PAUSE -> unregister()
+                else -> Unit
+            }
+        }
+
+        lifecycleOwner.lifecycle.addObserver(observer)
+        if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            register()
+        }
+
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            unregister()
+        }
+    }
+
+    return tiltState
+}
+
+/**
+ * Anisotropic metallic gold-leaf foil border that sweeps softly across the frame and
+ * responds subtly to device tilt via [tiltOffset].
  * Uses AGSL [RuntimeShader] on API 33+ and falls back to a diagonal metallic gradient on API 26–32.
  */
 @Composable
@@ -145,7 +230,8 @@ fun Modifier.goldLeafFoilBorder(
     shape: Shape,
     borderWidth: Dp = 1.dp,
     alpha: Float = 0.85f,
-    animated: Boolean = true
+    animated: Boolean = true,
+    tiltOffset: Offset = Offset.Zero
 ): Modifier {
     val time = if (animated) {
         val transition = rememberInfiniteTransition(label = "GoldFoilSweep")
@@ -182,16 +268,19 @@ fun Modifier.goldLeafFoilBorder(
             val shader = RuntimeShader(GOLD_FOIL_SHADER_SRC).apply {
                 setFloatUniform("uSize", size.width.coerceAtLeast(1f), size.height.coerceAtLeast(1f))
                 setFloatUniform("uTime", time)
+                setFloatUniform("uTilt", tiltOffset.x, tiltOffset.y)
                 setFloatUniform("uDeepGold", deepGold.red, deepGold.green, deepGold.blue, 1f)
                 setFloatUniform("uMidGold", midGold.red, midGold.green, midGold.blue, 1f)
                 setFloatUniform("uBrightGold", brightGold.red, brightGold.green, brightGold.blue, 1f)
             }
             ShaderBrush(shader)
         } else {
+            val shiftX = tiltOffset.x * size.width * 0.28f
+            val shiftY = tiltOffset.y * size.height * 0.20f
             Brush.linearGradient(
                 colors = listOf(deepGold, brightGold, midGold, deepGold),
-                start = Offset.Zero,
-                end = Offset(size.width, size.height)
+                start = Offset(shiftX, shiftY),
+                end = Offset(size.width + shiftX, size.height + shiftY)
             )
         }
 

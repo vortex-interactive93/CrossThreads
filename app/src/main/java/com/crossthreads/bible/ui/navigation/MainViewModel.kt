@@ -17,6 +17,7 @@ import com.crossthreads.bible.data.model.TrailStop
 import com.crossthreads.bible.data.model.TriviaSessionState
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.di.AppContainer
+import com.crossthreads.bible.ui.reader.AmbientSoundscapeController
 import com.crossthreads.bible.ui.reader.BibleAudioController
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.widget.VerseOfTheDayWidgetReceiver
@@ -34,6 +35,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val studyTrailRepo = container.studyTrailRepository
 
     val audioController: BibleAudioController = BibleAudioController(application, container.audioPreferences)
+    val soundscapeController: AmbientSoundscapeController = AmbientSoundscapeController(container.audioPreferences)
+
+    init {
+        audioController.onSleepTimerFinished = {
+            soundscapeController.fadeOutAndStop()
+        }
+    }
 
     var currentBookId by mutableStateOf(readerPrefs.lastBookId)
         private set
@@ -57,6 +65,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var useSerifScripture by mutableStateOf(readerPrefs.useSerifScripture)
         private set
     var showVerseNumbers by mutableStateOf(readerPrefs.showVerseNumbers)
+        private set
+    var dropCapEnabled by mutableStateOf(readerPrefs.dropCapEnabled)
         private set
 
     var studyTrail by mutableStateOf<List<TrailStop>>(emptyList())
@@ -156,6 +166,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         readerPrefs.showVerseNumbers = enabled
     }
 
+    fun updateDropCapEnabled(enabled: Boolean) {
+        dropCapEnabled = enabled
+        readerPrefs.dropCapEnabled = enabled
+    }
+
     fun addTrailIntersection(
         originVerse: BibleVerse,
         targetBookId: String,
@@ -218,6 +233,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     override fun onCleared() {
         super.onCleared()
         audioController.shutdown()
+        soundscapeController.shutdown()
     }
 
     class Factory(private val application: Application) : ViewModelProvider.Factory {
