@@ -551,8 +551,16 @@ object ScriptureGamesCatalog {
     )
 
     fun generateThreadRound(count: Int = 5): List<ThreadMatchItem> =
-        threadMatches.shuffled().take(count.coerceAtMost(threadMatches.size))
+        threadMatches.shuffled().take(count.coerceAtMost(threadMatches.size)).map { item ->
+            val indexed = item.options.mapIndexed { i, text -> i to text }.shuffled()
+            val newCorrect = indexed.indexOfFirst { it.first == item.correctIndex }
+            item.copy(options = indexed.map { it.second }, correctIndex = newCorrect)
+        }
 
     fun generateWhoSaidItRound(count: Int = 5): List<WhoSaidItItem> =
-        whoSaidItItems.shuffled().take(count.coerceAtMost(whoSaidItItems.size))
+        whoSaidItItems.shuffled().take(count.coerceAtMost(whoSaidItItems.size)).map { item ->
+            val indexed = item.options.mapIndexed { i, text -> i to text }.shuffled()
+            val newCorrect = indexed.indexOfFirst { it.first == item.correctIndex }
+            item.copy(options = indexed.map { it.second }, correctIndex = newCorrect)
+        }
 }

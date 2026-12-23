@@ -36,12 +36,12 @@ class ReadingPlanRepository(private val context: Context) {
             id.contains("grief", ignoreCase = true) || title.contains("Grief", ignoreCase = true) || title.contains("Comfort", ignoreCase = true) -> R.drawable.plan_grief_comfort
             id.contains("grace", ignoreCase = true) || title.contains("Grace", ignoreCase = true) || title.contains("Rebuilding", ignoreCase = true) -> R.drawable.plan_five_day_grace
             id.contains("90", ignoreCase = true) || title.contains("90 Days", ignoreCase = true) || title.contains("Chronological", ignoreCase = true) -> R.drawable.plan_nt_90_days
-            id.contains("sermon", ignoreCase = true) || title.contains("Sermon", ignoreCase = true) -> R.drawable.plan_seven_i_am
-            id.contains("parables", ignoreCase = true) || title.contains("Parables", ignoreCase = true) -> R.drawable.plan_upper_room
-            id.contains("heroes", ignoreCase = true) || title.contains("Hebrews 11", ignoreCase = true) -> R.drawable.plan_nt_quotes_ot
-            id.contains("armor", ignoreCase = true) || title.contains("Armor", ignoreCase = true) -> R.drawable.plan_overcoming_anxiety
-            id.contains("john_21", ignoreCase = true) || title.contains("Gospel of John", ignoreCase = true) -> R.drawable.plan_nt_90_days
-            id.contains("psalm", ignoreCase = true) || title.contains("Psalms", ignoreCase = true) || title.contains("Mood", ignoreCase = true) -> R.drawable.plan_grief_comfort
+            id.contains("sermon", ignoreCase = true) || title.contains("Sermon", ignoreCase = true) -> R.drawable.plan_sermon_mount
+            id.contains("parables", ignoreCase = true) || title.contains("Parables", ignoreCase = true) -> R.drawable.plan_parables_kingdom
+            id.contains("heroes", ignoreCase = true) || title.contains("Hebrews 11", ignoreCase = true) -> R.drawable.plan_heroes_faith
+            id.contains("armor", ignoreCase = true) || title.contains("Armor", ignoreCase = true) -> R.drawable.plan_armor_of_god
+            id.contains("john_21", ignoreCase = true) || title.contains("Gospel of John", ignoreCase = true) -> R.drawable.plan_gospel_of_john
+            id.contains("psalm", ignoreCase = true) || title.contains("Psalms", ignoreCase = true) || title.contains("Mood", ignoreCase = true) -> R.drawable.plan_psalms_seasons
             else -> R.drawable.plan_scarlet_thread
         }
     }
