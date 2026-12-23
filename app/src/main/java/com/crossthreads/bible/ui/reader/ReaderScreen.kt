@@ -23,7 +23,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -49,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.model.BibleVerse
@@ -60,6 +60,7 @@ import com.crossthreads.bible.data.repository.ChapterReference
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.scriptoriumBackground
 import kotlinx.coroutines.launch
@@ -368,43 +369,58 @@ fun ReaderScreen(
                 TopAppBar(
                     title = {
                         // Book & Chapter & Translation Picker Pill ("John 1 • BSB ▾")
+                        // End padding accounts for TopAppBar's 16.dp title inset so long book
+                        // names (e.g. Song of Solomon) never collide with the Reader/Study chip.
                         Surface(
                             onClick = { showBookPicker = true },
                             shape = RoundedCornerShape(20.dp),
                             color = MaterialTheme.colorScheme.surface,
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                            tonalElevation = 2.dp
+                            tonalElevation = 2.dp,
+                            modifier = Modifier.padding(end = 22.dp)
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    text = "${currentBook?.name ?: currentBookId} $currentChapter",
+                                    text = currentBook?.name ?: currentBookId,
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f, fill = false)
+                                )
+                                Text(
+                                    text = "$currentChapter",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1
                                 )
                                 Text(
                                     text = "BSB",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = AntiqueGold
+                                    color = AntiqueGold,
+                                    maxLines = 1
                                 )
                                 Icon(
                                     imageVector = Icons.Default.ArrowDropDown,
                                     contentDescription = "Select Book or Chapter",
                                     tint = AntiqueGold,
-                                    modifier = Modifier.size(18.dp)
+                                    modifier = Modifier.size(16.dp)
                                 )
                             }
                         }
                     },
                     actions = {
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(end = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             // Reader vs. Study Mode Toggle Chip
@@ -435,17 +451,25 @@ fun ReaderScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
-                                    Icon(
-                                        imageVector = if (cleanReaderMode) Icons.AutoMirrored.Filled.MenuBook else Icons.Default.Hub,
-                                        contentDescription = if (cleanReaderMode) "Reader Mode" else "Study Mode",
-                                        tint = chipTextColor,
-                                        modifier = Modifier.size(13.dp)
-                                    )
+                                    if (cleanReaderMode) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                                            contentDescription = "Reader Mode",
+                                            tint = chipTextColor,
+                                            modifier = Modifier.size(13.dp)
+                                        )
+                                    } else {
+                                        CrossThreadsMark(
+                                            modifier = Modifier.size(13.dp),
+                                            tint = chipTextColor
+                                        )
+                                    }
                                     Text(
                                         text = if (cleanReaderMode) "Reader" else "Study",
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.Bold,
-                                        color = chipTextColor
+                                        color = chipTextColor,
+                                        maxLines = 1
                                     )
                                 }
                             }
