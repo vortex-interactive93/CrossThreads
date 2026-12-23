@@ -47,9 +47,11 @@ import androidx.core.content.FileProvider
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.UiFontFamily
+import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
@@ -470,9 +472,15 @@ fun VerseCardCanvas(
     Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = style.containerBg),
-        border = BorderStroke(1.dp, style.frameBorder),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-        modifier = modifier.aspectRatio(aspectRatio.ratio)
+        modifier = modifier
+            .aspectRatio(aspectRatio.ratio)
+            .goldLeafFoilBorder(
+                shape = RoundedCornerShape(20.dp),
+                borderWidth = 1.4.dp,
+                alpha = 0.85f,
+                animated = false
+            )
     ) {
         Box(
             modifier = Modifier
@@ -510,11 +518,9 @@ fun VerseCardCanvas(
                                 color = style.accentColor.copy(alpha = 0.4f),
                                 thickness = 1.dp
                             )
-                            Icon(
-                                imageVector = Icons.Default.Hub,
-                                contentDescription = null,
-                                tint = style.accentColor,
-                                modifier = Modifier.size(13.dp)
+                            CrossThreadsMark(
+                                modifier = Modifier.size(14.dp),
+                                tint = style.accentColor
                             )
                             HorizontalDivider(
                                 modifier = Modifier.weight(1f),
@@ -618,11 +624,9 @@ fun VerseCardCanvas(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(3.dp)
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.Hub,
-                                    contentDescription = null,
-                                    tint = style.accentColor,
-                                    modifier = Modifier.size(if (isStory) 10.dp else 11.dp)
+                                CrossThreadsMark(
+                                    modifier = Modifier.size(if (isStory) 11.dp else 12.dp),
+                                    tint = style.accentColor
                                 )
                                 Text(
                                     text = "CrossThreads",

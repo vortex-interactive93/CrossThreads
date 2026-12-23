@@ -51,6 +51,7 @@ import com.crossthreads.bible.data.model.SyncState
 import com.crossthreads.bible.data.model.TrailStop
 import com.crossthreads.bible.data.repository.GuidedPerspectivesRepository
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.PerspectiveLensEmblem
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 
 @Composable
@@ -408,14 +409,10 @@ internal fun GuidedPerspectivesStrip(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Image(
-                            painter = painterResource(lens.drawableRes),
-                            contentDescription = lens.title,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .size(20.dp)
-                                .clip(RoundedCornerShape(5.dp))
-                                .border(0.5.dp, AntiqueGold.copy(alpha = 0.5f), RoundedCornerShape(5.dp))
+                        PerspectiveLensEmblem(
+                            lens = lens,
+                            modifier = Modifier.size(20.dp),
+                            cornerRadiusDp = 5
                         )
                         Text(
                             text = lens.title,

@@ -41,6 +41,7 @@ import com.crossthreads.bible.data.model.PlanDay
 import com.crossthreads.bible.data.model.ReadingPlan
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
+import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
 
 @Composable
 internal fun ActivePlanHeroCard(
@@ -122,11 +123,13 @@ internal fun ActivePlanHeroCard(
                 )
 
                 if (completedDaysCount >= activePlan.totalDays) {
+                    val completedShape = RoundedCornerShape(12.dp)
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = completedShape,
                         color = AntiqueGold.copy(alpha = 0.15f),
-                        border = BorderStroke(1.dp, AntiqueGold),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .goldLeafFoilBorder(shape = completedShape, borderWidth = 1.dp, alpha = 0.9f)
                     ) {
                         Column(
                             modifier = Modifier.padding(12.dp),

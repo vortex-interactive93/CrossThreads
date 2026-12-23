@@ -58,9 +58,12 @@ import androidx.compose.material.icons.filled.CheckCircle
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.navigation.Screen
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.CrossThreadsMark
+import com.crossthreads.bible.ui.theme.PerspectiveLensEmblem
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.UiFontFamily
+import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
 import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -140,11 +143,9 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Hub,
-                            contentDescription = "CrossThreads Logo",
-                            tint = AntiqueGold,
-                            modifier = Modifier.size(24.dp)
+                        CrossThreadsMark(
+                            modifier = Modifier.size(26.dp),
+                            tint = AntiqueGold
                         )
                         Column {
                             Text(
@@ -183,11 +184,11 @@ fun HomeScreen(
             Surface(
                 shape = RoundedCornerShape(24.dp),
                 color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f)),
                 tonalElevation = 6.dp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(240.dp)
+                    .goldLeafFoilBorder(shape = RoundedCornerShape(24.dp), borderWidth = 1.2.dp, alpha = 0.8f)
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     // Scriptorium WebP Artwork Background
@@ -416,14 +417,10 @@ fun HomeScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
-                                    Image(
-                                        painter = painterResource(lens.drawableRes),
-                                        contentDescription = lens.title,
-                                        contentScale = ContentScale.Crop,
-                                        modifier = Modifier
-                                            .size(44.dp)
-                                            .clip(RoundedCornerShape(10.dp))
-                                            .border(1.dp, AntiqueGold.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+                                    PerspectiveLensEmblem(
+                                        lens = lens,
+                                        modifier = Modifier.size(44.dp),
+                                        cornerRadiusDp = 10
                                     )
                                     Text(
                                         text = lens.title,

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -52,6 +53,7 @@ import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.ui.common.SceneDetailDialog
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.ChapterFiligreeDivider
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.UiFontFamily
@@ -153,6 +155,14 @@ internal fun ScriptureContent(
                         fontWeight = FontWeight.Bold,
                         color = AntiqueGold,
                         letterSpacing = 2.sp
+                    )
+                    Spacer(modifier = Modifier.size(8.dp))
+                    ChapterFiligreeDivider(
+                        modifier = Modifier
+                            .padding(top = 2.dp)
+                            .width(160.dp)
+                            .height(14.dp),
+                        tint = AntiqueGold
                     )
                 }
             }

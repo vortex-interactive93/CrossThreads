@@ -37,9 +37,11 @@ import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.VerseAnnotation
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.UiFontFamily
+import com.crossthreads.bible.ui.theme.spokenVerseHalo
 
 private val WORDS_OF_CHRIST_REGEX = Regex("""<wj>(.*?)</wj>""")
 
@@ -104,12 +106,15 @@ internal fun VerseRow(
         BorderStroke(1.dp, animatedBorderColor)
     } else null
 
+    val rowShape = RoundedCornerShape(12.dp)
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
+        shape = rowShape,
         color = animatedBackgroundColor,
         border = borderStroke,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .spokenVerseHalo(isActive = isSpokenTarget, shape = rowShape)
     ) {
         Row(
             modifier = Modifier
@@ -262,11 +267,9 @@ internal fun VerseRow(
                                 .padding(horizontal = 6.dp, vertical = 3.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Hub,
-                                contentDescription = "Scripture Thread",
-                                tint = AntiqueGold,
-                                modifier = Modifier.size(13.dp)
+                            CrossThreadsMark(
+                                modifier = Modifier.size(13.dp),
+                                tint = AntiqueGold
                             )
                         }
                     }

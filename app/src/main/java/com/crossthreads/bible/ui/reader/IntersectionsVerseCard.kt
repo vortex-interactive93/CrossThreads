@@ -64,6 +64,7 @@ import com.crossthreads.bible.data.model.ScriptureScene
 import com.crossthreads.bible.data.model.VerseAnnotation
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
+import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
 
 private val SHEET_WORDS_OF_CHRIST_REGEX = Regex("""<wj>(.*?)</wj>""")
 
@@ -72,13 +73,15 @@ internal fun IlluminatedSceneBannerCard(
     scene: ScriptureScene,
     onClick: () -> Unit
 ) {
+    val sceneShape = RoundedCornerShape(16.dp)
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
+        shape = sceneShape,
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f)),
         tonalElevation = 3.dp,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .goldLeafFoilBorder(shape = sceneShape, borderWidth = 1.dp, alpha = 0.78f)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Image(

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -57,6 +58,7 @@ import com.crossthreads.bible.ui.common.JournalEntryDialog
 import com.crossthreads.bible.ui.common.SceneDetailDialog
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ThemeMode
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -167,6 +169,7 @@ fun IntersectionsPaneContent(
 
     var connectedVerses by remember { mutableStateOf<List<Pair<CrossReference, BibleVerse>>>(emptyList()) }
     var selectedThreadTestament by remember { mutableStateOf("ALL") }
+    var showThreadMap by remember { mutableStateOf(true) }
     var isLoading by remember { mutableStateOf(true) }
     var showShareDialog by remember { mutableStateOf(false) }
     var showJournalDialog by remember { mutableStateOf(false) }
@@ -227,9 +230,8 @@ fun IntersectionsPaneContent(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Hub,
-                                contentDescription = "Scripture Thread",
+                            CrossThreadsMark(
+                                modifier = Modifier.size(22.dp),
                                 tint = AntiqueGold
                             )
                             Text(
@@ -352,17 +354,67 @@ fun IntersectionsPaneContent(
         }
 
         item(key = "section_title_${verse.canonicalKey}") {
-            Text(
-                text = "CONNECTED THREADS (${connectedVerses.size})",
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onExpandSheet() }
-                    .padding(vertical = 4.dp)
-            )
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "CONNECTED THREADS (${connectedVerses.size})",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                if (connectedVerses.isNotEmpty()) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Surface(
+                            onClick = { showThreadMap = true },
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (showThreadMap) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(1.dp, if (showThreadMap) AntiqueGold else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        ) {
+                            Text(
+                                text = "Map",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (showThreadMap) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            )
+                        }
+                        Surface(
+                            onClick = { showThreadMap = false },
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (!showThreadMap) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(1.dp, if (!showThreadMap) AntiqueGold else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        ) {
+                            Text(
+                                text = "List",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (!showThreadMap) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        if (connectedVerses.isNotEmpty() && showThreadMap) {
+            item(key = "thread_constellation_map_${verse.canonicalKey}") {
+                CrossThreadGraphCard(
+                    anchorVerse = verse,
+                    connectedVerses = connectedVerses,
+                    onJumpToVerse = onJumpToVerse
+                )
+            }
         }
 
         if (connectedVerses.isNotEmpty()) {
