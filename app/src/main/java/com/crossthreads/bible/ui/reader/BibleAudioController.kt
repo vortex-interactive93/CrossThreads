@@ -2,7 +2,7 @@ package com.crossthreads.bible.ui.reader
 
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
+import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.Handler
@@ -15,6 +15,15 @@ import android.util.Log
 import androidx.compose.runtime.*
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.repository.AudioPreferences
+import com.crossthreads.bible.data.repository.BibleTranslation
+import com.crossthreads.bible.data.repository.StudioAudioRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 enum class SleepTimerOption(val label: String, val minutes: Int?) {
@@ -56,6 +65,9 @@ class BibleAudioController(
 ) : TextToSpeech.OnInitListener {
 
     private val mainHandler = Handler(Looper.getMainLooper())
+    private val studioAudioRepo = StudioAudioRepository(context)
+    private val controllerScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var studioLoadJob: Job? = null
 
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var mediaPlayer: MediaPlayer? = null
@@ -67,6 +79,21 @@ class BibleAudioController(
         private set
 
     var isRecordedAudio by mutableStateOf(false)
+        private set
+
+    var isBuffering by mutableStateOf(false)
+        private set
+
+    var useStudioAudio by mutableStateOf(audioPrefs.useStudioAudio)
+        private set
+
+    var currentPositionMs by mutableIntStateOf(0)
+        private set
+
+    var durationMs by mutableIntStateOf(0)
+        private set
+
+    var narratorLabel by mutableStateOf(StudioAudioRepository.NARRATOR_LABEL_OFFLINE_TTS)
         private set
 
     var activeVerseNumber by mutableStateOf<Int?>(null)
@@ -123,9 +150,27 @@ class BibleAudioController(
         }
     }
 
+    private val progressRunnable = object : Runnable {
+        override fun run() {
+            if (isRecordedAudio && isPlaying && !isPaused) {
+                val mp = mediaPlayer
+                if (mp != null) {
+                    try {
+                        val pos = mp.currentPosition
+                        val dur = mp.duration
+                        if (pos >= 0) currentPositionMs = pos
+                        if (dur > 0) durationMs = dur
+                    } catch (_: Exception) {}
+                }
+            }
+            mainHandler.postDelayed(this, 500L)
+        }
+    }
+
     init {
         setupTtsProgressListener()
         mainHandler.postDelayed(timerRunnable, 1000L)
+        mainHandler.postDelayed(progressRunnable, 500L)
     }
 
     override fun onInit(status: Int) {
@@ -216,6 +261,28 @@ class BibleAudioController(
     fun updateContinuousPlayback(enabled: Boolean) {
         continuousPlayback = enabled
         audioPrefs.continuousPlayback = enabled
+    }
+
+    fun updateUseStudioAudio(enabled: Boolean) {
+        useStudioAudio = enabled
+        audioPrefs.useStudioAudio = enabled
+    }
+
+    fun getCachedChapterCount(): Int = studioAudioRepo.getCachedChapterCount()
+
+    fun getCacheSizeBytes(): Long = studioAudioRepo.getCacheSizeBytes()
+
+    fun isChapterCached(bookId: String, chapter: Int): Boolean =
+        studioAudioRepo.isChapterCached(bookId, chapter)
+
+    suspend fun downloadBookOffline(
+        bookId: String,
+        chapterCount: Int,
+        onProgress: (completed: Int, total: Int) -> Unit
+    ): Int = studioAudioRepo.downloadBookOffline(bookId, chapterCount, onProgress)
+
+    fun clearStudioAudioCache() {
+        studioAudioRepo.clearCache()
     }
 
     fun setSleepTimer(option: SleepTimerOption) {
@@ -381,7 +448,8 @@ class BibleAudioController(
         chapter: Int,
         verses: List<BibleVerse>,
         startVerseIndex: Int = 0,
-        forceTts: Boolean = false
+        forceTts: Boolean = false,
+        translation: BibleTranslation = BibleTranslation.BSB
     ) {
         stop()
 
@@ -389,13 +457,96 @@ class BibleAudioController(
         currentVerses = verses
         currentIndex = startVerseIndex.coerceIn(0, verses.size - 1)
 
-        if (!forceTts && startVerseIndex == 0 && hasPreRecordedAudio(bookId, chapter)) {
+        if (!forceTts && startVerseIndex == 0 && translation == BibleTranslation.BSB && useStudioAudio) {
+            playStudioChapter(bookId, chapter)
+        } else if (!forceTts && startVerseIndex == 0 && hasPreRecordedAudio(bookId, chapter)) {
             playPreRecordedAudio(bookId, chapter)
         } else {
             isRecordedAudio = false
+            isBuffering = false
+            narratorLabel = StudioAudioRepository.NARRATOR_LABEL_OFFLINE_TTS
             isPlaying = true
             isPaused = false
             speakCurrentIndex()
+        }
+    }
+
+    private fun playStudioChapter(bookId: String, chapter: Int) {
+        isRecordedAudio = true
+        isBuffering = true
+        isPlaying = false
+        isPaused = false
+        currentPositionMs = 0
+        durationMs = 0
+        activeVerseNumber = null
+        narratorLabel = StudioAudioRepository.NARRATOR_LABEL_STUDIO
+
+        studioLoadJob = controllerScope.launch {
+            val cachedFile = studioAudioRepo.getOrDownloadChapter(bookId, chapter)
+            if (!isActive) return@launch
+
+            if (cachedFile == null) {
+                fallbackToOfflineTts()
+                return@launch
+            }
+
+            try {
+                releaseMediaPlayer()
+                val mp = MediaPlayer().apply {
+                    setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build()
+                    )
+                    setDataSource(cachedFile.absolutePath)
+                    setOnCompletionListener {
+                        mainHandler.post { handleChapterCompletion() }
+                    }
+                    setOnErrorListener { _, _, _ ->
+                        mainHandler.post { fallbackToOfflineTts() }
+                        true
+                    }
+                    prepare()
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    try {
+                        val params = mp.playbackParams
+                        params.speed = speechRate
+                        mp.playbackParams = params
+                    } catch (_: Exception) {}
+                }
+                mp.start()
+                mediaPlayer = mp
+                durationMs = mp.duration.coerceAtLeast(0)
+                currentPositionMs = 0
+                isBuffering = false
+                isRecordedAudio = true
+                isPlaying = true
+                isPaused = false
+                narratorLabel = StudioAudioRepository.NARRATOR_LABEL_STUDIO
+                activeVerseNumber = null
+            } catch (e: Exception) {
+                Log.w("CrossThreadsAudio", "Studio playback failed for $bookId $chapter: ${e.message}")
+                fallbackToOfflineTts()
+            }
+        }
+    }
+
+    private fun fallbackToOfflineTts() {
+        releaseMediaPlayer()
+        isBuffering = false
+        isRecordedAudio = false
+        currentPositionMs = 0
+        durationMs = 0
+        narratorLabel = StudioAudioRepository.NARRATOR_LABEL_OFFLINE_TTS
+        if (currentVerses.isNotEmpty()) {
+            isPlaying = true
+            isPaused = false
+            speakCurrentIndex()
+        } else {
+            isPlaying = false
+            isPaused = false
         }
     }
 
@@ -405,6 +556,12 @@ class BibleAudioController(
             releaseMediaPlayer()
             val afd = context.assets.openFd(assetPath)
             val mp = MediaPlayer()
+            mp.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build()
+            )
             mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
             afd.close()
 
@@ -423,15 +580,16 @@ class BibleAudioController(
 
             mp.start()
             mediaPlayer = mp
+            durationMs = mp.duration.coerceAtLeast(0)
+            currentPositionMs = 0
+            isBuffering = false
             isRecordedAudio = true
             isPlaying = true
             isPaused = false
+            narratorLabel = StudioAudioRepository.NARRATOR_LABEL_STUDIO
             activeVerseNumber = null
         } catch (e: Exception) {
-            isRecordedAudio = false
-            isPlaying = true
-            isPaused = false
-            speakCurrentIndex()
+            fallbackToOfflineTts()
         }
     }
 
@@ -467,9 +625,21 @@ class BibleAudioController(
         if (isPaused) {
             if (isRecordedAudio) {
                 try {
-                    mediaPlayer?.start()
-                    isPlaying = true
-                    isPaused = false
+                    val mp = mediaPlayer
+                    if (mp != null) {
+                        mp.start()
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            try {
+                                val params = mp.playbackParams
+                                params.speed = speechRate
+                                mp.playbackParams = params
+                            } catch (_: Exception) {}
+                        }
+                        isPlaying = true
+                        isPaused = false
+                    } else {
+                        stop()
+                    }
                 } catch (e: Exception) {
                     stop()
                 }
@@ -482,6 +652,8 @@ class BibleAudioController(
     }
 
     fun stop() {
+        studioLoadJob?.cancel()
+        studioLoadJob = null
         releaseMediaPlayer()
         if (tts != null) {
             try {
@@ -491,20 +663,42 @@ class BibleAudioController(
         isPlaying = false
         isPaused = false
         isRecordedAudio = false
+        isBuffering = false
+        currentPositionMs = 0
+        durationMs = 0
         activeVerseNumber = null
         currentVerses = emptyList()
         currentIndex = 0
     }
 
+    fun seekTo(positionMs: Int) {
+        if (!isRecordedAudio) return
+        val mp = mediaPlayer ?: return
+        val maxMs = if (durationMs > 0) durationMs else try { mp.duration } catch (_: Exception) { 0 }
+        val clamped = positionMs.coerceIn(0, maxMs.coerceAtLeast(0))
+        try {
+            mp.seekTo(clamped)
+            currentPositionMs = clamped
+        } catch (_: Exception) {}
+    }
+
     fun skipNext() {
-        if (!isRecordedAudio && currentVerses.isNotEmpty() && currentIndex + 1 in currentVerses.indices) {
+        if (isRecordedAudio) {
+            if (durationMs > 0) {
+                seekTo(currentPositionMs + 15_000)
+            }
+        } else if (currentVerses.isNotEmpty() && currentIndex + 1 in currentVerses.indices) {
             currentIndex++
             speakCurrentIndex()
         }
     }
 
     fun skipPrevious() {
-        if (!isRecordedAudio && currentVerses.isNotEmpty() && currentIndex - 1 in currentVerses.indices) {
+        if (isRecordedAudio) {
+            if (durationMs > 0) {
+                seekTo(currentPositionMs - 15_000)
+            }
+        } else if (currentVerses.isNotEmpty() && currentIndex - 1 in currentVerses.indices) {
             currentIndex--
             speakCurrentIndex()
         }
@@ -551,6 +745,7 @@ class BibleAudioController(
 
     fun shutdown() {
         mainHandler.removeCallbacksAndMessages(null)
+        controllerScope.cancel()
         stop()
         tts?.shutdown()
         tts = null

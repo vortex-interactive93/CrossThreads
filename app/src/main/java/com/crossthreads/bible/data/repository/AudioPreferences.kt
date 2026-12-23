@@ -10,7 +10,8 @@ data class AudioPreferencesSnapshot(
     val continuousPlayback: Boolean = false,
     val favoriteVoices: Set<String> = emptySet(),
     val ambientSoundscapeId: String = "OFF",
-    val ambientVolume: Float = 0.40f
+    val ambientVolume: Float = 0.40f,
+    val useStudioAudio: Boolean = true
 )
 
 class AudioPreferences(context: Context) {
@@ -27,6 +28,7 @@ class AudioPreferences(context: Context) {
         private const val KEY_FAVORITE_VOICES = "favorite_voice_names"
         private const val KEY_AMBIENT_SOUNDSCAPE = "ambient_soundscape_id"
         private const val KEY_AMBIENT_VOLUME = "ambient_volume"
+        private const val KEY_USE_STUDIO_AUDIO = "use_studio_audio"
     }
 
     var selectedVoiceName: String?
@@ -57,6 +59,10 @@ class AudioPreferences(context: Context) {
         get() = prefs.getFloat(KEY_AMBIENT_VOLUME, 0.40f).coerceIn(0.05f, 1.0f)
         set(value) = prefs.edit().putFloat(KEY_AMBIENT_VOLUME, value.coerceIn(0.05f, 1.0f)).apply()
 
+    var useStudioAudio: Boolean
+        get() = prefs.getBoolean(KEY_USE_STUDIO_AUDIO, true)
+        set(value) = prefs.edit().putBoolean(KEY_USE_STUDIO_AUDIO, value).apply()
+
     fun exportSnapshot(): AudioPreferencesSnapshot {
         return AudioPreferencesSnapshot(
             selectedVoiceName = selectedVoiceName.orEmpty(),
@@ -65,7 +71,8 @@ class AudioPreferences(context: Context) {
             continuousPlayback = continuousPlayback,
             favoriteVoices = favoriteVoiceNames,
             ambientSoundscapeId = ambientSoundscapeId,
-            ambientVolume = ambientVolume
+            ambientVolume = ambientVolume,
+            useStudioAudio = useStudioAudio
         )
     }
 
@@ -80,6 +87,7 @@ class AudioPreferences(context: Context) {
         editor.putStringSet(KEY_FAVORITE_VOICES, snapshot.favoriteVoices.toSet())
         editor.putString(KEY_AMBIENT_SOUNDSCAPE, snapshot.ambientSoundscapeId)
         editor.putFloat(KEY_AMBIENT_VOLUME, snapshot.ambientVolume.coerceIn(0.05f, 1.0f))
+        editor.putBoolean(KEY_USE_STUDIO_AUDIO, snapshot.useStudioAudio)
         editor.apply()
     }
 }

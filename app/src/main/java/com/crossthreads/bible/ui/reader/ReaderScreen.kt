@@ -316,7 +316,7 @@ fun ReaderScreen(
         }
 
         if (wasAutoPlay && verses.isNotEmpty()) {
-            audioController.playChapter(currentBookId, currentChapter, verses, 0, forceTts = true)
+            audioController.playChapter(currentBookId, currentChapter, verses, 0, translation = activeTranslation)
         }
     }
 
@@ -579,8 +579,10 @@ fun ReaderScreen(
                                         audioController.pause()
                                     } else if (audioController.isPaused) {
                                         audioController.resume()
+                                    } else if (audioController.isBuffering) {
+                                        audioController.stop()
                                     } else {
-                                        audioController.playChapter(currentBookId, currentChapter, verses, 0)
+                                        audioController.playChapter(currentBookId, currentChapter, verses, 0, translation = activeTranslation)
                                     }
                                 },
                                 modifier = Modifier.size(36.dp)
@@ -588,7 +590,7 @@ fun ReaderScreen(
                                 Icon(
                                     imageVector = Icons.Default.Headphones,
                                     contentDescription = "Read Aloud",
-                                    tint = if (audioController.isPlaying || audioController.isPaused) AntiqueGold else MaterialTheme.colorScheme.onSurface
+                                    tint = if (audioController.isPlaying || audioController.isPaused || audioController.isBuffering) AntiqueGold else MaterialTheme.colorScheme.onSurface
                                 )
                             }
 
@@ -675,7 +677,7 @@ fun ReaderScreen(
             }
         },
         bottomBar = {
-            if (audioController.isPlaying || audioController.isPaused) {
+            if (audioController.isPlaying || audioController.isPaused || audioController.isBuffering) {
                 AudioControlBar(
                     bookName = currentBook?.name ?: currentBookId,
                     chapter = currentChapter,
@@ -694,7 +696,12 @@ fun ReaderScreen(
                     onSkipNext = { audioController.skipNext() },
                     onCycleSpeed = { audioController.cycleSpeed() },
                     onOpenSettings = { showNarratorSettingsSheet = true },
-                    onClose = { audioController.stop() }
+                    onClose = { audioController.stop() },
+                    isBuffering = audioController.isBuffering,
+                    narratorLabel = audioController.narratorLabel,
+                    currentPositionMs = audioController.currentPositionMs,
+                    durationMs = audioController.durationMs,
+                    onSeekTo = { audioController.seekTo(it) }
                 )
             }
         },
@@ -784,7 +791,7 @@ fun ReaderScreen(
                                 onListenFromHere = {
                                     val startIndex = verses.indexOfFirst { it.verseNumber == verse.verseNumber }
                                     if (startIndex != -1) {
-                                        audioController.playChapter(currentBookId, currentChapter, verses, startIndex, forceTts = true)
+                                        audioController.playChapter(currentBookId, currentChapter, verses, startIndex, forceTts = true, translation = activeTranslation)
                                     }
                                 },
                                 onAnnotationChanged = {
@@ -878,7 +885,7 @@ fun ReaderScreen(
                             onListenFromHere = {
                                 val startIndex = verses.indexOfFirst { it.verseNumber == verse.verseNumber }
                                 if (startIndex != -1) {
-                                    audioController.playChapter(currentBookId, currentChapter, verses, startIndex, forceTts = true)
+                                    audioController.playChapter(currentBookId, currentChapter, verses, startIndex, forceTts = true, translation = activeTranslation)
                                 }
                             },
                             onAnnotationChanged = {
@@ -950,6 +957,9 @@ fun ReaderScreen(
             } else {
                 null
             },
+            currentBookId = currentBookId,
+            currentBookName = currentBook?.name ?: currentBookId,
+            currentBookChapters = currentBook?.totalChapters ?: 0,
             onDismissRequest = { showNarratorSettingsSheet = false }
         )
     }

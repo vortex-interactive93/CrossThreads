@@ -7,9 +7,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Refresh
@@ -23,7 +27,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.crossthreads.bible.data.repository.StudioAudioRepository
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,9 +38,21 @@ fun NarratorSettingsSheet(
     audioController: BibleAudioController,
     soundscapeController: AmbientSoundscapeController? = null,
     onOpenSoundscape: (() -> Unit)? = null,
+    currentBookId: String? = null,
+    currentBookName: String? = null,
+    currentBookChapters: Int = 0,
     onDismissRequest: () -> Unit
 ) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+
+    var cacheRefreshTick by remember { mutableIntStateOf(0) }
+    var isDownloadingBook by remember { mutableStateOf(false) }
+    var downloadProgress by remember { mutableStateOf(0 to 0) }
+    var downloadSummary by remember { mutableStateOf<String?>(null) }
+
+    val cachedCount = remember(cacheRefreshTick) { audioController.getCachedChapterCount() }
+    val cachedSizeBytes = remember(cacheRefreshTick) { audioController.getCacheSizeBytes() }
 
     val regionCounts = remember(audioController.availableVoices) {
         audioController.availableVoices.groupingBy { it.region }.eachCount()
@@ -74,7 +92,8 @@ fun NarratorSettingsSheet(
             modifier = Modifier
                 .fillMaxHeight(0.92f)
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp),
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Header Row
@@ -104,6 +123,241 @@ fun NarratorSettingsSheet(
 
                 IconButton(onClick = onDismissRequest) {
                     Icon(Icons.Default.Close, contentDescription = "Close")
+                }
+            }
+
+            HorizontalDivider()
+
+            // Narrator Mode Selector
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = "NARRATOR MODE",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    val studioSelected = audioController.useStudioAudio
+                    Surface(
+                        onClick = { audioController.updateUseStudioAudio(true) },
+                        shape = RoundedCornerShape(14.dp),
+                        color = if (studioSelected) AntiqueGold.copy(alpha = 0.20f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                        border = BorderStroke(
+                            width = if (studioSelected) 1.5.dp else 1.dp,
+                            color = if (studioSelected) AntiqueGold else MaterialTheme.colorScheme.outline
+                        ),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Headphones,
+                                    contentDescription = null,
+                                    tint = if (studioSelected) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = "Studio Human",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (studioSelected) AntiqueGold else MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                            Text(
+                                text = "Barry Hays · BSB\nAuto-cached offline",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 10.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    val ttsSelected = !audioController.useStudioAudio
+                    Surface(
+                        onClick = { audioController.updateUseStudioAudio(false) },
+                        shape = RoundedCornerShape(14.dp),
+                        color = if (ttsSelected) AntiqueGold.copy(alpha = 0.20f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                        border = BorderStroke(
+                            width = if (ttsSelected) 1.5.dp else 1.dp,
+                            color = if (ttsSelected) AntiqueGold else MaterialTheme.colorScheme.outline
+                        ),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.RecordVoiceOver,
+                                    contentDescription = null,
+                                    tint = if (ttsSelected) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = "Offline Voice",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (ttsSelected) AntiqueGold else MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                            Text(
+                                text = "All translations\nVerse highlighting",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 10.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+
+                if (audioController.useStudioAudio) {
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.35f)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "OFFLINE STUDIO CACHE",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AntiqueGold
+                                )
+                                Text(
+                                    text = "$cachedCount ch. · ${StudioAudioRepository.formatCacheSize(cachedSizeBytes)}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+
+                            Text(
+                                text = "Chapters stream from Cloudflare R2 and save automatically for offline replay. Falls back seamlessly to Offline Voice on KJV/ASV/YLT or without internet.",
+                                style = MaterialTheme.typography.bodySmall,
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+
+                            if (isDownloadingBook) {
+                                val (done, total) = downloadProgress
+                                val frac = if (total > 0) done.toFloat() / total.toFloat() else 0f
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    LinearProgressIndicator(
+                                        progress = { frac },
+                                        color = AntiqueGold,
+                                        trackColor = AntiqueGold.copy(alpha = 0.2f),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(4.dp)
+                                    )
+                                    Text(
+                                        text = "Downloading ${currentBookName ?: currentBookId} ($done / $total)...",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = AntiqueGold
+                                    )
+                                }
+                            } else if (downloadSummary != null) {
+                                Text(
+                                    text = downloadSummary.orEmpty(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = AntiqueGold
+                                )
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                if (!currentBookId.isNullOrBlank() && currentBookChapters > 0) {
+                                    OutlinedButton(
+                                        onClick = {
+                                            if (!isDownloadingBook) {
+                                                isDownloadingBook = true
+                                                downloadSummary = null
+                                                downloadProgress = 0 to currentBookChapters
+                                                coroutineScope.launch {
+                                                    val saved = audioController.downloadBookOffline(
+                                                        bookId = currentBookId,
+                                                        chapterCount = currentBookChapters
+                                                    ) { done, total ->
+                                                        downloadProgress = done to total
+                                                    }
+                                                    isDownloadingBook = false
+                                                    cacheRefreshTick++
+                                                    downloadSummary = "$saved of $currentBookChapters chapters saved offline."
+                                                }
+                                            }
+                                        },
+                                        enabled = !isDownloadingBook,
+                                        shape = RoundedCornerShape(10.dp),
+                                        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f)),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold),
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Download,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(15.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(
+                                            text = "Download ${currentBookName ?: currentBookId}",
+                                            fontSize = 11.sp,
+                                            maxLines = 1
+                                        )
+                                    }
+                                }
+
+                                if (cachedCount > 0) {
+                                    TextButton(
+                                        onClick = {
+                                            audioController.clearStudioAudioCache()
+                                            downloadSummary = "Offline audio cache cleared."
+                                            cacheRefreshTick++
+                                        },
+                                        enabled = !isDownloadingBook,
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.DeleteOutline,
+                                            contentDescription = "Clear Cache",
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(15.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text(
+                                            text = "Clear",
+                                            fontSize = 11.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
