@@ -1,6 +1,8 @@
 package com.crossthreads.bible.ui.search
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -10,13 +12,18 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.*
@@ -29,10 +36,12 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.repository.BibleRepository
+import com.crossthreads.bible.data.repository.CrisisCareMatcher
 import com.crossthreads.bible.data.repository.SearchVerseResult
 import com.crossthreads.bible.data.repository.WhereToTurnGuide
 import com.crossthreads.bible.di.rememberAppContainer
@@ -73,6 +82,9 @@ fun SearchScreen(
     val matchedGuides = remember(searchQuery, guidesRepo.allGuides) {
         guidesRepo.matchGuides(searchQuery, maxResults = 2)
     }
+    val isCrisisQuery = remember(searchQuery) {
+        CrisisCareMatcher.isCrisisQuery(searchQuery)
+    }
 
     var selectedTestament by remember { mutableStateOf("ALL") } // "ALL", "OT", "NT"
     var selectedBookFilter by remember { mutableStateOf<String?>(null) } // null or bookId
@@ -107,8 +119,6 @@ fun SearchScreen(
             results = searchResults
             activeSearchQuery = q
             isSearching = false
-            saveRecentSearch(context, q)
-            recentSearches = getRecentSearches(context)
         }
     }
 
@@ -221,6 +231,16 @@ fun SearchScreen(
                     }
                 },
                 singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(
+                    onSearch = {
+                        val trimmed = searchQuery.trim()
+                        if (trimmed.length >= 2 && !CrisisCareMatcher.isCrisisQuery(trimmed)) {
+                            saveRecentSearch(context, trimmed)
+                            recentSearches = getRecentSearches(context)
+                        }
+                    }
+                ),
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = AntiqueGold,
@@ -399,6 +419,25 @@ fun SearchScreen(
                     }
                 }
             } else {
+                // Compassionate 988 Crisis Care Banner when self-harm or crisis terms are searched
+                if (isCrisisQuery) {
+                    CrisisCareBanner(
+                        onCall988 = {
+                            try {
+                                context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:988")))
+                            } catch (_: Exception) {}
+                        },
+                        onText988 = {
+                            try {
+                                context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:988")))
+                            } catch (_: Exception) {}
+                        },
+                        onOpenVerse = { bookId, ch, v ->
+                            onNavigateToVerse(bookId, ch, v)
+                        }
+                    )
+                }
+
                 // Live Where to Turn Guide Banner when query matches a feeling or life topic
                 if (matchedGuides.isNotEmpty()) {
                     WhereToTurnPreviewCard(
@@ -874,13 +913,122 @@ private fun getRecentSearches(context: Context): List<String> {
 
 private fun saveRecentSearch(context: Context, query: String) {
     val clean = query.trim()
-    if (clean.length < 2) return
+    if (clean.length < 2 || CrisisCareMatcher.isCrisisQuery(clean)) return
     val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    val list = getRecentSearches(context).toMutableList()
-    list.remove(clean)
+    val lowerClean = clean.lowercase(Locale.US)
+    val list = getRecentSearches(context)
+        .filterNot { existing ->
+            val lowerEx = existing.lowercase(Locale.US)
+            lowerEx == lowerClean || (lowerEx.length < lowerClean.length && lowerClean.startsWith(lowerEx))
+        }
+        .toMutableList()
     list.add(0, clean)
     val trimmed = if (list.size > 10) list.take(10) else list
     prefs.edit().putStringSet(KEY_HISTORY, trimmed.toSet()).apply()
+}
+
+@Composable
+private fun CrisisCareBanner(
+    onCall988: () -> Unit,
+    onText988: () -> Unit,
+    onOpenVerse: (String, Int, Int) -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = Color(0xFF241616),
+        border = BorderStroke(1.2.dp, Color(0xFFE06C65).copy(alpha = 0.65f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Favorite,
+                    contentDescription = null,
+                    tint = Color(0xFFE06C65),
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    text = "You Are Not Alone",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFFF4F0E8)
+                )
+            }
+            Text(
+                text = "Your life is deeply precious to God. If you are carrying heavy pain or thoughts of self-harm, free and confidential support is available right now—24/7.",
+                style = MaterialTheme.typography.bodySmall.copy(fontFamily = ScriptureFontFamily),
+                color = Color(0xFFE5E0D6),
+                lineHeight = 19.sp
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(
+                    onClick = onCall988,
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFE06C65),
+                        contentColor = Color(0xFF0B0B0D)
+                    ),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Default.Call, contentDescription = null, modifier = Modifier.size(15.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Call 988", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                }
+                OutlinedButton(
+                    onClick = onText988,
+                    shape = RoundedCornerShape(10.dp),
+                    border = BorderStroke(1.dp, Color(0xFFE06C65).copy(alpha = 0.7f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFF4F0E8)),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Default.Sms, contentDescription = null, modifier = Modifier.size(15.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Text 988", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Surface(
+                    onClick = { onOpenVerse("PSA", 34, 18) },
+                    shape = RoundedCornerShape(10.dp),
+                    color = AntiqueGold.copy(alpha = 0.16f),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f))
+                ) {
+                    Text(
+                        text = "Psalm 34:18",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = AntiqueGold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
+                Surface(
+                    onClick = { onOpenVerse("ISA", 41, 10) },
+                    shape = RoundedCornerShape(10.dp),
+                    color = AntiqueGold.copy(alpha = 0.16f),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f))
+                ) {
+                    Text(
+                        text = "Isaiah 41:10",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = AntiqueGold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
+            }
+        }
+    }
 }
 
 private fun clearRecentSearches(context: Context) {

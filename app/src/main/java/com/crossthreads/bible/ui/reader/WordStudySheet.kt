@@ -401,7 +401,7 @@ private fun StrongsLexiconCard(
                         color = AntiqueGold
                     )
                     Text(
-                        text = entry.kjvDef,
+                        text = formatKjvRenderings(entry.kjvDef),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -436,4 +436,17 @@ private fun StrongsLexiconCard(
             }
         }
     }
+}
+
+internal fun formatKjvRenderings(raw: String): String {
+    if (raw.isBlank()) return ""
+    return raw
+        .replace(Regex("""\[(?:idiom|phrase|fig\.|lit\.|marg\.)\]\s*""", RegexOption.IGNORE_CASE), "")
+        .replace(Regex("""\(\(([^)]*)\)\)"""), "$1")
+        .replace(Regex("""[+×]"""), "")
+        .replace(Regex("""\s*,\s*"""), ", ")
+        .replace(Regex("""\s{2,}"""), " ")
+        .trim()
+        .trimStart(',', ';', ':', '-')
+        .trim()
 }

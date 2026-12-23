@@ -316,7 +316,14 @@ fun ReaderScreen(
         }
 
         if (wasAutoPlay && verses.isNotEmpty()) {
-            audioController.playChapter(currentBookId, currentChapter, verses, 0, translation = activeTranslation)
+            audioController.playChapter(
+                bookId = currentBookId,
+                chapter = currentChapter,
+                verses = verses,
+                startVerseIndex = 0,
+                translation = activeTranslation,
+                bookName = currentBook?.name ?: currentBookId
+            )
         }
     }
 
@@ -582,7 +589,14 @@ fun ReaderScreen(
                                     } else if (audioController.isBuffering) {
                                         audioController.stop()
                                     } else {
-                                        audioController.playChapter(currentBookId, currentChapter, verses, 0, translation = activeTranslation)
+                                        audioController.playChapter(
+                                            bookId = currentBookId,
+                                            chapter = currentChapter,
+                                            verses = verses,
+                                            startVerseIndex = 0,
+                                            translation = activeTranslation,
+                                            bookName = currentBook?.name ?: currentBookId
+                                        )
                                     }
                                 },
                                 modifier = Modifier.size(36.dp)

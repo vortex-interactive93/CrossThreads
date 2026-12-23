@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.CompareArrows
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Check
@@ -169,6 +170,7 @@ internal fun SelectedVerseAnnotationCard(
     onOpenShareDialog: () -> Unit,
     onOpenCompareDialog: () -> Unit = {},
     onOpenWordStudyDialog: () -> Unit = {},
+    onOpenAskDialog: () -> Unit = {},
     onListenFromHere: () -> Unit,
     onToggleBookmark: () -> Unit
 ) {
@@ -313,6 +315,35 @@ internal fun SelectedVerseAnnotationCard(
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
                             text = "Word Study",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = AntiqueGold,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+                Surface(
+                    onClick = onOpenAskDialog,
+                    shape = RoundedCornerShape(10.dp),
+                    color = AntiqueGold.copy(alpha = 0.22f),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.65f)),
+                    modifier = Modifier.weight(0.85f)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 7.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AutoAwesome,
+                            contentDescription = "Ask the Scriptorium",
+                            tint = AntiqueGold,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = "Ask",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = AntiqueGold,

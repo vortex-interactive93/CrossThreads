@@ -542,7 +542,8 @@ fun NarratorSettingsSheet(
                     valueRange = 0.75f..1.20f,
                     colors = SliderDefaults.colors(
                         thumbColor = AntiqueGold,
-                        activeTrackColor = AntiqueGold
+                        activeTrackColor = AntiqueGold,
+                        inactiveTrackColor = AntiqueGold.copy(alpha = 0.22f)
                     )
                 )
 
@@ -571,7 +572,8 @@ fun NarratorSettingsSheet(
                     valueRange = 0.75f..1.30f,
                     colors = SliderDefaults.colors(
                         thumbColor = AntiqueGold,
-                        activeTrackColor = AntiqueGold
+                        activeTrackColor = AntiqueGold,
+                        inactiveTrackColor = AntiqueGold.copy(alpha = 0.22f)
                     )
                 )
             }

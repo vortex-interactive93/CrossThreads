@@ -188,6 +188,7 @@ fun IntersectionsPaneContent(
     var showCompareDialog by remember { mutableStateOf(false) }
     var showWordStudyDialog by remember { mutableStateOf(false) }
     var showJournalDialog by remember { mutableStateOf(false) }
+    var showAskDialog by remember { mutableStateOf(false) }
 
     val filteredThreads = remember(connectedVerses, selectedThreadTestament) {
         when (selectedThreadTestament) {
@@ -336,6 +337,7 @@ fun IntersectionsPaneContent(
                 onOpenShareDialog = { showShareDialog = true },
                 onOpenCompareDialog = { showCompareDialog = true },
                 onOpenWordStudyDialog = { showWordStudyDialog = true },
+                onOpenAskDialog = { showAskDialog = true },
                 onListenFromHere = onListenFromHere,
                 onToggleBookmark = onToggleBookmark
             )
@@ -539,6 +541,14 @@ fun IntersectionsPaneContent(
             anchorVerse = verse,
             onSearchWordInBible = onSearchWordInBible,
             onDismissRequest = { showWordStudyDialog = false }
+        )
+    }
+
+    if (showAskDialog) {
+        AskScriptoriumSheet(
+            verse = verse,
+            activeTranslation = activeTranslation,
+            onDismissRequest = { showAskDialog = false }
         )
     }
 

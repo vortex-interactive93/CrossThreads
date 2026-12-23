@@ -128,6 +128,8 @@ class BibleAudioController(
 
     private var currentVerses: List<BibleVerse> = emptyList()
     private var currentIndex: Int = 0
+    private var currentBookLabel: String = ""
+    private var currentChapterNum: Int = 1
     private var isTtsInitialized = false
 
     private val timerRunnable = object : Runnable {
@@ -169,8 +171,32 @@ class BibleAudioController(
 
     init {
         setupTtsProgressListener()
+        BibleAudioMediaBridge.onPlay = { mainHandler.post { resume() } }
+        BibleAudioMediaBridge.onPause = { mainHandler.post { pause() } }
+        BibleAudioMediaBridge.onSkipPrev = { mainHandler.post { skipPrevious() } }
+        BibleAudioMediaBridge.onSkipNext = { mainHandler.post { skipNext() } }
+        BibleAudioMediaBridge.onSeekTo = { posMs -> mainHandler.post { seekTo(posMs.toInt()) } }
+        BibleAudioMediaBridge.onStop = { mainHandler.post { stop() } }
         mainHandler.postDelayed(timerRunnable, 1000L)
         mainHandler.postDelayed(progressRunnable, 500L)
+    }
+
+    private fun syncMediaSessionNotification() {
+        if (!isPlaying && !isPaused) return
+        val title = if (currentBookLabel.isNotBlank()) {
+            "$currentBookLabel $currentChapterNum"
+        } else {
+            "CrossThreads Audio"
+        }
+        BibleAudioMediaBridge.syncState(
+            context = context,
+            title = title,
+            subtitle = narratorLabel,
+            isPlaying = isPlaying,
+            positionMs = currentPositionMs.toLong(),
+            durationMs = durationMs.toLong(),
+            playbackSpeed = speechRate
+        )
     }
 
     override fun onInit(status: Int) {
@@ -449,13 +475,16 @@ class BibleAudioController(
         verses: List<BibleVerse>,
         startVerseIndex: Int = 0,
         forceTts: Boolean = false,
-        translation: BibleTranslation = BibleTranslation.BSB
+        translation: BibleTranslation = BibleTranslation.BSB,
+        bookName: String = bookId
     ) {
         stop()
 
         if (verses.isEmpty()) return
         currentVerses = verses
         currentIndex = startVerseIndex.coerceIn(0, verses.size - 1)
+        currentBookLabel = bookName.ifBlank { bookId }
+        currentChapterNum = chapter
 
         if (!forceTts && startVerseIndex == 0 && translation == BibleTranslation.BSB && useStudioAudio) {
             playStudioChapter(bookId, chapter)
@@ -526,6 +555,7 @@ class BibleAudioController(
                 isPaused = false
                 narratorLabel = StudioAudioRepository.NARRATOR_LABEL_STUDIO
                 activeVerseNumber = null
+                syncMediaSessionNotification()
             } catch (e: Exception) {
                 Log.w("CrossThreadsAudio", "Studio playback failed for $bookId $chapter: ${e.message}")
                 fallbackToOfflineTts()
@@ -605,6 +635,7 @@ class BibleAudioController(
         val cleanText = verse.plainText
         val utteranceId = "verse_${verse.verseNumber}"
         tts?.speak(cleanText, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+        syncMediaSessionNotification()
     }
 
     fun pause() {
@@ -618,6 +649,7 @@ class BibleAudioController(
             }
             isPaused = true
             isPlaying = false
+            syncMediaSessionNotification()
         }
     }
 
@@ -637,6 +669,7 @@ class BibleAudioController(
                         }
                         isPlaying = true
                         isPaused = false
+                        syncMediaSessionNotification()
                     } else {
                         stop()
                     }
@@ -669,6 +702,7 @@ class BibleAudioController(
         activeVerseNumber = null
         currentVerses = emptyList()
         currentIndex = 0
+        BibleAudioMediaBridge.stopService(context)
     }
 
     fun seekTo(positionMs: Int) {
@@ -679,6 +713,7 @@ class BibleAudioController(
         try {
             mp.seekTo(clamped)
             currentPositionMs = clamped
+            syncMediaSessionNotification()
         } catch (_: Exception) {}
     }
 
