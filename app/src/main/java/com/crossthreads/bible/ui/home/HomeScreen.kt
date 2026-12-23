@@ -89,6 +89,8 @@ fun HomeScreen(
     onOpenWidgetConfig: () -> Unit = {},
     audioController: BibleAudioController? = null,
     soundscapeController: AmbientSoundscapeController? = null,
+    autoOpenDailyScriptorium: Boolean = false,
+    onConsumeAutoOpenDailyScriptorium: () -> Unit = {},
     studyTrail: List<TrailStop> = emptyList(),
     onSelectTrailStop: (Int, TrailStop) -> Unit = { _, _ -> },
     onSaveTrail: (List<TrailStop>) -> Unit = {}
@@ -114,6 +116,13 @@ fun HomeScreen(
     var atlasChaptersRead by remember { mutableIntStateOf(0) }
     var atlasBooksStarted by remember { mutableIntStateOf(0) }
     var atlasActiveDays by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(autoOpenDailyScriptorium) {
+        if (autoOpenDailyScriptorium) {
+            showDailyScriptorium = true
+            onConsumeAutoOpenDailyScriptorium()
+        }
+    }
 
     LaunchedEffect(studyDataVersion) {
         chronicleRepo.seedFromExistingDataIfNeeded(
@@ -541,8 +550,11 @@ fun HomeScreen(
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1
                         )
+                        val booksWord = if (atlasBooksStarted == 1) "Book" else "Books"
+                        val chaptersWord = if (atlasChaptersRead == 1) "Chapter" else "Chapters"
+                        val daysWord = if (atlasActiveDays == 1) "Day" else "Days"
                         Text(
-                            text = "$atlasBooksStarted/66 Books · $atlasChaptersRead Chapters · $atlasActiveDays Days",
+                            text = "$atlasBooksStarted/66 $booksWord · $atlasChaptersRead $chaptersWord · $atlasActiveDays $daysWord",
                             style = MaterialTheme.typography.labelSmall,
                             fontSize = 10.5.sp,
                             color = AntiqueGold,

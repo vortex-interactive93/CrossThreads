@@ -1,5 +1,6 @@
 package com.crossthreads.bible.ui.bookmarks
 
+import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -70,6 +71,10 @@ import com.crossthreads.bible.data.model.ReadingHistoryItem
 import com.crossthreads.bible.data.model.SavedStudyTrail
 import com.crossthreads.bible.data.model.VerseAnnotation
 import com.crossthreads.bible.data.repository.StudyBackupManager
+import com.crossthreads.bible.data.repository.StudyExportBundle
+import com.crossthreads.bible.data.repository.StudyExportFormatter
+import com.crossthreads.bible.data.repository.StudyExportVerseNote
+import com.crossthreads.bible.data.repository.StudyPdfExporter
 import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.atlas.BibleAtlasDialog
 import com.crossthreads.bible.ui.common.JournalEntryDialog
@@ -328,7 +333,67 @@ fun BookmarksScreen(
         ) {
             OfflineBackupCard(
                 onExportClick = { exportLauncher.launch(StudyBackupManager.generateBackupFilename()) },
-                onRestoreClick = { importLauncher.launch(arrayOf("application/json", "*/*")) }
+                onRestoreClick = { importLauncher.launch(arrayOf("application/json", "*/*")) },
+                onExportPdfClick = {
+                    val bundle = StudyExportBundle(
+                        exportedDateLabel = StudyExportFormatter.formatShortDate(System.currentTimeMillis()),
+                        savedItems = savedItems.map { item ->
+                            StudyExportVerseNote(
+                                reference = item.verse.verseKey,
+                                verseText = item.verse.plainText,
+                                isBookmarked = item.isBookmarked,
+                                highlightLabel = item.annotation?.highlightColor?.name,
+                                noteText = item.annotation?.noteText
+                            )
+                        },
+                        journalEntries = journalEntries,
+                        studyTrails = savedTrails
+                    )
+                    if (bundle.isEmpty) {
+                        scope.launch { snackbarHostState.showSnackbar("Nothing saved to export yet.") }
+                    } else {
+                        scope.launch {
+                            try {
+                                val uri = StudyPdfExporter.exportToShareUri(context, bundle)
+                                val intent = Intent(Intent.ACTION_SEND).apply {
+                                    type = "application/pdf"
+                                    putExtra(Intent.EXTRA_STREAM, uri)
+                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                }
+                                context.startActivity(Intent.createChooser(intent, "Export Study Notebook (PDF)"))
+                            } catch (e: Exception) {
+                                snackbarHostState.showSnackbar("PDF export failed: ${e.localizedMessage}")
+                            }
+                        }
+                    }
+                },
+                onShareMarkdownClick = {
+                    val bundle = StudyExportBundle(
+                        exportedDateLabel = StudyExportFormatter.formatShortDate(System.currentTimeMillis()),
+                        savedItems = savedItems.map { item ->
+                            StudyExportVerseNote(
+                                reference = item.verse.verseKey,
+                                verseText = item.verse.plainText,
+                                isBookmarked = item.isBookmarked,
+                                highlightLabel = item.annotation?.highlightColor?.name,
+                                noteText = item.annotation?.noteText
+                            )
+                        },
+                        journalEntries = journalEntries,
+                        studyTrails = savedTrails
+                    )
+                    if (bundle.isEmpty) {
+                        scope.launch { snackbarHostState.showSnackbar("Nothing saved to export yet.") }
+                    } else {
+                        val md = StudyExportFormatter.toMarkdown(bundle)
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, "CrossThreads Study Notebook")
+                            putExtra(Intent.EXTRA_TEXT, md)
+                        }
+                        context.startActivity(Intent.createChooser(intent, "Share Study Notebook (Markdown)"))
+                    }
+                }
             )
 
             BookmarksSearchBar(

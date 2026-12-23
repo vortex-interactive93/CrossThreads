@@ -73,6 +73,7 @@ fun IntersectionsBottomSheet(
     wordsOfChristEnabled: Boolean = true,
     onToggleBookmark: () -> Unit,
     onJumpToVerse: (String, Int, Int, String) -> Unit,
+    onOpenSideBySide: ((String, Int, Int) -> Unit)? = null,
     onListenFromHere: () -> Unit = {},
     onAnnotationChanged: () -> Unit = {},
     studyTrail: List<TrailStop> = emptyList(),
@@ -139,6 +140,7 @@ fun IntersectionsPaneContent(
     wordsOfChristEnabled: Boolean = true,
     onToggleBookmark: () -> Unit,
     onJumpToVerse: (String, Int, Int, String) -> Unit,
+    onOpenSideBySide: ((String, Int, Int) -> Unit)? = null,
     onListenFromHere: () -> Unit = {},
     onAnnotationChanged: () -> Unit = {},
     onClose: () -> Unit = {},
@@ -422,7 +424,8 @@ fun IntersectionsPaneContent(
                 CrossThreadGraphCard(
                     anchorVerse = verse,
                     connectedVerses = connectedVerses,
-                    onJumpToVerse = onJumpToVerse
+                    onJumpToVerse = onJumpToVerse,
+                    onOpenSideBySide = onOpenSideBySide
                 )
             }
         }
@@ -481,6 +484,15 @@ fun IntersectionsPaneContent(
                             targetVerse.verseNumber,
                             targetVerse.bookName
                         )
+                    },
+                    onOpenSideBySide = onOpenSideBySide?.let { openSplit ->
+                        {
+                            openSplit(
+                                targetVerse.bookId,
+                                targetVerse.chapter,
+                                targetVerse.verseNumber
+                            )
+                        }
                     }
                 )
             }

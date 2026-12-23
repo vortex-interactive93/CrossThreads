@@ -27,6 +27,7 @@ class VerseOfTheDayWidgetReceiver : AppWidgetProvider() {
         const val EXTRA_CHAPTER = "extra_chapter"
         const val EXTRA_VERSE_NUMBER = "extra_verse_number"
         const val EXTRA_OPEN_THREADS = "extra_open_threads"
+        const val EXTRA_OPEN_QUIET_TIME = "extra_open_quiet_time"
 
         fun updateAllWidgets(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
@@ -144,10 +145,12 @@ class VerseOfTheDayWidgetReceiver : AppWidgetProvider() {
 
                     views.setInt(R.id.widget_container, "setBackgroundResource", bgDrawable)
                     views.setInt(R.id.widget_thread_pill, "setBackgroundResource", pillDrawable)
+                    views.setInt(R.id.widget_quiet_time_pill, "setBackgroundResource", pillDrawable)
                     views.setTextColor(R.id.widget_header_title, headerColor)
                     views.setTextColor(R.id.widget_verse_text, textColor)
                     views.setTextColor(R.id.widget_verse_ref, refColor)
                     views.setTextColor(R.id.widget_thread_pill, refColor)
+                    views.setTextColor(R.id.widget_quiet_time_pill, refColor)
 
                     views.setTextViewText(R.id.widget_verse_text, "“${dailyVerse.verseText}”")
                     views.setTextViewText(
@@ -213,6 +216,19 @@ class VerseOfTheDayWidgetReceiver : AppWidgetProvider() {
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                     )
                     views.setOnClickPendingIntent(R.id.widget_thread_pill, openThreadPending)
+
+                    // Direct 1-tap launch into 5-Min Daily Scriptorium Quiet Time
+                    val openQuietTimeIntent = Intent(context, MainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        putExtra(EXTRA_OPEN_QUIET_TIME, true)
+                    }
+                    val openQuietTimePending = PendingIntent.getActivity(
+                        context,
+                        widgetId * 10 + 3,
+                        openQuietTimeIntent,
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    )
+                    views.setOnClickPendingIntent(R.id.widget_quiet_time_pill, openQuietTimePending)
 
                     appWidgetManager.updateAppWidget(widgetId, views)
                 }

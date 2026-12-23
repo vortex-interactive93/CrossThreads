@@ -86,21 +86,48 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Tactile Thread Bridge Pill -->
-        <TextView
-            android:id="@+id/widget_thread_pill"
-            android:layout_width="wrap_content"
+        <!-- Tactile Thread Bridge & Quiet Time Pills Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:background="@drawable/widget_thread_pill_dark"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
-            android:text="↔ Isaiah 53:7  ·  Explore Threads →"
-            android:textColor="#CFB53B"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:clickable="true"
-            android:focusable="true" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/widget_thread_pill"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/widget_thread_pill_dark"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="↔ Isaiah 53:7 · Explore →"
+                android:textColor="#CFB53B"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/widget_quiet_time_pill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/widget_thread_pill_dark"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="4dp"
+                android:text="✦ Quiet Time"
+                android:textColor="#CFB53B"
+                android:textSize="10.5sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -46,6 +45,7 @@ import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.BookOverview
 import com.crossthreads.bible.data.model.PlanDay
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 
 @Composable
@@ -193,11 +193,9 @@ internal fun ThreadBridgeBanner(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Hub,
-                        contentDescription = null,
-                        tint = AntiqueGold,
-                        modifier = Modifier.size(16.dp)
+                    CrossThreadsMark(
+                        modifier = Modifier.size(16.dp),
+                        tint = AntiqueGold
                     )
                     Text(
                         text = if (isDayCompleted) "THREAD BRIDGE • DAY ${day.dayNumber} COMPLETED ✓" else "THREAD BRIDGE • DAY ${day.dayNumber}",
@@ -345,10 +343,9 @@ internal fun ThreadBridgeBanner(
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold)
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Hub,
-                            contentDescription = null,
-                            modifier = Modifier.size(14.dp)
+                        CrossThreadsMark(
+                            modifier = Modifier.size(14.dp),
+                            tint = MaterialTheme.colorScheme.onPrimary
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(

@@ -26,10 +26,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.ViewColumn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -93,6 +95,7 @@ internal fun CrossThreadGraphCard(
     anchorVerse: BibleVerse,
     connectedVerses: List<Pair<CrossReference, BibleVerse>>,
     onJumpToVerse: (String, Int, Int, String) -> Unit,
+    onOpenSideBySide: ((String, Int, Int) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val displayedPairs = remember(connectedVerses) {
@@ -407,26 +410,61 @@ internal fun CrossThreadGraphCard(
                             overflow = TextOverflow.Ellipsis
                         )
 
-                        Button(
-                            onClick = {
-                                onJumpToVerse(
-                                    selectedNode.verse.bookId,
-                                    selectedNode.verse.chapter,
-                                    selectedNode.verse.verseNumber,
-                                    selectedNode.verse.bookName
-                                )
-                            },
-                            shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
-                            modifier = Modifier.fillMaxWidth()
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Explore,
-                                contentDescription = null,
-                                modifier = Modifier.size(15.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("Jump to ${selectedNode.verse.verseKey}", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Button(
+                                onClick = {
+                                    onJumpToVerse(
+                                        selectedNode.verse.bookId,
+                                        selectedNode.verse.chapter,
+                                        selectedNode.verse.verseNumber,
+                                        selectedNode.verse.bookName
+                                    )
+                                },
+                                shape = RoundedCornerShape(10.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Explore,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "Jump to ${selectedNode.verse.verseKey}",
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 12.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+
+                            if (onOpenSideBySide != null) {
+                                OutlinedButton(
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        onOpenSideBySide(
+                                            selectedNode.verse.bookId,
+                                            selectedNode.verse.chapter,
+                                            selectedNode.verse.verseNumber
+                                        )
+                                    },
+                                    shape = RoundedCornerShape(10.dp),
+                                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.65f)),
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.ViewColumn,
+                                        contentDescription = "Open Side by Side",
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("Split", fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1)
+                                }
+                            }
                         }
                     }
                 }

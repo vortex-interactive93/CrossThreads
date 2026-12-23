@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.crossthreads.bible.data.model.JournalEntry
 import com.crossthreads.bible.data.model.JournalType
+import com.crossthreads.bible.data.model.PrayerCategory
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -38,6 +39,10 @@ class JournalRepository(context: Context) {
                         verseNumber = if (obj.has("verseNumber") && !obj.isNull("verseNumber")) obj.getInt("verseNumber") else null,
                         referenceLabel = if (obj.has("referenceLabel") && !obj.isNull("referenceLabel")) obj.getString("referenceLabel") else null,
                         isAnswered = obj.optBoolean("isAnswered", false),
+                        category = PrayerCategory.fromName(obj.optString("category", PrayerCategory.GENERAL.name)),
+                        answeredAtEpochMs = if (obj.has("answeredAtEpochMs") && !obj.isNull("answeredAtEpochMs")) {
+                            obj.optLong("answeredAtEpochMs")
+                        } else null,
                         createdAtEpochMs = obj.optLong("createdAtEpochMs", System.currentTimeMillis()),
                         updatedAtEpochMs = obj.optLong("updatedAtEpochMs", System.currentTimeMillis())
                     )
@@ -67,8 +72,10 @@ class JournalRepository(context: Context) {
         val index = current.indexOfFirst { it.id == id }
         if (index != -1) {
             val old = current[index]
+            val nowAnswered = !old.isAnswered
             current[index] = old.copy(
-                isAnswered = !old.isAnswered,
+                isAnswered = nowAnswered,
+                answeredAtEpochMs = if (nowAnswered) System.currentTimeMillis() else null,
                 updatedAtEpochMs = System.currentTimeMillis()
             )
             saveList(current)
@@ -93,6 +100,8 @@ class JournalRepository(context: Context) {
                 if (entry.verseNumber != null) put("verseNumber", entry.verseNumber)
                 if (entry.referenceLabel != null) put("referenceLabel", entry.referenceLabel)
                 put("isAnswered", entry.isAnswered)
+                put("category", entry.category.name)
+                if (entry.answeredAtEpochMs != null) put("answeredAtEpochMs", entry.answeredAtEpochMs)
                 put("createdAtEpochMs", entry.createdAtEpochMs)
                 put("updatedAtEpochMs", entry.updatedAtEpochMs)
             }

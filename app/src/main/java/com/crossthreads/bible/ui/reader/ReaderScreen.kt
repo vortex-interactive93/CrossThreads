@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.TextFields
+import androidx.compose.material.icons.filled.ViewColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -70,6 +71,7 @@ import com.crossthreads.bible.data.repository.ChapterBookArc
 import com.crossthreads.bible.data.repository.ChapterReference
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.ui.common.rememberIsWideStudySpread
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ThemeMode
@@ -206,6 +208,8 @@ fun ReaderScreen(
     var showFontThemePopover by remember { mutableStateOf(false) }
     var showNarratorSettingsSheet by remember { mutableStateOf(false) }
     var showSoundscapeSheet by remember { mutableStateOf(false) }
+    var pinnedSplitPassage by remember { mutableStateOf<Triple<String, Int, Int?>?>(null) }
+    val isWideSpread = rememberIsWideStudySpread()
     val latestFontSizeSp by rememberUpdatedState(currentFontSizeSp)
     val latestOnFontSizeChanged by rememberUpdatedState(onFontSizeChanged)
     val rawScrollProgress by remember {
@@ -406,6 +410,14 @@ fun ReaderScreen(
                 }
             },
             onChapterChanged = onChapterChanged,
+            onOpenSideBySide = if (isWideSpread) {
+                { bId, ch, vNum ->
+                    pinnedSplitPassage = Triple(bId, ch, vNum)
+                    activeVerseForBottomSheet = null
+                }
+            } else {
+                null
+            },
             onClearTrail = onClearTrail
         )
     }
@@ -517,6 +529,27 @@ fun ReaderScreen(
                                         fontWeight = FontWeight.Bold,
                                         color = chipTextColor,
                                         maxLines = 1
+                                    )
+                                }
+                            }
+
+                            // Open Bible Split View Toggle (Wide screens / unfolded foldables only)
+                            if (isWideSpread) {
+                                IconButton(
+                                    onClick = {
+                                        if (pinnedSplitPassage == null) {
+                                            pinnedSplitPassage = Triple(currentBookId, currentChapter, null)
+                                            activeVerseForBottomSheet = null
+                                        } else {
+                                            pinnedSplitPassage = null
+                                        }
+                                    },
+                                    modifier = Modifier.size(36.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.ViewColumn,
+                                        contentDescription = "Open Bible Split View",
+                                        tint = if (pinnedSplitPassage != null) AntiqueGold else MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                             }
@@ -723,6 +756,10 @@ fun ReaderScreen(
                                 onJumpToVerse = { targetBookId, ch, verseNum, targetBookName ->
                                     onAddTrailIntersection(verse, targetBookId, ch, verseNum, targetBookName)
                                 },
+                                onOpenSideBySide = { targetBookId, ch, verseNum ->
+                                    pinnedSplitPassage = Triple(targetBookId, ch, verseNum)
+                                    activeVerseForBottomSheet = null
+                                },
                                 onListenFromHere = {
                                     val startIndex = verses.indexOfFirst { it.verseNumber == verse.verseNumber }
                                     if (startIndex != -1) {
@@ -739,6 +776,48 @@ fun ReaderScreen(
                             )
                         }
                     }
+                }
+            } else if (isWideScreen && pinnedSplitPassage != null) {
+                val (splitBookId, splitChapter, splitVerseNum) = pinnedSplitPassage!!
+                // Open Bible Dual-Passage Split View (50 / 50)
+                Row(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .weight(0.5f)
+                            .fillMaxHeight()
+                    ) {
+                        renderScripturePane()
+                    }
+
+                    VerticalDivider(
+                        color = AntiqueGold.copy(alpha = 0.35f),
+                        thickness = 1.dp
+                    )
+
+                    SplitPassagePane(
+                        bookId = splitBookId,
+                        chapter = splitChapter,
+                        targetVerseNumber = splitVerseNum,
+                        currentTheme = currentTheme,
+                        fontSizeSp = currentFontSizeSp,
+                        wordsOfChristEnabled = wordsOfChristEnabled,
+                        lineSpacingMode = lineSpacingMode,
+                        useSerifScripture = useSerifScripture,
+                        showVerseNumbers = showVerseNumbers,
+                        onChangePassage = { newBookId, newCh, newV ->
+                            pinnedSplitPassage = Triple(newBookId, newCh, newV)
+                        },
+                        onSwapWithPrimary = {
+                            val oldPrimaryBook = currentBookId
+                            val oldPrimaryChapter = currentChapter
+                            pinnedSplitPassage = Triple(oldPrimaryBook, oldPrimaryChapter, null)
+                            onChapterChanged(splitBookId, splitChapter, splitVerseNum)
+                        },
+                        onClose = { pinnedSplitPassage = null },
+                        modifier = Modifier
+                            .weight(0.5f)
+                            .fillMaxHeight()
+                    )
                 }
             } else {
                 // Single-Pane Content (Compact Mobile Layout)

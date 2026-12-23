@@ -84,7 +84,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var deepLinkNavigationEvent by mutableIntStateOf(0)
         private set
 
+    var openDailyScriptoriumEvent by mutableIntStateOf(0)
+        private set
+
+    fun consumeDailyScriptoriumEvent() {
+        openDailyScriptoriumEvent = 0
+    }
+
     fun applyDeepLink(deepLink: ParsedDeepLink) {
+        if (deepLink.openDailyScriptorium) {
+            openDailyScriptoriumEvent++
+            return
+        }
         val bookId = deepLink.bookId ?: return
         val chapter = deepLink.chapter ?: return
         currentBookId = bookId

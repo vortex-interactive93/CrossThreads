@@ -24,11 +24,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.ViewColumn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,6 +72,7 @@ internal fun ChapterGoldenArcCard(
     sourceBookOrder: Int,
     arcs: List<ChapterBookArc>,
     onJumpToVerse: (String, Int, Int) -> Unit,
+    onOpenSideBySide: ((String, Int, Int) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     if (arcs.isEmpty()) return
@@ -256,26 +259,53 @@ internal fun ChapterGoldenArcCard(
                                     )
                                 }
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Button(
-                                    onClick = {
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        onJumpToVerse(
-                                            selectedArc.targetBookId,
-                                            selectedArc.topTargetChapter,
-                                            selectedArc.topTargetVerseNumber
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    if (onOpenSideBySide != null) {
+                                        OutlinedButton(
+                                            onClick = {
+                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                onOpenSideBySide(
+                                                    selectedArc.targetBookId,
+                                                    selectedArc.topTargetChapter,
+                                                    selectedArc.topTargetVerseNumber
+                                                )
+                                            },
+                                            shape = RoundedCornerShape(8.dp),
+                                            border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.6f)),
+                                            colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold),
+                                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.ViewColumn,
+                                                contentDescription = "Open Side by Side",
+                                                modifier = Modifier.size(13.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(3.dp))
+                                            Text("Split", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                                        }
+                                    }
+
+                                    Button(
+                                        onClick = {
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            onJumpToVerse(
+                                                selectedArc.targetBookId,
+                                                selectedArc.topTargetChapter,
+                                                selectedArc.topTargetVerseNumber
+                                            )
+                                        },
+                                        shape = RoundedCornerShape(8.dp),
+                                        colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Explore,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(13.dp)
                                         )
-                                    },
-                                    shape = RoundedCornerShape(8.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
-                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Explore,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(13.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Jump", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text("Jump", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                                    }
                                 }
                             }
                         }

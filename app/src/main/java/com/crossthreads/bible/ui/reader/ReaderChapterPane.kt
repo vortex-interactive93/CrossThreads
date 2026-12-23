@@ -111,6 +111,7 @@ internal fun ScriptureContent(
     onAddTrailIntersection: (BibleVerse, String, Int, Int, String) -> Unit = { _, _, _, _, _ -> },
     onVerseClick: (BibleVerse) -> Unit,
     onChapterChanged: (String, Int, Int?) -> Unit,
+    onOpenSideBySide: ((String, Int, Int) -> Unit)? = null,
     onClearTrail: () -> Unit
 ) {
     if (isLoading) {
@@ -211,7 +212,8 @@ internal fun ScriptureContent(
                         arcs = chapterArcs,
                         onJumpToVerse = { bId, ch, vNum ->
                             onChapterChanged(bId, ch, vNum)
-                        }
+                        },
+                        onOpenSideBySide = onOpenSideBySide
                     )
                 }
             }

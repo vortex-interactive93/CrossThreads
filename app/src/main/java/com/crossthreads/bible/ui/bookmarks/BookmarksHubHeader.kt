@@ -20,7 +20,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.SdCard
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Upload
@@ -53,7 +55,9 @@ import com.crossthreads.bible.ui.theme.AntiqueGold
 @Composable
 internal fun OfflineBackupCard(
     onExportClick: () -> Unit,
-    onRestoreClick: () -> Unit
+    onRestoreClick: () -> Unit,
+    onExportPdfClick: () -> Unit = {},
+    onShareMarkdownClick: () -> Unit = {}
 ) {
     Surface(
         shape = RoundedCornerShape(16.dp),
@@ -125,6 +129,43 @@ internal fun OfflineBackupCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Restore Backup", fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                OutlinedButton(
+                    onClick = onExportPdfClick,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.42f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.PictureAsPdf,
+                        contentDescription = "Export PDF",
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Export PDF", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, maxLines = 1)
+                }
+
+                OutlinedButton(
+                    onClick = onShareMarkdownClick,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Description,
+                        contentDescription = "Share Markdown",
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Share Markdown", fontWeight = FontWeight.SemiBold, fontSize = 11.5.sp, maxLines = 1)
                 }
             }
         }

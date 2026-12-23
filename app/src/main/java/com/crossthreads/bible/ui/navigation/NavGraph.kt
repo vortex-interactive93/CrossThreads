@@ -89,6 +89,12 @@ fun MainScreen(
         }
     }
 
+    LaunchedEffect(viewModel.openDailyScriptoriumEvent) {
+        if (viewModel.openDailyScriptoriumEvent > 0) {
+            navController.navigateToTab(Screen.Home.route)
+        }
+    }
+
     CrossThreadsTheme(
         themeMode = viewModel.currentTheme,
         fontSizeSp = viewModel.currentFontSizeSp
@@ -180,6 +186,8 @@ fun MainScreen(
                             },
                             audioController = viewModel.audioController,
                             soundscapeController = viewModel.soundscapeController,
+                            autoOpenDailyScriptorium = viewModel.openDailyScriptoriumEvent > 0,
+                            onConsumeAutoOpenDailyScriptorium = viewModel::consumeDailyScriptoriumEvent,
                             studyTrail = viewModel.studyTrail,
                             onSelectTrailStop = { index, stop ->
                                 viewModel.selectTrailStop(index, stop)

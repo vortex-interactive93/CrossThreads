@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.ViewColumn
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -130,7 +131,8 @@ internal fun CrossReferenceCard(
     targetVerse: BibleVerse,
     currentTheme: ThemeMode,
     wordsOfChristEnabled: Boolean,
-    onJumpToVerse: () -> Unit
+    onJumpToVerse: () -> Unit,
+    onOpenSideBySide: (() -> Unit)? = null
 ) {
     val wordsOfChristColor = getWordsOfChristColor(currentTheme)
     val (badgeLabel, isKeyThread) = getThreadRelationshipBadge(originBookId, targetVerse.bookId, ref.votes)
@@ -193,8 +195,26 @@ internal fun CrossReferenceCard(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                if (onOpenSideBySide != null) {
+                    OutlinedButton(
+                        onClick = onOpenSideBySide,
+                        shape = RoundedCornerShape(20.dp),
+                        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ViewColumn,
+                            contentDescription = "Open Side by Side",
+                            modifier = Modifier.size(15.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text("Split", maxLines = 1)
+                    }
+                }
+
                 OutlinedButton(
                     onClick = onJumpToVerse,
                     shape = RoundedCornerShape(20.dp),
@@ -207,7 +227,7 @@ internal fun CrossReferenceCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Jump to Verse")
+                    Text("Jump to Verse", maxLines = 1)
                 }
             }
         }

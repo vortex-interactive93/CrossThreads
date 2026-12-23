@@ -27,6 +27,7 @@ import androidx.compose.ui.window.Dialog
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.JournalEntry
 import com.crossthreads.bible.data.model.JournalType
+import com.crossthreads.bible.data.model.PrayerCategory
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 
@@ -58,6 +59,7 @@ fun JournalEntryDialog(
     onDismissRequest: () -> Unit
 ) {
     var selectedType by remember { mutableStateOf(initialEntry?.entryType ?: JournalType.REFLECTION) }
+    var selectedCategory by remember { mutableStateOf(initialEntry?.category ?: PrayerCategory.GENERAL) }
     var titleText by remember { mutableStateOf(initialEntry?.title ?: "") }
     var bodyText by remember { mutableStateOf(initialEntry?.body ?: "") }
     var isAnswered by remember { mutableStateOf(initialEntry?.isAnswered ?: false) }
@@ -238,6 +240,48 @@ fun JournalEntryDialog(
                                 fontWeight = FontWeight.Bold,
                                 color = AntiqueGold
                             )
+                        }
+                    }
+                }
+
+                // Prayer Category Selector (Prayers only)
+                if (selectedType == JournalType.PRAYER) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            text = "CATEGORY",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            letterSpacing = 1.sp
+                        )
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            items(
+                                items = PrayerCategory.entries,
+                                key = { cat -> "prayer_cat_${cat.name}" }
+                            ) { cat ->
+                                val isCatSelected = selectedCategory == cat
+                                Surface(
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = if (isCatSelected) AntiqueGold.copy(alpha = 0.24f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (isCatSelected) AntiqueGold else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+                                    ),
+                                    modifier = Modifier.clickable { selectedCategory = cat }
+                                ) {
+                                    Text(
+                                        text = cat.label,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontSize = 11.sp,
+                                        fontWeight = if (isCatSelected) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (isCatSelected) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -441,6 +485,10 @@ fun JournalEntryDialog(
                                     verseNumber = initialEntry?.verseNumber ?: anchorVerse?.verseNumber,
                                     referenceLabel = refLabel,
                                     isAnswered = if (selectedType == JournalType.PRAYER) isAnswered else false,
+                                    category = if (selectedType == JournalType.PRAYER) selectedCategory else PrayerCategory.GENERAL,
+                                    answeredAtEpochMs = if (selectedType == JournalType.PRAYER && isAnswered) {
+                                        initialEntry?.answeredAtEpochMs ?: System.currentTimeMillis()
+                                    } else null,
                                     updatedAtEpochMs = System.currentTimeMillis()
                                 )
                                 onSaveEntry(newEntry)

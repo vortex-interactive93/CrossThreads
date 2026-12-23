@@ -8,7 +8,8 @@ data class ParsedDeepLink(
     val bookId: String?,
     val chapter: Int?,
     val verseNumber: Int?,
-    val openThreads: Boolean
+    val openThreads: Boolean,
+    val openDailyScriptorium: Boolean = false
 )
 
 /**
@@ -28,6 +29,15 @@ object DeepLinkParser {
         if (!uri.scheme.equals("crossthreads", ignoreCase = true)) return null
 
         val host = uri.host?.lowercase(Locale.US).orEmpty()
+        if (host == "quiet-time" || host == "daily-scriptorium") {
+            return ParsedDeepLink(
+                bookId = null,
+                chapter = null,
+                verseNumber = null,
+                openThreads = false,
+                openDailyScriptorium = true
+            )
+        }
         val segments = uri.path
             ?.split('/')
             ?.filter { it.isNotBlank() }
@@ -59,6 +69,15 @@ object DeepLinkParser {
         if (fromUri != null) return fromUri
 
         // 2. Intent Extras (AppWidget deep links)
+        if (intent.getBooleanExtra("extra_open_quiet_time", false)) {
+            return ParsedDeepLink(
+                bookId = null,
+                chapter = null,
+                verseNumber = null,
+                openThreads = false,
+                openDailyScriptorium = true
+            )
+        }
         val extraBookId = intent.getStringExtra("extra_book_id")?.uppercase(Locale.US)
         val extraChapter = intent.getIntExtra("extra_chapter", -1).takeIf { it > 0 }
         val extraVerse = intent.getIntExtra("extra_verse_number", -1).takeIf { it > 0 }

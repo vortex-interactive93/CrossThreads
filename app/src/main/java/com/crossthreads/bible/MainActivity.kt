@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
             ProvideAppContainer(mainViewModel.container) {
                 MainScreen(
                     viewModel = mainViewModel,
-                    startOnReader = initialDeepLink != null
+                    startOnReader = initialDeepLink != null && !initialDeepLink.openDailyScriptorium
                 )
             }
         }

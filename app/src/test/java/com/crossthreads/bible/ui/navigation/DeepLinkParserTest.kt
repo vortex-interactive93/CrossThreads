@@ -57,4 +57,14 @@ class DeepLinkParserTest {
         assertNull(DeepLinkParser.parseUri(""))
         assertNull(DeepLinkParser.parseUri(null))
     }
+
+    @Test
+    fun parseUri_quietTimeOpensDailyScriptorium() {
+        val result = DeepLinkParser.parseUri("crossthreads://quiet-time")
+        assertTrue(result?.openDailyScriptorium == true)
+        assertNull(result?.bookId)
+
+        val alt = DeepLinkParser.parseUri("crossthreads://daily-scriptorium")
+        assertTrue(alt?.openDailyScriptorium == true)
+    }
 }

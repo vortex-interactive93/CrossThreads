@@ -46,8 +46,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.model.JournalEntry
 import com.crossthreads.bible.data.model.JournalType
+import com.crossthreads.bible.data.model.PrayerCategory
 import com.crossthreads.bible.data.model.ReadingHistoryItem
 import com.crossthreads.bible.data.model.SavedStudyTrail
+import com.crossthreads.bible.data.repository.StudyExportFormatter
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import java.text.SimpleDateFormat
@@ -117,7 +119,24 @@ internal fun JournalEntryCard(
                         )
                     }
 
+                    if (isPrayer && entry.category != PrayerCategory.GENERAL) {
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant
+                        ) {
+                            Text(
+                                text = entry.category.label.uppercase(Locale.US),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+
                     if (isPrayer && entry.isAnswered) {
+                        val answeredLabel = "ANSWERED · ${StudyExportFormatter.formatShortDate(entry.answeredAtEpochMs ?: entry.updatedAtEpochMs)}"
                         Surface(
                             shape = RoundedCornerShape(6.dp),
                             color = AntiqueGold.copy(alpha = 0.25f)
@@ -134,11 +153,12 @@ internal fun JournalEntryCard(
                                     modifier = Modifier.size(10.dp)
                                 )
                                 Text(
-                                    text = "ANSWERED",
+                                    text = answeredLabel,
                                     style = MaterialTheme.typography.labelSmall,
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = AntiqueGold
+                                    color = AntiqueGold,
+                                    maxLines = 1
                                 )
                             }
                         }

@@ -3,6 +3,7 @@ package com.crossthreads.bible.data.repository
 import com.crossthreads.bible.data.model.HighlightColor
 import com.crossthreads.bible.data.model.JournalEntry
 import com.crossthreads.bible.data.model.JournalType
+import com.crossthreads.bible.data.model.PrayerCategory
 import com.crossthreads.bible.data.model.ReadingPlanProgressRecord
 import com.crossthreads.bible.data.model.SavedStudyTrail
 import com.crossthreads.bible.data.model.TrailStop
@@ -103,6 +104,8 @@ object StudyBackupCodec {
                     if (entry.verseNumber != null) put("verseNumber", entry.verseNumber)
                     if (entry.referenceLabel != null) put("referenceLabel", entry.referenceLabel)
                     put("isAnswered", entry.isAnswered)
+                    put("category", entry.category.name)
+                    if (entry.answeredAtEpochMs != null) put("answeredAtEpochMs", entry.answeredAtEpochMs)
                     put("createdAtEpochMs", entry.createdAtEpochMs)
                     put("updatedAtEpochMs", entry.updatedAtEpochMs)
                 }
@@ -281,6 +284,10 @@ object StudyBackupCodec {
                         verseNumber = obj.optNullableInt("verseNumber"),
                         referenceLabel = obj.optNullableString("referenceLabel"),
                         isAnswered = obj.optBoolean("isAnswered", false),
+                        category = PrayerCategory.fromName(obj.optString("category", PrayerCategory.GENERAL.name)),
+                        answeredAtEpochMs = if (obj.has("answeredAtEpochMs") && !obj.isNull("answeredAtEpochMs")) {
+                            obj.optLong("answeredAtEpochMs")
+                        } else null,
                         createdAtEpochMs = obj.optLong("createdAtEpochMs", now),
                         updatedAtEpochMs = obj.optLong("updatedAtEpochMs", now)
                     )
