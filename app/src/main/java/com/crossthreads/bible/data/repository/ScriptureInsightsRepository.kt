@@ -51,29 +51,29 @@ class ScriptureInsightsRepository(private val context: Context) {
             id == "insight_23" -> R.drawable.insight_jesse_branch
             id == "insight_24" -> R.drawable.insight_tree_river_life
             id == "insight_25" -> R.drawable.insight_bethany_tears
-            id == "insight_26" -> R.drawable.insight_suffering_servant
-            id == "insight_27" -> R.drawable.plan_sermon_mount
-            id == "insight_28" -> R.drawable.insight_bethany_tears
-            id == "insight_29" -> R.drawable.plan_gospel_of_john
-            id == "insight_30" -> R.drawable.plan_parables_kingdom
-            id == "insight_31" -> R.drawable.insight_water_into_wine
-            id == "insight_32" -> R.drawable.plan_upper_room
-            id == "insight_33" -> R.drawable.insight_rock_horeb
-            id == "insight_34" -> R.drawable.plan_armor_of_god
-            id == "insight_35" -> R.drawable.plan_heroes_faith
-            id == "insight_36" -> R.drawable.insight_melchizedek
-            id == "insight_37" -> R.drawable.insight_ruth_redeemer
-            id == "insight_38" -> R.drawable.insight_new_covenant
-            id == "insight_39" -> R.drawable.plan_nt_quotes_ot
-            id == "insight_40" -> R.drawable.plan_nt_90_days
-            id == "insight_41" -> R.drawable.insight_fear_of_the_lord
-            id == "insight_42" -> R.drawable.insight_good_shepherd
-            id == "insight_43" -> R.drawable.insight_heavens_declare
-            id == "insight_44" -> R.drawable.insight_suffering_servant
-            id == "insight_45" -> R.drawable.insight_heavens_declare
-            id == "insight_46" -> R.drawable.plan_psalms_seasons
-            id == "insight_47" -> R.drawable.insight_scarlet_cord
-            id == "insight_48" -> R.drawable.plan_heroes_faith
+            id == "insight_26" -> R.drawable.insight_tetelestai
+            id == "insight_27" -> R.drawable.insight_nazareth_sermon
+            id == "insight_28" -> R.drawable.insight_folded_cloth
+            id == "insight_29" -> R.drawable.insight_noon_well
+            id == "insight_30" -> R.drawable.insight_two_mites
+            id == "insight_31" -> R.drawable.insight_siloam_clay
+            id == "insight_32" -> R.drawable.insight_emmaus_road
+            id == "insight_33" -> R.drawable.insight_el_roi
+            id == "insight_34" -> R.drawable.insight_gideon_300
+            id == "insight_35" -> R.drawable.insight_still_whisper
+            id == "insight_36" -> R.drawable.insight_priestly_blessing
+            id == "insight_37" -> R.drawable.insight_year_jubilee
+            id == "insight_38" -> R.drawable.insight_josiah_scroll
+            id == "insight_39" -> R.drawable.insight_nehemiah_wall
+            id == "insight_40" -> R.drawable.insight_cyrus_decree
+            id == "insight_41" -> R.drawable.insight_alphabet_psalm
+            id == "insight_42" -> R.drawable.insight_psalm23_center
+            id == "insight_43" -> R.drawable.insight_master_builder
+            id == "insight_44" -> R.drawable.insight_psalm22_hands
+            id == "insight_45" -> R.drawable.insight_job_astronomy
+            id == "insight_46" -> R.drawable.insight_selah_pause
+            id == "insight_47" -> R.drawable.insight_three_cord
+            id == "insight_48" -> R.drawable.insight_songs_ascent
             else -> null
         }
     }
