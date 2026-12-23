@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Interlaced CrossThreads emblem centered within the 66dp adaptive icon safe zone -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,26 C44,39 64,69 54,82"
+        android:strokeWidth="4.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,26 C64,39 44,69 54,82"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,48 C40,41 68,55 80,48"
+        android:strokeWidth="4.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Central diamond intersection knot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,41 L61,48 L54,55 L47,48 Z" />
+    <!-- Open scripture arc beneath the cross -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31,72 Q42.5,67 54,73 Q65.5,67 77,72"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+</vector>

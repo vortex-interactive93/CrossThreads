@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -75,6 +76,7 @@ import com.crossthreads.bible.data.model.JournalType
 import com.crossthreads.bible.data.model.StudyNote
 import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.ui.common.rememberIsWideStudySpread
 import com.crossthreads.bible.ui.reader.BibleAudioController
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
@@ -149,14 +151,14 @@ fun DailyScriptoriumDialog(
                 .background(Color.Black.copy(alpha = 0.6f))
                 .clickable { onDismissRequest() }
         ) {
+            val isWideSpread = rememberIsWideStudySpread()
             val sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
             Surface(
                 shape = sheetShape,
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.92f)
+                    .then(if (isWideSpread) Modifier.widthIn(max = 620.dp).fillMaxWidth().fillMaxHeight(0.84f) else Modifier.fillMaxWidth().fillMaxHeight(0.92f))
                     .goldLeafFoilBorder(shape = sheetShape, borderWidth = 1.dp, alpha = 0.65f, animated = true)
                     .clickable(enabled = false) {}
             ) {

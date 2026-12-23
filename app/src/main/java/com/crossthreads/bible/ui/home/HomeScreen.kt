@@ -276,7 +276,7 @@ fun HomeScreen(
 
                             if (previewVerse != null) {
                                 Text(
-                                    text = "“${previewVerse!!.plainText}”",
+                                    text = formatHeroQuote(previewVerse!!.plainText),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontFamily = ScriptureFontFamily),
                                     fontStyle = FontStyle.Italic,
                                     maxLines = 2,
@@ -754,11 +754,9 @@ fun HomeScreen(
                                     onNavigateToThread(bId, ch, v)
                                 }
                             }) {
-                                Icon(
-                                    imageVector = Icons.Default.Hub,
-                                    contentDescription = "Explore Threads",
-                                    tint = AntiqueGold,
-                                    modifier = Modifier.size(14.dp)
+                                CrossThreadsMark(
+                                    modifier = Modifier.size(14.dp),
+                                    tint = AntiqueGold
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text("Explore Threads", color = AntiqueGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
@@ -892,6 +890,17 @@ fun HomeScreen(
             onDismissRequest = { memoryVerseTarget = null }
         )
     }
+}
+
+private fun formatHeroQuote(raw: String): String {
+    var text = raw.trim()
+    while (text.startsWith("\"") || text.startsWith("“") || text.startsWith("”")) {
+        text = text.substring(1).trimStart()
+    }
+    while (text.endsWith("\"") || text.endsWith("“") || text.endsWith("”")) {
+        text = text.substring(0, text.length - 1).trimEnd()
+    }
+    return "“$text”"
 }
 
 @Composable

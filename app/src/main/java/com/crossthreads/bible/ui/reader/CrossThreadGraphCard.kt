@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -37,7 +38,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -45,8 +48,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -95,6 +101,7 @@ internal fun CrossThreadGraphCard(
         mutableStateOf(displayedPairs.firstOrNull()?.second?.canonicalKey)
     }
     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
+    val textMeasurer = rememberTextMeasurer()
 
     val transition = rememberInfiniteTransition(label = "ThreadMapPulse")
     val pulseProgress by transition.animateFloat(
@@ -145,160 +152,180 @@ internal fun CrossThreadGraphCard(
                 )
             }
 
-            // Interactive Constellation Canvas
-            Box(
+            // Interactive Constellation Canvas with clamped Canvas-drawn labels
+            Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(226.dp)
+                    .height(238.dp)
                     .padding(horizontal = 6.dp)
-            ) {
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(226.dp)
-                        .onSizeChanged { canvasSize = it }
-                        .pointerInput(nodes) {
-                            detectTapGestures { tapOffset ->
-                                val hit = nodes.minByOrNull { node ->
-                                    hypot(tapOffset.x - node.position.x, tapOffset.y - node.position.y)
-                                }
-                                if (hit != null && hypot(tapOffset.x - hit.position.x, tapOffset.y - hit.position.y) <= 68f) {
-                                    selectedCanonicalKey = hit.verse.canonicalKey
-                                }
+                    .onSizeChanged { canvasSize = it }
+                    .pointerInput(nodes) {
+                        detectTapGestures { tapOffset ->
+                            val hit = nodes.minByOrNull { node ->
+                                hypot(tapOffset.x - node.position.x, tapOffset.y - node.position.y)
+                            }
+                            if (hit != null && hypot(tapOffset.x - hit.position.x, tapOffset.y - hit.position.y) <= 70f) {
+                                selectedCanonicalKey = hit.verse.canonicalKey
                             }
                         }
-                ) {
-                    val center = Offset(size.width * 0.5f, size.height * 0.5f)
+                    }
+            ) {
+                val center = Offset(size.width * 0.5f, size.height * 0.5f)
+                val edgePad = 6.dp.toPx()
 
-                    // Subtle celestial rings
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            colors = listOf(AntiqueGold.copy(alpha = 0.14f), Color.Transparent),
-                            center = center,
-                            radius = size.minDimension * 0.52f
-                        ),
+                // Subtle celestial rings
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(AntiqueGold.copy(alpha = 0.14f), Color.Transparent),
                         center = center,
-                        radius = size.minDimension * 0.52f
-                    )
-                    drawCircle(
-                        color = AntiqueGold.copy(alpha = 0.10f),
-                        radius = size.minDimension * 0.42f,
-                        center = center,
-                        style = Stroke(width = 1.dp.toPx())
-                    )
+                        radius = size.minDimension * 0.50f
+                    ),
+                    center = center,
+                    radius = size.minDimension * 0.50f
+                )
+                drawCircle(
+                    color = AntiqueGold.copy(alpha = 0.10f),
+                    radius = size.minDimension * 0.40f,
+                    center = center,
+                    style = Stroke(width = 1.dp.toPx())
+                )
 
-                    // Draw curved Bézier threads + traveling light bead
-                    nodes.forEachIndexed { index, node ->
-                        val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
-                        val threadColor = if (node.isOldTestament) OtThreadColor else NtThreadColor
-                        val controlX = (center.x + node.position.x) * 0.5f
-                        val controlY = center.y + (node.position.y - center.y) * 0.18f + (if (index % 2 == 0) -20f else 20f)
-                        val p1 = Offset(controlX, controlY)
+                // Draw curved Bézier threads + traveling light bead
+                nodes.forEachIndexed { index, node ->
+                    val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
+                    val threadColor = if (node.isOldTestament) OtThreadColor else NtThreadColor
+                    val controlX = (center.x + node.position.x) * 0.5f
+                    val controlY = center.y + (node.position.y - center.y) * 0.18f + (if (index % 2 == 0) -18f else 18f)
+                    val p1 = Offset(controlX, controlY)
 
-                        val path = Path().apply {
-                            moveTo(center.x, center.y)
-                            quadraticTo(p1.x, p1.y, node.position.x, node.position.y)
-                        }
+                    val path = Path().apply {
+                        moveTo(center.x, center.y)
+                        quadraticTo(p1.x, p1.y, node.position.x, node.position.y)
+                    }
 
-                        if (node.isKeyThread || isSelected) {
-                            drawPath(
-                                path = path,
-                                color = (if (isSelected) HighlightThreadColor else threadColor).copy(alpha = 0.22f),
-                                style = Stroke(width = if (isSelected) 7.dp.toPx() else 5.dp.toPx(), cap = StrokeCap.Round)
-                            )
-                        }
-
+                    if (node.isKeyThread || isSelected) {
                         drawPath(
                             path = path,
-                            color = if (isSelected) HighlightThreadColor else threadColor.copy(alpha = if (node.isKeyThread) 0.85f else 0.55f),
-                            style = Stroke(
-                                width = when {
-                                    isSelected -> 2.4.dp.toPx()
-                                    node.isKeyThread -> 1.8.dp.toPx()
-                                    else -> 1.15.dp.toPx()
-                                },
-                                cap = StrokeCap.Round
-                            )
-                        )
-
-                        // Traveling light pulse along each thread
-                        val t = ((pulseProgress + index * 0.14f) % 1f)
-                        val pulsePos = evalQuadraticBezier(center, p1, node.position, t)
-                        drawCircle(
-                            color = HighlightThreadColor.copy(alpha = if (isSelected) 0.95f else 0.55f),
-                            radius = if (isSelected) 3.6.dp.toPx() else 2.2.dp.toPx(),
-                            center = pulsePos
+                            color = (if (isSelected) HighlightThreadColor else threadColor).copy(alpha = 0.22f),
+                            style = Stroke(width = if (isSelected) 7.dp.toPx() else 5.dp.toPx(), cap = StrokeCap.Round)
                         )
                     }
 
-                    // Draw satellite verse nodes
-                    nodes.forEach { node ->
-                        val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
-                        val nodeColor = if (node.isOldTestament) OtThreadColor else NtThreadColor
-                        val baseRadius = when {
-                            isSelected -> 10.dp.toPx()
-                            node.isKeyThread -> 7.5.dp.toPx()
-                            else -> 5.5.dp.toPx()
-                        }
+                    drawPath(
+                        path = path,
+                        color = if (isSelected) HighlightThreadColor else threadColor.copy(alpha = if (node.isKeyThread) 0.85f else 0.55f),
+                        style = Stroke(
+                            width = when {
+                                isSelected -> 2.4.dp.toPx()
+                                node.isKeyThread -> 1.8.dp.toPx()
+                                else -> 1.15.dp.toPx()
+                            },
+                            cap = StrokeCap.Round
+                        )
+                    )
 
-                        if (isSelected) {
-                            drawCircle(
-                                color = HighlightThreadColor.copy(alpha = 0.25f),
-                                radius = baseRadius + 6.dp.toPx(),
-                                center = node.position
-                            )
-                        }
-                        drawCircle(color = Color(0xFF141821), radius = baseRadius + 1.5.dp.toPx(), center = node.position)
+                    val t = ((pulseProgress + index * 0.14f) % 1f)
+                    val pulsePos = evalQuadraticBezier(center, p1, node.position, t)
+                    drawCircle(
+                        color = HighlightThreadColor.copy(alpha = if (isSelected) 0.95f else 0.55f),
+                        radius = if (isSelected) 3.4.dp.toPx() else 2.2.dp.toPx(),
+                        center = pulsePos
+                    )
+                }
+
+                // Draw satellite verse nodes
+                nodes.forEach { node ->
+                    val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
+                    val nodeColor = if (node.isOldTestament) OtThreadColor else NtThreadColor
+                    val baseRadius = when {
+                        isSelected -> 9.5.dp.toPx()
+                        node.isKeyThread -> 7.dp.toPx()
+                        else -> 5.5.dp.toPx()
+                    }
+
+                    if (isSelected) {
                         drawCircle(
-                            color = if (isSelected) HighlightThreadColor else nodeColor,
-                            radius = baseRadius,
+                            color = HighlightThreadColor.copy(alpha = 0.25f),
+                            radius = baseRadius + 6.dp.toPx(),
                             center = node.position
                         )
                     }
-
-                    // Draw glowing central anchor node
-                    drawCircle(color = AntiqueGold.copy(alpha = 0.22f), radius = 22.dp.toPx(), center = center)
-                    drawCircle(color = Color(0xFF171B24), radius = 15.dp.toPx(), center = center)
+                    drawCircle(color = Color(0xFF141821), radius = baseRadius + 1.5.dp.toPx(), center = node.position)
                     drawCircle(
-                        color = AntiqueGold,
-                        radius = 15.dp.toPx(),
-                        center = center,
-                        style = Stroke(width = 2.dp.toPx())
+                        color = if (isSelected) HighlightThreadColor else nodeColor,
+                        radius = baseRadius,
+                        center = node.position
                     )
-                    drawCircle(color = HighlightThreadColor, radius = 4.5.dp.toPx(), center = center)
                 }
 
-                // Anchor label centered below the glowing hub
-                Text(
-                    text = anchorVerse.canonicalKey,
-                    style = MaterialTheme.typography.labelSmall,
-                    fontSize = 9.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = HighlightThreadColor,
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .padding(top = 48.dp)
+                // Draw glowing central anchor node
+                drawCircle(color = AntiqueGold.copy(alpha = 0.22f), radius = 21.dp.toPx(), center = center)
+                drawCircle(color = Color(0xFF171B24), radius = 14.dp.toPx(), center = center)
+                drawCircle(
+                    color = AntiqueGold,
+                    radius = 14.dp.toPx(),
+                    center = center,
+                    style = Stroke(width = 2.dp.toPx())
                 )
+                drawCircle(color = HighlightThreadColor, radius = 4.dp.toPx(), center = center)
 
-                // Crisp short labels next to each node
-                val density = androidx.compose.ui.platform.LocalDensity.current
+                // Draw anchor label cleanly centered below hub
+                val anchorLayout = textMeasurer.measure(
+                    text = anchorVerse.canonicalKey,
+                    style = TextStyle(
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = HighlightThreadColor
+                    )
+                )
+                val anchorPadX = 5.dp.toPx()
+                val anchorPadY = 2.dp.toPx()
+                val anchorLeft = (center.x - anchorLayout.size.width / 2f).coerceIn(edgePad, (size.width - anchorLayout.size.width - edgePad).coerceAtLeast(edgePad))
+                val anchorTop = center.y + 18.dp.toPx()
+                drawRoundRect(
+                    color = Color(0xCC0E1117),
+                    topLeft = Offset(anchorLeft - anchorPadX, anchorTop - anchorPadY),
+                    size = Size(anchorLayout.size.width + anchorPadX * 2, anchorLayout.size.height + anchorPadY * 2),
+                    cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                )
+                drawText(anchorLayout, topLeft = Offset(anchorLeft, anchorTop))
+
+                // Draw satellite labels centered on node, placed above upper-arc nodes and below lower-arc nodes, clamped to canvas
+                val padX = 4.dp.toPx()
+                val padY = 1.5.dp.toPx()
                 nodes.forEach { node ->
                     val isSelected = node.verse.canonicalKey == selectedNode?.verse?.canonicalKey
-                    val labelX = with(density) { (node.position.x - 32.dp.toPx()).toDp() }
-                    val labelY = with(density) { (node.position.y + 11.dp.toPx()).toDp() }
-                    Text(
+                    val layout = textMeasurer.measure(
                         text = node.verse.canonicalKey,
-                        style = MaterialTheme.typography.labelSmall,
-                        fontSize = if (isSelected) 9.sp else 8.sp,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) HighlightThreadColor else Color(0xFFC5CAD6),
-                        maxLines = 1,
-                        modifier = Modifier
-                            .padding(start = labelX.coerceAtLeast(0.dp), top = labelY.coerceAtLeast(0.dp))
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xB30E1117))
-                            .padding(horizontal = 3.dp, vertical = 1.dp)
+                        style = TextStyle(
+                            fontSize = if (isSelected) 9.sp else 8.sp,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (isSelected) HighlightThreadColor else Color(0xFFD0D5E0)
+                        )
                     )
+                    val placeAbove = node.position.y < center.y - 6.dp.toPx()
+                    val desiredX = node.position.x - layout.size.width / 2f
+                    val clampedX = desiredX.coerceIn(
+                        edgePad + padX,
+                        (size.width - layout.size.width - edgePad - padX).coerceAtLeast(edgePad + padX)
+                    )
+                    val desiredY = if (placeAbove) {
+                        node.position.y - 12.dp.toPx() - layout.size.height
+                    } else {
+                        node.position.y + 11.dp.toPx()
+                    }
+                    val clampedY = desiredY.coerceIn(
+                        edgePad + padY,
+                        (size.height - layout.size.height - edgePad - padY).coerceAtLeast(edgePad + padY)
+                    )
+
+                    drawRoundRect(
+                        color = if (isSelected) Color(0xE6151923) else Color(0xCC0E1117),
+                        topLeft = Offset(clampedX - padX, clampedY - padY),
+                        size = Size(layout.size.width + padX * 2, layout.size.height + padY * 2),
+                        cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                    )
+                    drawText(layout, topLeft = Offset(clampedX, clampedY))
                 }
             }
 
@@ -367,7 +394,7 @@ internal fun CrossThreadGraphCard(
                             colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            androidx.compose.material3.Icon(
+                            Icon(
                                 imageVector = Icons.Default.Explore,
                                 contentDescription = null,
                                 modifier = Modifier.size(15.dp)
@@ -412,16 +439,16 @@ private fun computeGraphNodes(
     val w = size.width.toFloat()
     val h = size.height.toFloat()
     val cx = w * 0.5f
-    val cy = h * 0.48f
-    val rx = w * 0.37f
-    val ry = h * 0.36f
+    val cy = h * 0.50f
+    val rx = w * 0.34f
+    val ry = h * 0.34f
 
     val otPairs = pairs.filter { isOldTestament(it.second.bookId) }
     val ntPairs = pairs.filter { !isOldTestament(it.second.bookId) }
     val result = mutableListOf<GraphNode>()
 
     otPairs.forEachIndexed { idx, (ref, verse) ->
-        val angleDeg = if (otPairs.size == 1) 180.0 else 128.0 + (idx.toDouble() / (otPairs.size - 1).coerceAtLeast(1)) * 104.0
+        val angleDeg = if (otPairs.size == 1) 180.0 else 124.0 + (idx.toDouble() / (otPairs.size - 1).coerceAtLeast(1)) * 112.0
         val rad = angleDeg * PI / 180.0
         result.add(
             GraphNode(
@@ -435,7 +462,7 @@ private fun computeGraphNodes(
     }
 
     ntPairs.forEachIndexed { idx, (ref, verse) ->
-        val angleDeg = if (ntPairs.size == 1) 0.0 else -52.0 + (idx.toDouble() / (ntPairs.size - 1).coerceAtLeast(1)) * 104.0
+        val angleDeg = if (ntPairs.size == 1) 0.0 else -56.0 + (idx.toDouble() / (ntPairs.size - 1).coerceAtLeast(1)) * 112.0
         val rad = angleDeg * PI / 180.0
         result.add(
             GraphNode(

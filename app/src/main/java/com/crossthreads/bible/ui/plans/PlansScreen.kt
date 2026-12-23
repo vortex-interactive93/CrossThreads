@@ -50,6 +50,7 @@ import com.crossthreads.bible.data.model.PlanCategory
 import com.crossthreads.bible.data.model.ReadingPlan
 import com.crossthreads.bible.data.model.TriviaSessionState
 import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.ui.common.rememberIsWideStudySpread
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.insights.ScriptureInsightsScreen
 import com.crossthreads.bible.ui.theme.AntiqueGold
@@ -69,6 +70,7 @@ fun PlansScreen(
     onOpenThread: (String, Int, Int, String) -> Unit = { _, _, _, _ -> }
 ) {
     val repo = rememberAppContainer().readingPlanRepository
+    val isWideSpread = rememberIsWideStudySpread()
 
     var selectedCategory by remember { mutableStateOf(PlanCategory.ALL) }
     var activePlanId by remember { mutableStateOf(repo.activePlanId) }
@@ -210,6 +212,7 @@ fun PlansScreen(
                             todayDay = todayDay,
                             completedDaysCount = completedDays.size,
                             progressFraction = progressFraction,
+                            isWideSpread = isWideSpread,
                             onRestartPlan = {
                                 activePlan.days.forEach { day ->
                                     repo.markDayCompleted(activePlan.id, day.dayNumber, false)
@@ -240,30 +243,69 @@ fun PlansScreen(
                         )
                     }
 
-                    items(filteredPlans, key = { "catalog_plan_${it.id}" }) { plan ->
-                        val isActive = plan.id == activePlanId
-                        val planCompletedDays = repo.getCompletedDayNumbers(plan.id)
-                        val isCompleted = plan.totalDays > 0 && planCompletedDays.size >= plan.totalDays
-
-                        PlanCatalogCard(
-                            plan = plan,
-                            isActive = isActive,
-                            isCompleted = isCompleted,
-                            onOpenDetail = { selectedPlanForDetail = plan },
-                            onPrimaryAction = {
-                                if (!isActive) {
-                                    repo.activePlanId = plan.id
-                                    refreshData()
+                    if (isWideSpread) {
+                        val rows = filteredPlans.chunked(2)
+                        items(rows, key = { row -> "catalog_row_${row.first().id}" }) { row ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                            ) {
+                                row.forEach { plan ->
+                                    val isActive = plan.id == activePlanId
+                                    val planCompletedDays = repo.getCompletedDayNumbers(plan.id)
+                                    val isCompleted = plan.totalDays > 0 && planCompletedDays.size >= plan.totalDays
+                                    PlanCatalogCard(
+                                        plan = plan,
+                                        isActive = isActive,
+                                        isCompleted = isCompleted,
+                                        onOpenDetail = { selectedPlanForDetail = plan },
+                                        onPrimaryAction = {
+                                            if (!isActive) {
+                                                repo.activePlanId = plan.id
+                                                refreshData()
+                                            }
+                                            val targetDay = repo.getActivePlanDay() ?: plan.days.first()
+                                            repo.setSessionDayNumber(plan.id, targetDay.dayNumber)
+                                            onNavigateToPassage(
+                                                targetDay.primaryPassage.bookId,
+                                                targetDay.primaryPassage.chapter,
+                                                targetDay.primaryPassage.startVerse
+                                            )
+                                        },
+                                        modifier = Modifier.weight(1f)
+                                    )
                                 }
-                                val targetDay = repo.getActivePlanDay() ?: plan.days.first()
-                                repo.setSessionDayNumber(plan.id, targetDay.dayNumber)
-                                onNavigateToPassage(
-                                    targetDay.primaryPassage.bookId,
-                                    targetDay.primaryPassage.chapter,
-                                    targetDay.primaryPassage.startVerse
-                                )
+                                if (row.size == 1) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
                             }
-                        )
+                        }
+                    } else {
+                        items(filteredPlans, key = { "catalog_plan_${it.id}" }) { plan ->
+                            val isActive = plan.id == activePlanId
+                            val planCompletedDays = repo.getCompletedDayNumbers(plan.id)
+                            val isCompleted = plan.totalDays > 0 && planCompletedDays.size >= plan.totalDays
+
+                            PlanCatalogCard(
+                                plan = plan,
+                                isActive = isActive,
+                                isCompleted = isCompleted,
+                                onOpenDetail = { selectedPlanForDetail = plan },
+                                onPrimaryAction = {
+                                    if (!isActive) {
+                                        repo.activePlanId = plan.id
+                                        refreshData()
+                                    }
+                                    val targetDay = repo.getActivePlanDay() ?: plan.days.first()
+                                    repo.setSessionDayNumber(plan.id, targetDay.dayNumber)
+                                    onNavigateToPassage(
+                                        targetDay.primaryPassage.bookId,
+                                        targetDay.primaryPassage.chapter,
+                                        targetDay.primaryPassage.startVerse
+                                    )
+                                }
+                            )
+                        }
                     }
                 }
             } else {

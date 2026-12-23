@@ -49,6 +49,7 @@ internal fun ActivePlanHeroCard(
     todayDay: PlanDay,
     completedDaysCount: Int,
     progressFraction: Float,
+    isWideSpread: Boolean = false,
     onRestartPlan: () -> Unit,
     onReviewDays: () -> Unit,
     onContinueToday: () -> Unit
@@ -60,20 +61,12 @@ internal fun ActivePlanHeroCard(
         tonalElevation = 3.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            val heroImageRes = activePlan.imageResId ?: R.drawable.plan_scarlet_thread
-            Image(
-                painter = painterResource(heroImageRes),
-                contentDescription = activePlan.title,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(4f / 3f)
-                    .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
-            )
+        val heroImageRes = activePlan.imageResId ?: R.drawable.plan_scarlet_thread
 
+        @Composable
+        fun HeroDetailsColumn(modifier: Modifier = Modifier) {
             Column(
-                modifier = Modifier
+                modifier = modifier
                     .padding(16.dp)
                     .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -228,6 +221,37 @@ internal fun ActivePlanHeroCard(
                 }
             }
         }
+
+        if (isWideSpread) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Image(
+                    painter = painterResource(heroImageRes),
+                    contentDescription = activePlan.title,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .weight(0.45f)
+                        .aspectRatio(4f / 3f)
+                        .clip(RoundedCornerShape(topStart = 18.dp, bottomStart = 18.dp))
+                )
+                HeroDetailsColumn(modifier = Modifier.weight(0.55f))
+            }
+        } else {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Image(
+                    painter = painterResource(heroImageRes),
+                    contentDescription = activePlan.title,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(4f / 3f)
+                        .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
+                )
+                HeroDetailsColumn()
+            }
+        }
     }
 }
 
@@ -237,7 +261,8 @@ internal fun PlanCatalogCard(
     isActive: Boolean,
     isCompleted: Boolean,
     onOpenDetail: () -> Unit,
-    onPrimaryAction: () -> Unit
+    onPrimaryAction: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Surface(
         onClick = onOpenDetail,
@@ -248,7 +273,7 @@ internal fun PlanCatalogCard(
             if (isActive) AntiqueGold.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outline
         ),
         tonalElevation = 2.dp,
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             val planImageRes = plan.imageResId ?: R.drawable.plan_scarlet_thread

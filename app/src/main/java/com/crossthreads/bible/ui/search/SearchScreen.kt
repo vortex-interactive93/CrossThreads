@@ -34,6 +34,7 @@ import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.data.repository.SearchVerseResult
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.UiFontFamily
 import kotlinx.coroutines.delay
@@ -526,11 +527,9 @@ private fun SearchResultCard(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Hub,
-                                contentDescription = "Threads",
-                                tint = AntiqueGold,
-                                modifier = Modifier.size(13.dp)
+                            CrossThreadsMark(
+                                modifier = Modifier.size(13.dp),
+                                tint = AntiqueGold
                             )
                             Text(
                                 text = "${result.threadCount} threads",
@@ -563,9 +562,7 @@ private fun SearchResultCard(
             ) {
                 if (result.threadCount > 0) {
                     TextButton(onClick = onOpenThread) {
-                        Icon(
-                            imageVector = Icons.Default.Hub,
-                            contentDescription = "Explore Threads",
+                        CrossThreadsMark(
                             modifier = Modifier.size(14.dp),
                             tint = AntiqueGold
                         )
