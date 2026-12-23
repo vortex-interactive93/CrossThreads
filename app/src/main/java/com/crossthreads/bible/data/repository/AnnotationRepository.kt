@@ -62,7 +62,12 @@ class AnnotationRepository(context: Context) {
         }
     }
 
-    private fun saveAnnotation(canonicalKey: String, color: HighlightColor?, noteText: String) {
+    private fun saveAnnotation(
+        canonicalKey: String,
+        color: HighlightColor?,
+        noteText: String,
+        updatedAt: Long = System.currentTimeMillis()
+    ) {
         if (color == null && noteText.isEmpty()) {
             prefs.edit().remove(canonicalKey).apply()
             Log.d("CrossThreadsAnnotate", "Removed annotation for key='$canonicalKey'")
@@ -73,13 +78,34 @@ class AnnotationRepository(context: Context) {
             val json = JSONObject().apply {
                 put("color", color?.name ?: "")
                 put("note", noteText)
-                put("updatedAt", System.currentTimeMillis())
+                put("updatedAt", updatedAt)
             }
             prefs.edit().putString(canonicalKey, json.toString()).apply()
             Log.d("CrossThreadsAnnotate", "Saved annotation for key='$canonicalKey', json=$json")
         } catch (e: Exception) {
             Log.e("CrossThreadsAnnotate", "Failed to save annotation for key='$canonicalKey'", e)
         }
+    }
+
+    fun getAllAnnotations(): List<VerseAnnotation> {
+        val result = mutableListOf<VerseAnnotation>()
+        for ((key, value) in prefs.all) {
+            if (value is String) {
+                getAnnotation(key)?.let { result.add(it) }
+            }
+        }
+        return result.sortedByDescending { it.updatedAt }
+    }
+
+    fun restoreAnnotation(annotation: VerseAnnotation) {
+        if (annotation.canonicalKey.isBlank()) return
+        if (annotation.highlightColor == null && annotation.noteText.isEmpty()) return
+        saveAnnotation(
+            canonicalKey = annotation.canonicalKey,
+            color = annotation.highlightColor,
+            noteText = annotation.noteText,
+            updatedAt = annotation.updatedAt
+        )
     }
 
     fun getAnnotationsForChapter(bookId: String, chapter: Int): Map<String, VerseAnnotation> {

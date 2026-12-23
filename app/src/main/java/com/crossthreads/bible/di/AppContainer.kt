@@ -8,6 +8,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.crossthreads.bible.CrossThreadsApplication
 import com.crossthreads.bible.data.repository.AnnotationRepository
+import com.crossthreads.bible.data.repository.AudioPreferences
 import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.data.repository.BookmarkRepository
 import com.crossthreads.bible.data.repository.CloudSyncRepository
@@ -34,6 +35,7 @@ class AppContainer(context: Context) {
     }
 
     val readerPreferences: ReaderPreferences by lazy { ReaderPreferences(appContext) }
+    val audioPreferences: AudioPreferences by lazy { AudioPreferences(appContext) }
     val readingPlanRepository: ReadingPlanRepository by lazy { ReadingPlanRepository(appContext) }
     val readingPlanAssetRepository: ReadingPlanAssetRepository by lazy { ReadingPlanAssetRepository(appContext) }
     val studyNoteRepository: StudyNoteRepository by lazy { StudyNoteRepository(appContext) }

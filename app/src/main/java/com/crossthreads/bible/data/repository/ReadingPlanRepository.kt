@@ -311,6 +311,18 @@ class ReadingPlanRepository(private val context: Context) {
         return prefs.getInt("current_streak", 1)
     }
 
+    fun getLastCompletedTimestamp(): Long {
+        return prefs.getLong("last_completed_timestamp", 0L)
+    }
+
+    fun getCompletedDaysByPlan(): Map<String, Set<Int>> {
+        val result = linkedMapOf<String, Set<Int>>()
+        allPlans.forEach { plan ->
+            result[plan.id] = getCompletedDayNumbers(plan.id)
+        }
+        return result
+    }
+
     fun getSessionDayNumber(planId: String): Int? {
         val valNum = prefs.getInt("session_day_$planId", -1)
         return if (valNum != -1) valNum else null

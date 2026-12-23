@@ -14,6 +14,7 @@ import android.speech.tts.Voice
 import android.util.Log
 import androidx.compose.runtime.*
 import com.crossthreads.bible.data.model.BibleVerse
+import com.crossthreads.bible.data.repository.AudioPreferences
 import java.util.Locale
 
 enum class SleepTimerOption(val label: String, val minutes: Int?) {
@@ -49,11 +50,12 @@ fun openSystemTtsSettings(context: Context) {
     }
 }
 
-class BibleAudioController(private val context: Context) : TextToSpeech.OnInitListener {
+class BibleAudioController(
+    private val context: Context,
+    private val audioPrefs: AudioPreferences = AudioPreferences(context)
+) : TextToSpeech.OnInitListener {
 
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val audioPrefs: SharedPreferences =
-        context.getSharedPreferences("crossthreads_audio_prefs", Context.MODE_PRIVATE)
 
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var mediaPlayer: MediaPlayer? = null
@@ -70,13 +72,13 @@ class BibleAudioController(private val context: Context) : TextToSpeech.OnInitLi
     var activeVerseNumber by mutableStateOf<Int?>(null)
         private set
 
-    var speechRate by mutableFloatStateOf(audioPrefs.getFloat("speech_rate", 1.0f))
+    var speechRate by mutableFloatStateOf(audioPrefs.speechRate)
         private set
 
-    var pitch by mutableFloatStateOf(audioPrefs.getFloat("pitch", 0.95f))
+    var pitch by mutableFloatStateOf(audioPrefs.pitch)
         private set
 
-    var continuousPlayback by mutableStateOf(audioPrefs.getBoolean("continuous_playback", false))
+    var continuousPlayback by mutableStateOf(audioPrefs.continuousPlayback)
         private set
 
     var sleepTimerOption by mutableStateOf(SleepTimerOption.OFF)
@@ -88,10 +90,10 @@ class BibleAudioController(private val context: Context) : TextToSpeech.OnInitLi
     var availableVoices by mutableStateOf<List<TtsVoiceOption>>(emptyList())
         private set
 
-    var selectedVoiceName by mutableStateOf<String?>(audioPrefs.getString("selected_voice_name", null))
+    var selectedVoiceName by mutableStateOf<String?>(audioPrefs.selectedVoiceName)
         private set
 
-    var favoriteVoiceNames by mutableStateOf<Set<String>>(audioPrefs.getStringSet("favorite_voice_names", emptySet()) ?: emptySet())
+    var favoriteVoiceNames by mutableStateOf<Set<String>>(audioPrefs.favoriteVoiceNames)
         private set
 
     var onRequestNextChapter: (() -> Unit)? = null
@@ -206,7 +208,7 @@ class BibleAudioController(private val context: Context) : TextToSpeech.OnInitLi
 
     fun updateContinuousPlayback(enabled: Boolean) {
         continuousPlayback = enabled
-        audioPrefs.edit().putBoolean("continuous_playback", enabled).apply()
+        audioPrefs.continuousPlayback = enabled
     }
 
     fun setSleepTimer(option: SleepTimerOption) {
@@ -236,12 +238,12 @@ class BibleAudioController(private val context: Context) : TextToSpeech.OnInitLi
             current.add(voiceName)
         }
         favoriteVoiceNames = current
-        audioPrefs.edit().putStringSet("favorite_voice_names", current).apply()
+        audioPrefs.favoriteVoiceNames = current
     }
 
     fun selectVoice(voiceName: String) {
         selectedVoiceName = voiceName
-        audioPrefs.edit().putString("selected_voice_name", voiceName).apply()
+        audioPrefs.selectedVoiceName = voiceName
 
         val ttsInstance = tts ?: return
         try {
@@ -284,7 +286,7 @@ class BibleAudioController(private val context: Context) : TextToSpeech.OnInitLi
     fun updatePitch(value: Float) {
         val clamped = value.coerceIn(0.75f, 1.20f)
         pitch = clamped
-        audioPrefs.edit().putFloat("pitch", clamped).apply()
+        audioPrefs.pitch = clamped
         tts?.setPitch(clamped)
         if (isPlaying && !isPaused && !isRecordedAudio && currentVerses.isNotEmpty()) {
             speakCurrentIndex()
@@ -293,7 +295,7 @@ class BibleAudioController(private val context: Context) : TextToSpeech.OnInitLi
 
     fun resetAudioDefaults() {
         speechRate = 1.0f
-        audioPrefs.edit().putFloat("speech_rate", 1.0f).apply()
+        audioPrefs.speechRate = 1.0f
         updatePitch(0.95f)
         setSleepTimer(SleepTimerOption.OFF)
         updateContinuousPlayback(false)
@@ -513,7 +515,7 @@ class BibleAudioController(private val context: Context) : TextToSpeech.OnInitLi
     fun setSpeed(rate: Float) {
         val clamped = rate.coerceIn(0.75f, 1.30f)
         speechRate = clamped
-        audioPrefs.edit().putFloat("speech_rate", clamped).apply()
+        audioPrefs.speechRate = clamped
         if (isRecordedAudio) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && mediaPlayer?.isPlaying == true) {
                 try {

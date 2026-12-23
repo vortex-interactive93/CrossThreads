@@ -33,7 +33,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val readerPrefs = container.readerPreferences
     private val studyTrailRepo = container.studyTrailRepository
 
-    val audioController: BibleAudioController = BibleAudioController(application)
+    val audioController: BibleAudioController = BibleAudioController(application, container.audioPreferences)
 
     var currentBookId by mutableStateOf(readerPrefs.lastBookId)
         private set
