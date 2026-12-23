@@ -1,0 +1,1442 @@
+{
+  "insights": [
+    {
+      "id": "insight_1",
+      "category": "THREADS",
+      "title": "The Passover Lamb & The Lamb of God",
+      "factSummary": "In Exodus 12, the unblemished Passover lamb was selected on the 10th of Nisan and slain on the 14th. When John the Baptist saw Jesus, he declared: 'Behold, the Lamb of God who takes away the sin of the world!'",
+      "scriptureReference": "John 1:29 \u2022 Exodus 12:3\u20136",
+      "bookId": "JHN",
+      "chapter": 1,
+      "verseNumber": 29,
+      "anchorCanonicalKey": "JHN 1:29"
+    },
+    {
+      "id": "insight_2",
+      "category": "GOSPELS",
+      "title": "Water into Wine at Cana",
+      "factSummary": "Jesus performed His first miracle at a wedding in Cana of Galilee. Turning six stone water jars into choice wine manifested His glory, pointing forward to the joy of the new covenant.",
+      "scriptureReference": "John 2:1\u201311",
+      "bookId": "JHN",
+      "chapter": 2,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "JHN 2:11"
+    },
+    {
+      "id": "insight_3",
+      "category": "OLD_TESTAMENT",
+      "title": "The Bronze Serpent & The Cross",
+      "factSummary": "When Israel was bitten by venomous serpents in the wilderness, Moses lifted up a bronze serpent on a pole. Anyone who looked lived\u2014foreshadowing Christ lifted up on the cross.",
+      "scriptureReference": "Numbers 21:9 \u2022 John 3:14\u201315",
+      "bookId": "NUM",
+      "chapter": 21,
+      "verseNumber": 9,
+      "anchorCanonicalKey": "NUM 21:9"
+    },
+    {
+      "id": "insight_4",
+      "category": "WISDOM",
+      "title": "The Good Shepherd of Psalm 23",
+      "factSummary": "David wrote 'The Lord is my shepherd; I shall not want.' In John 10, Jesus identifies Himself as that very Good Shepherd who willingly lays down His life for the sheep.",
+      "scriptureReference": "Psalm 23:1 \u2022 John 10:11",
+      "bookId": "PSA",
+      "chapter": 23,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "PSA 23:1"
+    },
+    {
+      "id": "insight_5",
+      "category": "THREADS",
+      "title": "Abraham's Sacrifice on Mount Moriah",
+      "factSummary": "When Abraham took Isaac up Mount Moriah, he declared: 'God will provide Himself a lamb.' Mount Moriah is the exact location in Jerusalem where Solomon built the Temple and Christ died.",
+      "scriptureReference": "Genesis 22:8 \u2022 2 Chronicles 3:1",
+      "bookId": "GEN",
+      "chapter": 22,
+      "verseNumber": 8,
+      "anchorCanonicalKey": "GEN 22:8"
+    },
+    {
+      "id": "insight_6",
+      "category": "GOSPELS",
+      "title": "Servant Washing of Feet",
+      "factSummary": "In the Upper Room on the night He was betrayed, Jesus wrapped a towel around Himself and washed His disciples' feet, demonstrating servant humility before the cross.",
+      "scriptureReference": "John 13:1\u201317 \u2022 Philippians 2:5\u20138",
+      "bookId": "JHN",
+      "chapter": 13,
+      "verseNumber": 14,
+      "anchorCanonicalKey": "JHN 13:14"
+    },
+    {
+      "id": "insight_7",
+      "category": "OLD_TESTAMENT",
+      "title": "Melchizedek King of Salem",
+      "factSummary": "Melchizedek was both King of Salem (Peace) and Priest of God Most High. He brought out bread and wine to bless Abram, prefiguring Christ's eternal priesthood.",
+      "scriptureReference": "Genesis 14:18 \u2022 Hebrews 7:1\u20133",
+      "bookId": "GEN",
+      "chapter": 14,
+      "verseNumber": 18,
+      "anchorCanonicalKey": "GEN 14:18"
+    },
+    {
+      "id": "insight_8",
+      "category": "WISDOM",
+      "title": "Trusting God With All Your Heart",
+      "factSummary": "Proverbs 3:5\u20136 encourages us to trust in the Lord with all our heart and lean not on our own understanding. In all your ways acknowledge Him, and He will make straight your paths.",
+      "scriptureReference": "Proverbs 3:5\u20136",
+      "bookId": "PRO",
+      "chapter": 3,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "PRO 3:5"
+    },
+    {
+      "id": "insight_9",
+      "category": "THREADS",
+      "title": "Rahab's Scarlet Cord",
+      "factSummary": "Rahab tied a cord of scarlet thread in her window so her household was spared during Jericho's fall. She is named in Matthew 1 as a direct ancestor of King David and Jesus.",
+      "scriptureReference": "Joshua 2:18 \u2022 Matthew 1:5",
+      "bookId": "JOS",
+      "chapter": 2,
+      "verseNumber": 18,
+      "anchorCanonicalKey": "JOS 2:18"
+    },
+    {
+      "id": "insight_10",
+      "category": "GOSPELS",
+      "title": "The True Bread from Heaven",
+      "factSummary": "After feeding the 5,000, Jesus reminded the crowd that Moses did not give them bread from heaven, but the Father gives the true Bread of Life who satisfies eternal hunger.",
+      "scriptureReference": "John 6:32\u201335 \u2022 Exodus 16:15",
+      "bookId": "JHN",
+      "chapter": 6,
+      "verseNumber": 35,
+      "anchorCanonicalKey": "JHN 6:35"
+    },
+    {
+      "id": "insight_11",
+      "category": "OLD_TESTAMENT",
+      "title": "Isaiah's Suffering Servant",
+      "factSummary": "Isaiah 53 was written 700 years before Christ. It explicitly describes the Messiah wounded for our transgressions, crushed for our iniquities, and silent before His shearers.",
+      "scriptureReference": "Isaiah 53:5 \u2022 1 Peter 2:24",
+      "bookId": "ISA",
+      "chapter": 53,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "ISA 53:5"
+    },
+    {
+      "id": "insight_12",
+      "category": "WISDOM",
+      "title": "The Heavens Declare God's Glory",
+      "factSummary": "Psalm 19 proclaims that creation speaks without words across the entire earth. Paul cites this in Romans 1 to show that God's invisible qualities are clearly perceived in what has been made.",
+      "scriptureReference": "Psalm 19:1\u20134 \u2022 Romans 1:20",
+      "bookId": "PSA",
+      "chapter": 19,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "PSA 19:1"
+    },
+    {
+      "id": "insight_13",
+      "category": "THREADS",
+      "title": "Jeremiah's New Covenant Promise",
+      "factSummary": "Amid exile, Jeremiah declared a coming new covenant where God writes His law on human hearts and remembers their sins no more\u2014fulfilled in the blood of Jesus.",
+      "scriptureReference": "Jeremiah 31:31\u201334 \u2022 Hebrews 8:8\u201312",
+      "bookId": "JER",
+      "chapter": 31,
+      "verseNumber": 31,
+      "anchorCanonicalKey": "JER 31:31"
+    },
+    {
+      "id": "insight_14",
+      "category": "GOSPELS",
+      "title": "The Sign of Jonah",
+      "factSummary": "When Pharisees asked for a sign, Jesus declared that no sign would be given except the sign of Jonah: as Jonah was three days and nights in the fish, so the Son of Man would be in the heart of the earth.",
+      "scriptureReference": "Jonah 1:17 \u2022 Matthew 12:39\u201340",
+      "bookId": "MAT",
+      "chapter": 12,
+      "verseNumber": 40,
+      "anchorCanonicalKey": "MAT 12:40"
+    },
+    {
+      "id": "insight_15",
+      "category": "OLD_TESTAMENT",
+      "title": "Ezekiel's New Heart of Flesh",
+      "factSummary": "Ezekiel promised that God will remove our heart of stone and give us a new heart of flesh, placing His Spirit within us\u2014fulfilled through spiritual rebirth.",
+      "scriptureReference": "Ezekiel 36:26\u201327 \u2022 Titus 3:5",
+      "bookId": "EZK",
+      "chapter": 36,
+      "verseNumber": 26,
+      "anchorCanonicalKey": "EZK 36:26"
+    },
+    {
+      "id": "insight_16",
+      "category": "WISDOM",
+      "title": "The Fear of the Lord",
+      "factSummary": "Proverbs 9:10 reveals that the fear of the Lord is the beginning of wisdom, and knowledge of the Holy One is insight. In Christ are hidden all the treasures of wisdom and knowledge.",
+      "scriptureReference": "Proverbs 9:10 \u2022 Colossians 2:3",
+      "bookId": "PRO",
+      "chapter": 9,
+      "verseNumber": 10,
+      "anchorCanonicalKey": "PRO 9:10"
+    }
+  ],
+  "trivia": [
+    {
+      "id": "trivia_1",
+      "category": "GOSPELS",
+      "question": "In the Gospel of John, what was Jesus' first recorded miracle?",
+      "options": [
+        "Walking on the Sea of Galilee",
+        "Turning water into wine at Cana",
+        "Healing the blind man at Siloam",
+        "Feeding the 5,000"
+      ],
+      "correctIndex": 1,
+      "explanation": "John 2:11 states that turning water into wine at Cana of Galilee was the first of His signs, manifesting His glory.",
+      "scriptureReference": "John 2:1\u201311",
+      "bookId": "JHN",
+      "chapter": 2,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "JHN 2:11"
+    },
+    {
+      "id": "trivia_2",
+      "category": "OLD_TESTAMENT",
+      "question": "Which Old Testament prophet foresaw the Messiah born in Bethlehem Ephrathah?",
+      "options": [
+        "Isaiah",
+        "Jeremiah",
+        "Micah",
+        "Zechariah"
+      ],
+      "correctIndex": 2,
+      "explanation": "Micah 5:2 prophesied that from Bethlehem Ephrathah would come forth the Ruler in Israel whose origins are from old.",
+      "scriptureReference": "Micah 5:2 \u2022 Matthew 2:5\u20136",
+      "bookId": "MIC",
+      "chapter": 5,
+      "verseNumber": 2,
+      "anchorCanonicalKey": "MIC 5:2"
+    },
+    {
+      "id": "trivia_3",
+      "category": "THREADS",
+      "question": "What animal did Abraham find caught in a thicket to sacrifice instead of Isaac on Mount Moriah?",
+      "options": [
+        "A young bull",
+        "A ram",
+        "A spotless lamb",
+        "A goat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Genesis 22:13 records that Abraham lifted up his eyes and saw behind him a ram caught in a thicket by its horns.",
+      "scriptureReference": "Genesis 22:13",
+      "bookId": "GEN",
+      "chapter": 22,
+      "verseNumber": 13,
+      "anchorCanonicalKey": "GEN 22:13"
+    },
+    {
+      "id": "trivia_4",
+      "category": "GOSPELS",
+      "question": "Which apostle made the famous confession: 'You are the Christ, the Son of the living God'?",
+      "options": [
+        "Andrew",
+        "John",
+        "Simon Peter",
+        "Thomas"
+      ],
+      "correctIndex": 2,
+      "explanation": "In Matthew 16:16, Simon Peter answered: 'You are the Christ, the Son of the living God.'",
+      "scriptureReference": "Matthew 16:16",
+      "bookId": "MAT",
+      "chapter": 16,
+      "verseNumber": 16,
+      "anchorCanonicalKey": "MAT 16:16"
+    },
+    {
+      "id": "trivia_5",
+      "category": "OLD_TESTAMENT",
+      "question": "How many days and nights did it rain during Noah's flood when the windows of heaven opened?",
+      "options": [
+        "7 days",
+        "12 days",
+        "40 days",
+        "100 days"
+      ],
+      "correctIndex": 2,
+      "explanation": "Genesis 7:12 states that rain fell upon the earth forty days and forty nights.",
+      "scriptureReference": "Genesis 7:12",
+      "bookId": "GEN",
+      "chapter": 7,
+      "verseNumber": 12,
+      "anchorCanonicalKey": "GEN 7:12"
+    },
+    {
+      "id": "trivia_6",
+      "category": "WISDOM",
+      "question": "According to Psalm 119:105, what is God's Word described as?",
+      "options": [
+        "A double-edged sword",
+        "A lamp to my feet and a light to my path",
+        "A strong tower of refuge",
+        "A fountain of living water"
+      ],
+      "correctIndex": 1,
+      "explanation": "Psalm 119:105 says: 'Your word is a lamp to my feet and a light to my path.'",
+      "scriptureReference": "Psalm 119:105",
+      "bookId": "PSA",
+      "chapter": 119,
+      "verseNumber": 105,
+      "anchorCanonicalKey": "PSA 119:105"
+    },
+    {
+      "id": "trivia_7",
+      "category": "THREADS",
+      "question": "In 1 Corinthians 5:7, who is explicitly called 'our Passover Lamb'?",
+      "options": [
+        "Moses",
+        "John the Baptist",
+        "Christ",
+        "King David"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 Corinthians 5:7 states: 'For Christ, our Passover lamb, has been sacrificed.'",
+      "scriptureReference": "1 Corinthians 5:7",
+      "bookId": "1CO",
+      "chapter": 5,
+      "verseNumber": 7,
+      "anchorCanonicalKey": "1CO 5:7"
+    },
+    {
+      "id": "trivia_8",
+      "category": "GOSPELS",
+      "question": "On which mountain did Jesus deliver the famous Sermon on the Mount including the Beatitudes?",
+      "options": [
+        "Mount of Olives",
+        "Mount Sinai",
+        "A mountainside in Galilee",
+        "Mount Carmel"
+      ],
+      "correctIndex": 2,
+      "explanation": "Matthew 5:1 records that seeing the crowds, Jesus went up on the mountain near Galilee and opened His mouth.",
+      "scriptureReference": "Matthew 5:1\u20133",
+      "bookId": "MAT",
+      "chapter": 5,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "MAT 5:1"
+    },
+    {
+      "id": "trivia_9",
+      "category": "OLD_TESTAMENT",
+      "question": "Which king of Israel prayed for wisdom when God appeared to him in a dream at Gibeon?",
+      "options": [
+        "David",
+        "Solomon",
+        "Hezekiah",
+        "Josiah"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 Kings 3:9 records Solomon asking for an understanding heart to govern God's people and discern good from evil.",
+      "scriptureReference": "1 Kings 3:9",
+      "bookId": "1KI",
+      "chapter": 3,
+      "verseNumber": 9,
+      "anchorCanonicalKey": "1KI 3:9"
+    },
+    {
+      "id": "trivia_10",
+      "category": "THREADS",
+      "question": "Which prophet declared: 'He was pierced for our transgressions; He was crushed for our iniquities'?",
+      "options": [
+        "Jeremiah",
+        "Ezekiel",
+        "Isaiah",
+        "Daniel"
+      ],
+      "correctIndex": 2,
+      "explanation": "Isaiah 53:5 prophesied the substitutionary suffering of the Servant of the Lord.",
+      "scriptureReference": "Isaiah 53:5",
+      "bookId": "ISA",
+      "chapter": 53,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "ISA 53:5"
+    },
+    {
+      "id": "trivia_11",
+      "category": "GOSPELS",
+      "question": "How many bread loaves and fish were originally brought to Jesus to feed the 5,000?",
+      "options": [
+        "7 loaves and 2 fish",
+        "5 loaves and 2 fish",
+        "12 loaves and 5 fish",
+        "3 loaves and 1 fish"
+      ],
+      "correctIndex": 1,
+      "explanation": "John 6:9 records a boy with five barley loaves and two small fish.",
+      "scriptureReference": "John 6:9",
+      "bookId": "JHN",
+      "chapter": 6,
+      "verseNumber": 9,
+      "anchorCanonicalKey": "JHN 6:9"
+    },
+    {
+      "id": "trivia_12",
+      "category": "OLD_TESTAMENT",
+      "question": "What was the name of the place where Jacob wrestled with God until daybreak?",
+      "options": [
+        "Bethel",
+        "Peniel",
+        "Hebron",
+        "Shiloh"
+      ],
+      "correctIndex": 1,
+      "explanation": "Genesis 32:30 records Jacob naming the place Peniel, saying: 'For I have seen God face to face.'",
+      "scriptureReference": "Genesis 32:30",
+      "bookId": "GEN",
+      "chapter": 32,
+      "verseNumber": 30,
+      "anchorCanonicalKey": "GEN 32:30"
+    },
+    {
+      "id": "trivia_13",
+      "category": "WISDOM",
+      "question": "What does Proverbs 15:1 state turns away wrath?",
+      "options": [
+        "A soft answer",
+        "A valuable gift",
+        "A silent tongue",
+        "A wise counselor"
+      ],
+      "correctIndex": 0,
+      "explanation": "Proverbs 15:1 says: 'A soft answer turns away wrath, but a harsh word stirs up anger.'",
+      "scriptureReference": "Proverbs 15:1",
+      "bookId": "PRO",
+      "chapter": 15,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "PRO 15:1"
+    },
+    {
+      "id": "trivia_14",
+      "category": "THREADS",
+      "question": "In Jeremiah 31:31, what does God promise to make with the house of Israel and Judah?",
+      "options": [
+        "A golden temple",
+        "A new covenant",
+        "An earthly empire",
+        "A stone tablet"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jeremiah 31:31 promises: 'Behold, the days are coming, declares the Lord, when I will make a new covenant.'",
+      "scriptureReference": "Jeremiah 31:31",
+      "bookId": "JER",
+      "chapter": 31,
+      "verseNumber": 31,
+      "anchorCanonicalKey": "JER 31:31"
+    },
+    {
+      "id": "trivia_15",
+      "category": "GOSPELS",
+      "question": "What was the occupation of Matthew (Levi) before Jesus called him to follow Him?",
+      "options": [
+        "Fisherman",
+        "Tentmaker",
+        "Tax collector",
+        "Carpenter"
+      ],
+      "correctIndex": 2,
+      "explanation": "Matthew 9:9 records Jesus calling Matthew while he was sitting at the tax booth.",
+      "scriptureReference": "Matthew 9:9",
+      "bookId": "MAT",
+      "chapter": 9,
+      "verseNumber": 9,
+      "anchorCanonicalKey": "MAT 9:9"
+    },
+    {
+      "id": "trivia_16",
+      "category": "OLD_TESTAMENT",
+      "question": "Who was the mother of Samuel who prayed in the tabernacle at Shiloh for a child?",
+      "options": [
+        "Hannah",
+        "Rachel",
+        "Rebekah",
+        "Ruth"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 Samuel 1 records Hannah praying in bitterness of soul for a son, whom she dedicated to the Lord.",
+      "scriptureReference": "1 Samuel 1:10\u201320",
+      "bookId": "1SA",
+      "chapter": 1,
+      "verseNumber": 20,
+      "anchorCanonicalKey": "1SA 1:20"
+    },
+    {
+      "id": "trivia_17",
+      "category": "WISDOM",
+      "question": "According to Psalm 46:10, what are believers invited to do to know that God is God?",
+      "options": [
+        "Shout with joy",
+        "Be still",
+        "Offer burnt offerings",
+        "March in battle"
+      ],
+      "correctIndex": 1,
+      "explanation": "Psalm 46:10 declares: 'Be still, and know that I am God. I will be exalted among the nations.'",
+      "scriptureReference": "Psalm 46:10",
+      "bookId": "PSA",
+      "chapter": 46,
+      "verseNumber": 10,
+      "anchorCanonicalKey": "PSA 46:10"
+    },
+    {
+      "id": "trivia_18",
+      "category": "THREADS",
+      "question": "In Genesis 3:15, what is promised regarding the offspring of the woman and the serpent?",
+      "options": [
+        "The serpent will rule forever",
+        "The woman's seed will crush the serpent's head",
+        "A rainbow covenant",
+        "An earthly palace"
+      ],
+      "correctIndex": 1,
+      "explanation": "Genesis 3:15 is the Protoevangelium, foretelling Christ crushing the head of the serpent.",
+      "scriptureReference": "Genesis 3:15",
+      "bookId": "GEN",
+      "chapter": 3,
+      "verseNumber": 15,
+      "anchorCanonicalKey": "GEN 3:15"
+    },
+    {
+      "id": "trivia_19",
+      "category": "GOSPELS",
+      "question": "In Luke 15, how many sheep did the shepherd leave behind to search for the one lost sheep?",
+      "options": [
+        "10",
+        "50",
+        "99",
+        "100"
+      ],
+      "correctIndex": 2,
+      "explanation": "Luke 15:4 states the shepherd leaves the ninety-nine in the open country to go after the one that is lost.",
+      "scriptureReference": "Luke 15:4",
+      "bookId": "LUK",
+      "chapter": 15,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "LUK 15:4"
+    },
+    {
+      "id": "trivia_20",
+      "category": "OLD_TESTAMENT",
+      "question": "Which prophet saw a vision of a valley filled with dry bones coming back to life?",
+      "options": [
+        "Isaiah",
+        "Ezekiel",
+        "Daniel",
+        "Joel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ezekiel 37 records the vision of the valley of dry bones restored by the breath of the Lord.",
+      "scriptureReference": "Ezekiel 37:1\u201314",
+      "bookId": "EZK",
+      "chapter": 37,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "EZK 37:1"
+    },
+    {
+      "id": "trivia_21",
+      "category": "WISDOM",
+      "question": "In Proverbs 4:23, what are we commanded to guard above all else?",
+      "options": [
+        "Our wealth",
+        "Our reputation",
+        "Our heart",
+        "Our strength"
+      ],
+      "correctIndex": 2,
+      "explanation": "Proverbs 4:23 says: 'Keep your heart with all vigilance, for from it flow the springs of life.'",
+      "scriptureReference": "Proverbs 4:23",
+      "bookId": "PRO",
+      "chapter": 4,
+      "verseNumber": 23,
+      "anchorCanonicalKey": "PRO 4:23"
+    },
+    {
+      "id": "trivia_22",
+      "category": "THREADS",
+      "question": "Who was the priest-king of Salem who blessed Abram with bread and wine in Genesis 14?",
+      "options": [
+        "Aaron",
+        "Melchizedek",
+        "Jethro",
+        "Samuel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Genesis 14:18 tells of Melchizedek king of Salem bringing out bread and wine.",
+      "scriptureReference": "Genesis 14:18",
+      "bookId": "GEN",
+      "chapter": 14,
+      "verseNumber": 18,
+      "anchorCanonicalKey": "GEN 14:18"
+    },
+    {
+      "id": "trivia_23",
+      "category": "GOSPELS",
+      "question": "What title did John the Baptist use when pointing his disciples to Jesus in John 1:29?",
+      "options": [
+        "The Son of David",
+        "The Lamb of God",
+        "The Prophet of Nazareth",
+        "The King of Israel"
+      ],
+      "correctIndex": 1,
+      "explanation": "John 1:29: 'Behold, the Lamb of God, who takes away the sin of the world!'",
+      "scriptureReference": "John 1:29",
+      "bookId": "JHN",
+      "chapter": 1,
+      "verseNumber": 29,
+      "anchorCanonicalKey": "JHN 1:29"
+    },
+    {
+      "id": "trivia_24",
+      "category": "OLD_TESTAMENT",
+      "question": "Which young shepherd defeated Goliath with a sling and a smooth stone?",
+      "options": [
+        "Saul",
+        "Jonathan",
+        "David",
+        "Solomon"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 Samuel 17 describes David's faith and victory over Goliath the Philistine champion.",
+      "scriptureReference": "1 Samuel 17:49\u201350",
+      "bookId": "1SA",
+      "chapter": 17,
+      "verseNumber": 49,
+      "anchorCanonicalKey": "1SA 17:49"
+    },
+    {
+      "id": "trivia_25",
+      "category": "WISDOM",
+      "question": "What is the final conclusion of the author in Ecclesiastes 12:13?",
+      "options": [
+        "All is vanity and striving after wind",
+        "Fear God and keep His commandments",
+        "Eat, drink, and be merry",
+        "Build wealth for future generations"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ecclesiastes 12:13 concludes: 'Fear God and keep his commandments, for this is the whole duty of man.'",
+      "scriptureReference": "Ecclesiastes 12:13",
+      "bookId": "ECC",
+      "chapter": 12,
+      "verseNumber": 13,
+      "anchorCanonicalKey": "ECC 12:13"
+    },
+    {
+      "id": "trivia_26",
+      "category": "GOSPELS",
+      "question": "On the road to Damascus, who experienced a blinding light and heard the voice of Jesus asking: 'Why do you persecute Me?'",
+      "options": [
+        "Peter",
+        "Barnabas",
+        "Saul of Tarsus (Paul)",
+        "Timothy"
+      ],
+      "correctIndex": 2,
+      "explanation": "Acts 9:3\u20135 records Saul falling to the ground and hearing the voice of Jesus.",
+      "scriptureReference": "Acts 9:3\u20135",
+      "bookId": "ACT",
+      "chapter": 9,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "ACT 9:4"
+    },
+    {
+      "id": "trivia_27",
+      "category": "OLD_TESTAMENT",
+      "question": "Which prophet was taken up into heaven in a whirlwind with a chariot of fire and horses of fire?",
+      "options": [
+        "Elisha",
+        "Elijah",
+        "Samuel",
+        "Jeremiah"
+      ],
+      "correctIndex": 1,
+      "explanation": "2 Kings 2:11 states that Elijah went up by a whirlwind into heaven.",
+      "scriptureReference": "2 Kings 2:11",
+      "bookId": "2KI",
+      "chapter": 2,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "2KI 2:11"
+    },
+    {
+      "id": "trivia_28",
+      "category": "THREADS",
+      "question": "In Romans 5:14, who is explicitly referred to as a type or shadow of the One who was to come?",
+      "options": [
+        "Noah",
+        "Abraham",
+        "Adam",
+        "Moses"
+      ],
+      "correctIndex": 2,
+      "explanation": "Romans 5:14 calls Adam a pattern of the One to come (Jesus Christ).",
+      "scriptureReference": "Romans 5:14",
+      "bookId": "ROM",
+      "chapter": 5,
+      "verseNumber": 14,
+      "anchorCanonicalKey": "ROM 5:14"
+    },
+    {
+      "id": "trivia_29",
+      "category": "WISDOM",
+      "question": "What is listed in Galatians 5:22\u201323 as the first manifestation of the fruit of the Spirit?",
+      "options": [
+        "Peace",
+        "Joy",
+        "Love",
+        "Patience"
+      ],
+      "correctIndex": 2,
+      "explanation": "Galatians 5:22 lists: 'But the fruit of the Spirit is love, joy, peace, patience...'",
+      "scriptureReference": "Galatians 5:22",
+      "bookId": "GAL",
+      "chapter": 5,
+      "verseNumber": 22,
+      "anchorCanonicalKey": "GAL 5:22"
+    },
+    {
+      "id": "trivia_30",
+      "category": "GOSPELS",
+      "question": "In John 11, how many days had Lazarus been in the tomb when Jesus arrived in Bethany and raised him?",
+      "options": [
+        "One day",
+        "Two days",
+        "Three days",
+        "Four days"
+      ],
+      "correctIndex": 3,
+      "explanation": "John 11:17 notes that when Jesus arrived, Lazarus had already been in the tomb for four days.",
+      "scriptureReference": "John 11:17",
+      "bookId": "JHN",
+      "chapter": 11,
+      "verseNumber": 17,
+      "anchorCanonicalKey": "JHN 11:17"
+    },
+    {
+      "id": "trivia_31",
+      "category": "OLD_TESTAMENT",
+      "question": "Which Persian queen risked her life by approaching the king unsummoned to save her people from destruction?",
+      "options": [
+        "Vashti",
+        "Esther",
+        "Ruth",
+        "Miriam"
+      ],
+      "correctIndex": 1,
+      "explanation": "Esther 4:16 records Esther declaring: 'If I perish, I perish' as she stood before King Ahasuerus.",
+      "scriptureReference": "Esther 4:16",
+      "bookId": "EST",
+      "chapter": 4,
+      "verseNumber": 16,
+      "anchorCanonicalKey": "EST 4:16"
+    },
+    {
+      "id": "trivia_32",
+      "category": "THREADS",
+      "question": "According to Hebrews 9:22, what is necessary for the forgiveness or remission of sins?",
+      "options": [
+        "Golden incense",
+        "Shedding of blood",
+        "Animal sacrifices forever",
+        "Temple walls"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hebrews 9:22 declares: 'Without the shedding of blood there is no forgiveness of sins.'",
+      "scriptureReference": "Hebrews 9:22",
+      "bookId": "HEB",
+      "chapter": 9,
+      "verseNumber": 22,
+      "anchorCanonicalKey": "HEB 9:22"
+    },
+    {
+      "id": "trivia_33",
+      "category": "WISDOM",
+      "question": "According to Proverbs 16:18, what goes before destruction?",
+      "options": [
+        "Pride",
+        "Anger",
+        "Folly",
+        "Greed"
+      ],
+      "correctIndex": 0,
+      "explanation": "Proverbs 16:18 says: 'Pride goes before destruction, and a haughty spirit before a fall.'",
+      "scriptureReference": "Proverbs 16:18",
+      "bookId": "PRO",
+      "chapter": 16,
+      "verseNumber": 18,
+      "anchorCanonicalKey": "PRO 16:18"
+    },
+    {
+      "id": "trivia_34",
+      "category": "GOSPELS",
+      "question": "At the Transfiguration on the mountain, which two Old Testament figures appeared talking with Jesus?",
+      "options": [
+        "Abraham and David",
+        "Moses and Elijah",
+        "Noah and Job",
+        "Isaiah and Daniel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Matthew 17:3 states that Moses and Elijah appeared to Peter, James, and John, talking with Jesus.",
+      "scriptureReference": "Matthew 17:3",
+      "bookId": "MAT",
+      "chapter": 17,
+      "verseNumber": 3,
+      "anchorCanonicalKey": "MAT 17:3"
+    },
+    {
+      "id": "trivia_35",
+      "category": "OLD_TESTAMENT",
+      "question": "Into what city was Jonah commanded to go and preach repentance, after initially fleeing toward Tarshish?",
+      "options": [
+        "Babylon",
+        "Nineveh",
+        "Damascus",
+        "Jericho"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jonah 1:2 & 3:2 record God commanding Jonah to go to the great city of Nineveh.",
+      "scriptureReference": "Jonah 3:2",
+      "bookId": "JON",
+      "chapter": 3,
+      "verseNumber": 2,
+      "anchorCanonicalKey": "JON 3:2"
+    },
+    {
+      "id": "trivia_36",
+      "category": "THREADS",
+      "question": "In Revelation 22:13, how does Jesus describe Himself as the beginner and completer of all things?",
+      "options": [
+        "The Sun and Shield",
+        "The Alpha and Omega",
+        "The Lion and Bear",
+        "The Pillar of Cloud"
+      ],
+      "correctIndex": 1,
+      "explanation": "Revelation 22:13: 'I am the Alpha and the Omega, the First and the Last, the Beginning and the End.'",
+      "scriptureReference": "Revelation 22:13",
+      "bookId": "REV",
+      "chapter": 22,
+      "verseNumber": 13,
+      "anchorCanonicalKey": "REV 22:13"
+    },
+    {
+      "id": "trivia_37",
+      "category": "GOSPELS",
+      "question": "In Luke 24, on which road did two disciples walk with the risen Jesus without recognizing Him at first?",
+      "options": [
+        "Road to Jericho",
+        "Road to Emmaus",
+        "Road to Damascus",
+        "Road to Joppa"
+      ],
+      "correctIndex": 1,
+      "explanation": "Luke 24:13\u201315 describes two disciples walking to a village named Emmaus when Jesus drew near.",
+      "scriptureReference": "Luke 24:13\u201315",
+      "bookId": "LUK",
+      "chapter": 24,
+      "verseNumber": 15,
+      "anchorCanonicalKey": "LUK 24:15"
+    },
+    {
+      "id": "trivia_38",
+      "category": "OLD_TESTAMENT",
+      "question": "Which judge of Israel defeated an army of Midianites with only 300 men holding trumpets, torches, and pitchers?",
+      "options": [
+        "Samson",
+        "Gideon",
+        "Barak",
+        "Jephthah"
+      ],
+      "correctIndex": 1,
+      "explanation": "Judges 7:7 records the Lord reducing Gideon's army to 300 men to demonstrate divine victory.",
+      "scriptureReference": "Judges 7:7",
+      "bookId": "JDG",
+      "chapter": 7,
+      "verseNumber": 7,
+      "anchorCanonicalKey": "JDG 7:7"
+    },
+    {
+      "id": "trivia_39",
+      "category": "WISDOM",
+      "question": "According to Romans 12:2, how are believers instructed not to be conformed to this world?",
+      "options": [
+        "By moving away",
+        "By the renewing of your mind",
+        "By outward rituals alone",
+        "By human willpower"
+      ],
+      "correctIndex": 1,
+      "explanation": "Romans 12:2: 'Do not be conformed to this world, but be transformed by the renewal of your mind.'",
+      "scriptureReference": "Romans 12:2",
+      "bookId": "ROM",
+      "chapter": 12,
+      "verseNumber": 2,
+      "anchorCanonicalKey": "ROM 12:2"
+    },
+    {
+      "id": "trivia_40",
+      "category": "THREADS",
+      "question": "What symbol of God's promise was set in the clouds after Noah's flood as a covenant never again to destroy all flesh by water?",
+      "options": [
+        "A golden altar",
+        "A rainbow",
+        "A pillar of fire",
+        "An olive tree"
+      ],
+      "correctIndex": 1,
+      "explanation": "Genesis 9:13 records God setting His bow in the cloud for an everlasting covenant.",
+      "scriptureReference": "Genesis 9:13",
+      "bookId": "GEN",
+      "chapter": 9,
+      "verseNumber": 13,
+      "anchorCanonicalKey": "GEN 9:13"
+    },
+    {
+      "id": "trivia_41",
+      "category": "GOSPELS",
+      "question": "In John 15:5, what analogy does Jesus use to describe Himself and His followers?",
+      "options": [
+        "The Shepherd and the Flock",
+        "The Vine and the Branches",
+        "The King and Subjects",
+        "The Builder and Stones"
+      ],
+      "correctIndex": 1,
+      "explanation": "John 15:5: 'I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit.'",
+      "scriptureReference": "John 15:5",
+      "bookId": "JHN",
+      "chapter": 15,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "JHN 15:5"
+    },
+    {
+      "id": "trivia_42",
+      "category": "OLD_TESTAMENT",
+      "question": "Which prophet was thrown into a den of lions for continuing to pray to God three times a day despite a royal decree?",
+      "options": [
+        "Jeremiah",
+        "Daniel",
+        "Ezekiel",
+        "Hosea"
+      ],
+      "correctIndex": 1,
+      "explanation": "Daniel 6:16 records Daniel delivered into the lion's den because he remained faithful in prayer.",
+      "scriptureReference": "Daniel 6:16",
+      "bookId": "DAN",
+      "chapter": 6,
+      "verseNumber": 16,
+      "anchorCanonicalKey": "DAN 6:16"
+    },
+    {
+      "id": "trivia_43",
+      "category": "OLD_TESTAMENT",
+      "question": "What is the name and age of the oldest person recorded in the Bible?",
+      "options": [
+        "Noah, lived 950 years",
+        "Methuselah, lived 969 years",
+        "Jared, lived 962 years",
+        "Enosh, lived 905 years"
+      ],
+      "correctIndex": 1,
+      "explanation": "Genesis 5:27 records: 'So all the days of Methuselah were 969 years, and then he died.'",
+      "scriptureReference": "Genesis 5:27",
+      "bookId": "GEN",
+      "chapter": 5,
+      "verseNumber": 27,
+      "anchorCanonicalKey": "GEN 5:27"
+    },
+    {
+      "id": "trivia_44",
+      "category": "GOSPELS",
+      "question": "On what island was Paul shipwrecked while traveling to Rome?",
+      "options": [
+        "Crete",
+        "Cyprus",
+        "Malta",
+        "Patmos"
+      ],
+      "correctIndex": 2,
+      "explanation": "Acts 28:1 states: 'Once we were safely ashore, we learned that the island was called Malta.'",
+      "scriptureReference": "Acts 28:1",
+      "bookId": "ACT",
+      "chapter": 28,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "ACT 28:1"
+    },
+    {
+      "id": "trivia_45",
+      "category": "OLD_TESTAMENT",
+      "question": "Which man walked with God, and then was no more because God took him without seeing death?",
+      "options": [
+        "Enoch",
+        "Elijah",
+        "Melchizedek",
+        "Job"
+      ],
+      "correctIndex": 0,
+      "explanation": "Genesis 5:24 says: 'Enoch walked with God, and he was no more, because God took him.'",
+      "scriptureReference": "Genesis 5:24",
+      "bookId": "GEN",
+      "chapter": 5,
+      "verseNumber": 24,
+      "anchorCanonicalKey": "GEN 5:24"
+    },
+    {
+      "id": "trivia_46",
+      "category": "GOSPELS",
+      "question": "Who recognized baby Jesus as the Messiah when He was presented at the Jerusalem Temple?",
+      "options": [
+        "Simeon",
+        "Nicodemus",
+        "Gamaliel",
+        "Zacchaeus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Luke 2:28\u201330 records Simeon taking baby Jesus in his arms and praising God for seeing His salvation.",
+      "scriptureReference": "Luke 2:28\u201330",
+      "bookId": "LUK",
+      "chapter": 2,
+      "verseNumber": 28,
+      "anchorCanonicalKey": "LUK 2:28"
+    },
+    {
+      "id": "trivia_47",
+      "category": "GOSPELS",
+      "question": "How many full baskets of leftovers were gathered after Jesus fed the 5,000?",
+      "options": [
+        "7 baskets",
+        "10 baskets",
+        "12 baskets",
+        "40 baskets"
+      ],
+      "correctIndex": 2,
+      "explanation": "Matthew 14:20 states: 'And they all ate and were satisfied. And the disciples picked up twelve basketfuls of broken pieces that were left over.'",
+      "scriptureReference": "Matthew 14:20",
+      "bookId": "MAT",
+      "chapter": 14,
+      "verseNumber": 20,
+      "anchorCanonicalKey": "MAT 14:20"
+    },
+    {
+      "id": "trivia_48",
+      "category": "OLD_TESTAMENT",
+      "question": "Which city's fortified walls collapsed after Israel marched around them for seven days?",
+      "options": [
+        "Ai",
+        "Jericho",
+        "Jerusalem",
+        "Gath"
+      ],
+      "correctIndex": 1,
+      "explanation": "Joshua 6:20 records the trumpets sounding, the people shouting, and the walls of Jericho collapsing flat.",
+      "scriptureReference": "Joshua 6:20",
+      "bookId": "JOS",
+      "chapter": 6,
+      "verseNumber": 20,
+      "anchorCanonicalKey": "JOS 6:20"
+    },
+    {
+      "id": "trivia_49",
+      "category": "THREADS",
+      "question": "In Genesis 15:6, what was credited to Abraham as righteousness when he believed the Lord?",
+      "options": [
+        "His circumcised lineage",
+        "His faith",
+        "His altar offerings",
+        "His military victory"
+      ],
+      "correctIndex": 1,
+      "explanation": "Genesis 15:6 says: 'Abram believed the LORD, and it was credited to him as righteousness.' Cited in Romans 4:3 and Galatians 3:6.",
+      "scriptureReference": "Genesis 15:6 \u2022 Romans 4:3",
+      "bookId": "GEN",
+      "chapter": 15,
+      "verseNumber": 6,
+      "anchorCanonicalKey": "GEN 15:6"
+    },
+    {
+      "id": "trivia_50",
+      "category": "WISDOM",
+      "question": "According to Proverbs 1:7, what is the beginning of knowledge?",
+      "options": [
+        "The fear of the LORD",
+        "Human philosophy",
+        "Worldly education",
+        "Strict discipline"
+      ],
+      "correctIndex": 0,
+      "explanation": "Proverbs 1:7 declares: 'The fear of the LORD is the beginning of knowledge, but fools despise wisdom and instruction.'",
+      "scriptureReference": "Proverbs 1:7",
+      "bookId": "PRO",
+      "chapter": 1,
+      "verseNumber": 7,
+      "anchorCanonicalKey": "PRO 1:7"
+    },
+    {
+      "id": "trivia_51",
+      "category": "GOSPELS",
+      "question": "Who was the Roman governor who authorized the crucifixion of Jesus despite declaring Him innocent?",
+      "options": [
+        "Herod Antipas",
+        "Pontius Pilate",
+        "Felix",
+        "Festus"
+      ],
+      "correctIndex": 1,
+      "explanation": "John 19:6 records Pilate stating: 'I find no basis for a charge against Him,' before handing Him over.",
+      "scriptureReference": "John 19:6",
+      "bookId": "JHN",
+      "chapter": 19,
+      "verseNumber": 6,
+      "anchorCanonicalKey": "JHN 19:6"
+    },
+    {
+      "id": "trivia_52",
+      "category": "OLD_TESTAMENT",
+      "question": "What instrument did David play to soothe King Saul when an agonizing spirit tormented him?",
+      "options": [
+        "Flute",
+        "Harp (Lyre)",
+        "Trumpet",
+        "Cymbal"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 Samuel 16:23 states that David would take up his lyre and play, refreshing Saul.",
+      "scriptureReference": "1 Samuel 16:23",
+      "bookId": "1SA",
+      "chapter": 16,
+      "verseNumber": 23,
+      "anchorCanonicalKey": "1SA 16:23"
+    },
+    {
+      "id": "trivia_53",
+      "category": "THREADS",
+      "question": "Which Old Testament book describes the Passover meal eaten in haste with unleavened bread?",
+      "options": [
+        "Genesis",
+        "Exodus",
+        "Leviticus",
+        "Deuteronomy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Exodus 12:11 records instructions for the first Passover meal eaten in haste before leaving Egypt.",
+      "scriptureReference": "Exodus 12:11",
+      "bookId": "EXO",
+      "chapter": 12,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "EXO 12:11"
+    },
+    {
+      "id": "trivia_54",
+      "category": "GOSPELS",
+      "question": "In Matthew 28:19\u201320, what is the solemn commission Jesus gave His disciples before ascending?",
+      "options": [
+        "To build earthly kingdoms",
+        "To make disciples of all nations",
+        "To remain inside Jerusalem only",
+        "To collect royal tribute"
+      ],
+      "correctIndex": 1,
+      "explanation": "Matthew 28:19 commands: 'Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit.'",
+      "scriptureReference": "Matthew 28:19",
+      "bookId": "MAT",
+      "chapter": 28,
+      "verseNumber": 19,
+      "anchorCanonicalKey": "MAT 28:19"
+    },
+    {
+      "id": "trivia_55",
+      "category": "OLD_TESTAMENT",
+      "question": "Which prophet was swallowed by a great fish after fleeing God's call to go to Nineveh?",
+      "options": [
+        "Amos",
+        "Hosea",
+        "Jonah",
+        "Obadiah"
+      ],
+      "correctIndex": 2,
+      "explanation": "Jonah 1:17 states that the LORD provided a great fish to swallow Jonah, where he remained three days.",
+      "scriptureReference": "Jonah 1:17",
+      "bookId": "JON",
+      "chapter": 1,
+      "verseNumber": 17,
+      "anchorCanonicalKey": "JON 1:17"
+    },
+    {
+      "id": "trivia_56",
+      "category": "WISDOM",
+      "question": "What is the primary theme of Psalm 100?",
+      "options": [
+        "A lament in deep trial",
+        "A joyful psalm of thanksgiving and praise",
+        "A prayer for victory in war",
+        "A proverb on wealth"
+      ],
+      "correctIndex": 1,
+      "explanation": "Psalm 100:1 exhorts: 'Shout for joy to the LORD, all the earth. Serve the LORD with gladness; come before Him with joyful songs.'",
+      "scriptureReference": "Psalm 100:1\u20132",
+      "bookId": "PSA",
+      "chapter": 100,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "PSA 100:1"
+    },
+    {
+      "id": "trivia_57",
+      "category": "THREADS",
+      "question": "In Isaiah 7:14, what miraculous sign is promised regarding the virgin mother of Immanuel?",
+      "options": [
+        "A virgin will conceive and give birth to a son named Immanuel",
+        "A king will descend from Egypt",
+        "A star will fall on Moriah",
+        "A temple will descend from heaven"
+      ],
+      "correctIndex": 0,
+      "explanation": "Isaiah 7:14 prophesies: 'The virgin will conceive and give birth to a son, and will call Him Immanuel.' Fulfilled in Matthew 1:23.",
+      "scriptureReference": "Isaiah 7:14 \u2022 Matthew 1:23",
+      "bookId": "ISA",
+      "chapter": 7,
+      "verseNumber": 14,
+      "anchorCanonicalKey": "ISA 7:14"
+    },
+    {
+      "id": "trivia_58",
+      "category": "GOSPELS",
+      "question": "In John 8:12, what does Jesus proclaim Himself to be?",
+      "options": [
+        "The Light of the World",
+        "The Prince of Egypt",
+        "The Judge of Rome",
+        "The High Priest of Levi"
+      ],
+      "correctIndex": 0,
+      "explanation": "John 8:12 records Jesus saying: 'I am the light of the world. Whoever follows Me will never walk in darkness, but will have the light of life.'",
+      "scriptureReference": "John 8:12",
+      "bookId": "JHN",
+      "chapter": 8,
+      "verseNumber": 12,
+      "anchorCanonicalKey": "JHN 8:12"
+    },
+    {
+      "id": "trivia_59",
+      "category": "OLD_TESTAMENT",
+      "question": "Who was Joseph's youngest full brother born to Jacob and Rachel?",
+      "options": [
+        "Reuben",
+        "Judah",
+        "Benjamin",
+        "Simeon"
+      ],
+      "correctIndex": 2,
+      "explanation": "Genesis 35:18 records the birth of Benjamin to Rachel as she died near Bethlehem.",
+      "scriptureReference": "Genesis 35:18",
+      "bookId": "GEN",
+      "chapter": 35,
+      "verseNumber": 18,
+      "anchorCanonicalKey": "GEN 35:18"
+    },
+    {
+      "id": "trivia_60",
+      "category": "GOSPELS",
+      "question": "In Luke 10, which sister sat at Jesus' feet listening to His word while Martha was distracted with serving?",
+      "options": [
+        "Mary",
+        "Salome",
+        "Joanna",
+        "Elizabeth"
+      ],
+      "correctIndex": 0,
+      "explanation": "Luke 10:39 notes that Mary sat at the Lord's feet listening to what He said, choosing the good portion.",
+      "scriptureReference": "Luke 10:39",
+      "bookId": "LUK",
+      "chapter": 10,
+      "verseNumber": 39,
+      "anchorCanonicalKey": "LUK 10:39"
+    },
+    {
+      "id": "trivia_61",
+      "category": "THREADS",
+      "question": "In Psalm 110:4, the Messiah is declared a priest forever according to which order?",
+      "options": [
+        "The order of Aaron",
+        "The order of Melchizedek",
+        "The order of Levi",
+        "The order of Zadok"
+      ],
+      "correctIndex": 1,
+      "explanation": "Psalm 110:4 promises: 'The LORD has sworn and will not change His mind: You are a priest forever according to the order of Melchizedek.' Cited in Hebrews 7:17.",
+      "scriptureReference": "Psalm 110:4 \u2022 Hebrews 7:17",
+      "bookId": "PSA",
+      "chapter": 110,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "PSA 110:4"
+    },
+    {
+      "id": "trivia_62",
+      "category": "WISDOM",
+      "question": "According to Proverbs 3:9, how are we instructed to honor the LORD?",
+      "options": [
+        "With our wealth and firstfruits",
+        "With earthly titles",
+        "With long speeches",
+        "With weapon armor"
+      ],
+      "correctIndex": 0,
+      "explanation": "Proverbs 3:9 instructs: 'Honor the LORD with your wealth, with the firstfruits of all your crops.'",
+      "scriptureReference": "Proverbs 3:9",
+      "bookId": "PRO",
+      "chapter": 3,
+      "verseNumber": 9,
+      "anchorCanonicalKey": "PRO 3:9"
+    },
+    {
+      "id": "trivia_63",
+      "category": "GOSPELS",
+      "question": "What occurred at Pentecost in Acts 2 when the Holy Spirit descended on the believers?",
+      "options": [
+        "Fire fell from heaven to consume the temple",
+        "They were filled with the Holy Spirit and began speaking in other tongues",
+        "The Red Sea parted again",
+        "An earthquake destroyed Rome"
+      ],
+      "correctIndex": 1,
+      "explanation": "Acts 2:4 states: 'All of them were filled with the Holy Spirit and began to speak in other tongues as the Spirit enabled them.'",
+      "scriptureReference": "Acts 2:4",
+      "bookId": "ACT",
+      "chapter": 2,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "ACT 2:4"
+    },
+    {
+      "id": "trivia_64",
+      "category": "OLD_TESTAMENT",
+      "question": "Which foreign queen visited King Solomon to test his famous wisdom with hard questions?",
+      "options": [
+        "Queen of Ethiopia",
+        "Queen of Sheba",
+        "Queen of Babylon",
+        "Queen of Tyre"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 Kings 10:1 records the Queen of Sheba visiting Solomon to test him with hard questions, marveling at his wisdom.",
+      "scriptureReference": "1 Kings 10:1",
+      "bookId": "1KI",
+      "chapter": 10,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "1KI 10:1"
+    },
+    {
+      "id": "trivia_65",
+      "category": "THREADS",
+      "question": "In Matthew 12:40, how many days and nights does Jesus say the Son of Man will be in the heart of the earth?",
+      "options": [
+        "1 day and 1 night",
+        "2 days and 2 nights",
+        "3 days and 3 nights",
+        "7 days and 7 nights"
+      ],
+      "correctIndex": 2,
+      "explanation": "Matthew 12:40 declares: 'For as Jonah was three days and three nights in the belly of the great fish, so the Son of Man will be three days and three nights in the heart of the earth.'",
+      "scriptureReference": "Matthew 12:40",
+      "bookId": "MAT",
+      "chapter": 12,
+      "verseNumber": 40,
+      "anchorCanonicalKey": "MAT 12:40"
+    },
+    {
+      "id": "trivia_66",
+      "category": "GOSPELS",
+      "question": "Who was the seller of purple cloth from the city of Thyatira who responded to Paul's preaching in Philippi?",
+      "options": [
+        "Priscilla",
+        "Lydia",
+        "Phoebe",
+        "Dorcas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Acts 16:14 records Lydia, a worshiper of God from Thyatira, whose heart the Lord opened to respond to Paul's message.",
+      "scriptureReference": "Acts 16:14",
+      "bookId": "ACT",
+      "chapter": 16,
+      "verseNumber": 14,
+      "anchorCanonicalKey": "ACT 16:14"
+    },
+    {
+      "id": "trivia_67",
+      "category": "OLD_TESTAMENT",
+      "question": "What miracle occurred when Moses struck the rock at Horeb with his staff?",
+      "options": [
+        "Fire consumed the rock",
+        "Water gushed out for the thirsty people to drink",
+        "Oil flowed from the rock",
+        "Honey poured from the rock"
+      ],
+      "correctIndex": 1,
+      "explanation": "Exodus 17:6 records Moses striking the rock at Horeb and water coming out for the people to drink.",
+      "scriptureReference": "Exodus 17:6",
+      "bookId": "EXO",
+      "chapter": 17,
+      "verseNumber": 6,
+      "anchorCanonicalKey": "EXO 17:6"
+    },
+    {
+      "id": "trivia_68",
+      "category": "WISDOM",
+      "question": "In Psalm 1:1\u20132, what does the blessed person meditate on day and night?",
+      "options": [
+        "The wealth of nations",
+        "The law of the LORD",
+        "Human philosophy",
+        "Military strategies"
+      ],
+      "correctIndex": 1,
+      "explanation": "Psalm 1:2 describes the blessed person whose delight is in the law of the LORD, meditating on His law day and night.",
+      "scriptureReference": "Psalm 1:2",
+      "bookId": "PSA",
+      "chapter": 1,
+      "verseNumber": 2,
+      "anchorCanonicalKey": "PSA 1:2"
+    },
+    {
+      "id": "trivia_69",
+      "category": "THREADS",
+      "question": "In Revelation 5:5, how is Jesus described when John weeps because no one is worthy to open the scroll?",
+      "options": [
+        "The Eagle of Judah",
+        "The Lion of the tribe of Judah, the Root of David",
+        "The High Priest of Shiloh",
+        "The King of Samaria"
+      ],
+      "correctIndex": 1,
+      "explanation": "Revelation 5:5 declares: 'Do not weep! See, the Lion of the tribe of Judah, the Root of David, has triumphed. He is able to open the scroll.'",
+      "scriptureReference": "Revelation 5:5",
+      "bookId": "REV",
+      "chapter": 5,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "REV 5:5"
+    },
+    {
+      "id": "trivia_70",
+      "category": "GOSPELS",
+      "question": "In John 14:6, what three titles does Jesus claim when Thomas asks how to know the way?",
+      "options": [
+        "The Prophet, Priest, and King",
+        "The Way, the Truth, and the Life",
+        "The Light, the Bread, and the Door",
+        "The Creator, Judge, and Deliverer"
+      ],
+      "correctIndex": 1,
+      "explanation": "John 14:6 states: 'Jesus answered, \u201cI am the way and the truth and the life. No one comes to the Father except through Me.\u201d'",
+      "scriptureReference": "John 14:6",
+      "bookId": "JHN",
+      "chapter": 14,
+      "verseNumber": 6,
+      "anchorCanonicalKey": "JHN 14:6"
+    }
+  ]
+}

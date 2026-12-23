@@ -1,0 +1,530 @@
+[
+  {
+    "book_order": 1,
+    "bookId": "GEN",
+    "bookName": "Genesis",
+    "authorDate": "Moses • c. 1440–1400 BC",
+    "themeSummary": "God sovereignly creates all things, initiates His redemptive covenant through Abraham’s line, and preserves His promise through providential grace.",
+    "keyThreads": "Creation & New Creation (John 1 / Rev 21), Adam & Christ (Rom 5), God’s Providence in Suffering (Gen 50:20)."
+  },
+  {
+    "book_order": 2,
+    "bookId": "EXO",
+    "bookName": "Exodus",
+    "authorDate": "Moses • c. 1440–1400 BC",
+    "themeSummary": "God redeems His enslaved people through mighty acts of power, establishes His holy covenant at Sinai, and dwells among them in the Tabernacle.",
+    "keyThreads": "Passover Lamb (1 Cor 5:7), Manna as Bread of Life (John 6), God Dwelling With Us (John 1:14 / Heb 9)."
+  },
+  {
+    "book_order": 3,
+    "bookId": "LEV",
+    "bookName": "Leviticus",
+    "authorDate": "Moses • c. 1440–1400 BC",
+    "themeSummary": "The holy God provides the sacrificial altar and priesthood for atonement, calling His redeemed people to consecrated, holy living.",
+    "keyThreads": "Blood Atonement (Lev 17:11 / Heb 9:22), Day of Atonement (Heb 9–10), Holiness Code (“Be holy, because I am holy” · 1 Pet 1:16)."
+  },
+  {
+    "book_order": 4,
+    "bookId": "NUM",
+    "bookName": "Numbers",
+    "authorDate": "Moses • c. 1440–1400 BC",
+    "themeSummary": "God remains unfailingly faithful to His covenant promises even while chastising the wilderness generation for unbelief.",
+    "keyThreads": "Unbelief in the Wilderness (Heb 3), Bronze Serpent (John 3:14), Star out of Jacob (Num 24:17)."
+  },
+  {
+    "book_order": 5,
+    "bookId": "DEU",
+    "bookName": "Deuteronomy",
+    "authorDate": "Moses • c. 1406 BC",
+    "themeSummary": "God calls the new generation to wholehearted love, loyal worship, and obedience as they prepare to inherit the Promised Land.",
+    "keyThreads": "The Great Commandment (Mark 12:29–30), Prophet Like Moses (Acts 3:22), Circumcision of the Heart (Deut 30:6 / Rom 2:29)."
+  },
+  {
+    "book_order": 6,
+    "bookId": "JOS",
+    "bookName": "Joshua",
+    "authorDate": "Joshua • c. 1405–1385 BC",
+    "themeSummary": "God faithfully fulfills His covenant promise by leading Israel under Joshua to conquer, divide, and settle the Promised Land.",
+    "keyThreads": "Rahab’s Faith (Heb 11:31), Fall of Jericho (Heb 11:30), Choose Whom You Will Serve (Josh 24:15)."
+  },
+  {
+    "book_order": 7,
+    "bookId": "JDG",
+    "bookName": "Judges",
+    "authorDate": "Samuel • c. 1045–1000 BC",
+    "themeSummary": "Israel spirals into apostasy and oppression when everyone does what is right in their own eyes, revealing their desperate need for a godly King.",
+    "keyThreads": "Cycle of Sin & Deliverance (Judg 2:16–19), Gideon’s Faith (Heb 11:32), No King in Israel (Judg 21:25)."
+  },
+  {
+    "book_order": 8,
+    "bookId": "RUT",
+    "bookName": "Ruth",
+    "authorDate": "Samuel • c. 1010–970 BC",
+    "themeSummary": "Amid the dark days of the judges, God weaves Naomi and Ruth’s covenant loyalty into a redemptive lineage leading to King David and Christ.",
+    "keyThreads": "Loyal Covenant Love (Ruth 1:16), Kinsman-Redeemer (Ruth 4:14 / Eph 1:7), Lineage of David & Christ (Matt 1:5)."
+  },
+  {
+    "book_order": 9,
+    "bookId": "1SA",
+    "bookName": "1 Samuel",
+    "authorDate": "Samuel, Nathan, Gad • c. 930 BC",
+    "themeSummary": "Israel transitions from judges to monarchy as God rejects self-willed Saul and anoints David, a man after His own heart.",
+    "keyThreads": "Hannah’s Prayer (1 Sam 2 / Luke 1:46–55), Obedience Over Sacrifice (1 Sam 15:22), David & Goliath (1 Sam 17)."
+  },
+  {
+    "book_order": 10,
+    "bookId": "2SA",
+    "bookName": "2 Samuel",
+    "authorDate": "Nathan, Gad • c. 930 BC",
+    "themeSummary": "God establishes David’s throne with an eternal covenant promise while faithfully disciplining the tragic consequences of David’s sin.",
+    "keyThreads": "The Davidic Covenant (2 Sam 7:12–16), David’s Repentance (Ps 51), Grace to Mephibosheth (2 Sam 9)."
+  },
+  {
+    "book_order": 11,
+    "bookId": "1KI",
+    "bookName": "1 Kings",
+    "authorDate": "Jeremiah • c. 560–540 BC",
+    "themeSummary": "Solomon builds God’s Temple in wisdom and splendor, but idolatry divides the kingdom and sparks prophetic confrontation through Elijah.",
+    "keyThreads": "Solomon’s Wisdom (1 Kgs 3 / Matt 12:42), Temple Dedication (1 Kgs 8), Elijah on Mount Carmel (1 Kgs 18)."
+  },
+  {
+    "book_order": 12,
+    "bookId": "2KI",
+    "bookName": "2 Kings",
+    "authorDate": "Jeremiah • c. 560–540 BC",
+    "themeSummary": "Persistent idolatry and covenant unfaithfulness lead both Israel and Judah into foreign exile, proving the certainty of God’s prophetic word.",
+    "keyThreads": "Elisha’s Double Portion (2 Kgs 2:9–11), Fall of Samaria (2 Kgs 17:6–7), Josiah’s Reform & Exile (2 Kgs 22–25)."
+  },
+  {
+    "book_order": 13,
+    "bookId": "1CH",
+    "bookName": "1 Chronicles",
+    "authorDate": "Ezra • c. 450–430 BC",
+    "themeSummary": "Written to encourage post-exilic Israel, this priestly history anchors God’s people in their covenant lineage, proper Temple worship, and the Davidic promise.",
+    "keyThreads": "Prayer of Jabez (1 Chr 4:9–10), Promise to David’s House (1 Chr 17:11–14), Preparations for the Temple (1 Chr 28:20)."
+  },
+  {
+    "book_order": 14,
+    "bookId": "2CH",
+    "bookName": "2 Chronicles",
+    "authorDate": "Ezra • c. 450–430 BC",
+    "themeSummary": "Judah’s kings rise or fall based on their faithfulness to the Lord and His Temple, ending with hope for restoration after exile.",
+    "keyThreads": "Glory Fills the Temple (2 Chr 7:1–3), Humble Prayer & Healing (2 Chr 7:14), Cyrus’s Decree to Rebuild (2 Chr 36:22–23)."
+  },
+  {
+    "book_order": 15,
+    "bookId": "EZR",
+    "bookName": "Ezra",
+    "authorDate": "Ezra • c. 440 BC",
+    "themeSummary": "God stirs pagan kings and faithful leaders to bring the exiles home, rebuild the Temple, and renew covenant obedience to His Law.",
+    "keyThreads": "Return Under Zerubbabel (Ezra 1:1–5), Rebuilding the Altar & Temple (Ezra 3:10–13), Ezra Teaches the Law (Ezra 7:10)."
+  },
+  {
+    "book_order": 16,
+    "bookId": "NEH",
+    "bookName": "Nehemiah",
+    "authorDate": "Nehemiah • c. 430 BC",
+    "themeSummary": "Through prayerful leadership and collective perseverance, God enables His people to rebuild Jerusalem’s walls and recommit to His covenant.",
+    "keyThreads": "Rebuilding the Wall (Neh 4:17–18), Joy of the Lord as Strength (Neh 8:10), Covenant Renewal (Neh 9:38)."
+  },
+  {
+    "book_order": 17,
+    "bookId": "EST",
+    "bookName": "Esther",
+    "authorDate": "Mordecai • c. 460–430 BC",
+    "themeSummary": "Though His name is never mentioned, God providentially works behind the scenes through courageous faithfulness to preserve His people from destruction.",
+    "keyThreads": "For Such a Time as This (Esth 4:14), Haman’s Reversal (Esth 7:10), Feast of Purim (Esth 9:20–22)."
+  },
+  {
+    "book_order": 18,
+    "bookId": "JOB",
+    "bookName": "Job",
+    "authorDate": "Unknown • c. 2000–1800 BC",
+    "themeSummary": "When a righteous man suffers inexplicable loss, God dismantles shallow formulas and reveals His unmatched wisdom, sovereignty, and faithfulness.",
+    "keyThreads": "My Redeemer Lives (Job 19:25), God Speaks from the Whirlwind (Job 38:1–4), Perseverance of Job (Jas 5:11)."
+  },
+  {
+    "book_order": 19,
+    "bookId": "PSA",
+    "bookName": "Psalms",
+    "authorDate": "David & Others • c. 1440–450 BC",
+    "themeSummary": "Israel’s inspired prayer and praise book guides believers through honest lament, confession, thanksgiving, and worship of the coming Messiah-King.",
+    "keyThreads": "The Good Shepherd (Ps 23 / John 10:11), Suffering & Vindicated Messiah (Ps 22 / Matt 27:46), Forever Priest-King (Ps 110 / Heb 7)."
+  },
+  {
+    "book_order": 20,
+    "bookId": "PRO",
+    "bookName": "Proverbs",
+    "authorDate": "Solomon & Others • c. 970–700 BC",
+    "themeSummary": "True wisdom begins with the fear of the Lord and equips God’s people to live skillfully, righteously, and discernibly in everyday life.",
+    "keyThreads": "Fear of the Lord (Prov 1:7), Trust in the Lord (Prov 3:5–6), Wisdom Personified (Prov 8 / 1 Cor 1:24)."
+  },
+  {
+    "book_order": 21,
+    "bookId": "ECC",
+    "bookName": "Ecclesiastes",
+    "authorDate": "Solomon • c. 935 BC",
+    "themeSummary": "Apart from God, earthly toil, pleasure, and achievement are fleeting vapor, leaving reverent obedience to the Creator as life’s true meaning.",
+    "keyThreads": "Vanity Under the Sun (Eccl 1:2), A Time for Everything (Eccl 3:1–8), Fear God & Keep His Commands (Eccl 12:13)."
+  },
+  {
+    "book_order": 22,
+    "bookId": "SNG",
+    "bookName": "Song of Solomon",
+    "authorDate": "Solomon • c. 965 BC",
+    "themeSummary": "God celebrates the beauty, exclusivity, and covenant delight of marital love, reflecting the passionate devotion between Christ and His Bride.",
+    "keyThreads": "I Am My Beloved’s (Song 6:3), Love Strong as Death (Song 8:6–7), Christ & the Church (Eph 5:25–32)."
+  },
+  {
+    "book_order": 23,
+    "bookId": "ISA",
+    "bookName": "Isaiah",
+    "authorDate": "Isaiah • c. 700–680 BC",
+    "themeSummary": "The Holy One of Israel judges proud rebellion yet promises comfort, salvation, and a new creation through His Suffering Servant and conquering King.",
+    "keyThreads": "Virgin Birth & Immanuel (Isa 7:14 / Matt 1:23), The Suffering Servant (Isa 53 / Acts 8:32–35), New Heavens & New Earth (Isa 65:17 / Rev 21:1)."
+  },
+  {
+    "book_order": 24,
+    "bookId": "JER",
+    "bookName": "Jeremiah",
+    "authorDate": "Jeremiah • c. 627–585 BC",
+    "themeSummary": "The weeping prophet warns unrepentant Judah of impending Babylonian judgment while foretelling a New Covenant written directly on human hearts.",
+    "keyThreads": "Deceitful Heart (Jer 17:9), Seventy Years of Exile (Jer 29:10–11), The New Covenant (Jer 31:31–34 / Heb 8:8–12)."
+  },
+  {
+    "book_order": 25,
+    "bookId": "LAM",
+    "bookName": "Lamentations",
+    "authorDate": "Jeremiah • c. 586 BC",
+    "themeSummary": "Grieving over Jerusalem’s devastation, the prophet models raw sorrow over sin while anchoring hope in God’s unfailing covenant mercies.",
+    "keyThreads": "Jerusalem’s Desolation (Lam 1:1–2), Great Is Your Faithfulness (Lam 3:22–23), Call to Restoration (Lam 5:21)."
+  },
+  {
+    "book_order": 26,
+    "bookId": "EZK",
+    "bookName": "Ezekiel",
+    "authorDate": "Ezekiel • c. 593–571 BC",
+    "themeSummary": "God’s glory departs from a defiled Temple in judgment, yet He promises to cleanse His people, breathe life into dry bones, and dwell among them forever.",
+    "keyThreads": "Departure of God’s Glory (Ezek 10:18), New Heart & Spirit (Ezek 36:26–27), Valley of Dry Bones (Ezek 37:1–14)."
+  },
+  {
+    "book_order": 27,
+    "bookId": "DAN",
+    "bookName": "Daniel",
+    "authorDate": "Daniel • c. 536–530 BC",
+    "themeSummary": "The Most High rules over every earthly empire, preserving faithful exiles in Babylon and establishing an everlasting Kingdom through the Son of Man.",
+    "keyThreads": "Fiery Furnace & Lions’ Den (Dan 3; 6), The Son of Man’s Kingdom (Dan 7:13–14 / Mark 14:62), Seventy Weeks Prophecy (Dan 9:24–27)."
+  },
+  {
+    "book_order": 28,
+    "bookId": "HOS",
+    "bookName": "Hosea",
+    "authorDate": "Hosea • c. 755–715 BC",
+    "themeSummary": "Through Hosea’s marriage to an unfaithful wife, God exposes Israel’s spiritual adultery and displays His relentless, redeeming covenant love.",
+    "keyThreads": "Out of Egypt I Called My Son (Hos 11:1 / Matt 2:15), Mercy Over Sacrifice (Hos 6:6 / Matt 9:13), Not My People Made My People (Hos 2:23 / 1 Pet 2:10)."
+  },
+  {
+    "book_order": 29,
+    "bookId": "JOL",
+    "bookName": "Joel",
+    "authorDate": "Joel • c. 835–800 BC",
+    "themeSummary": "A devastating locust plague foreshadows the coming Day of the Lord, calling God’s people to heartfelt repentance and promising the outpouring of His Spirit.",
+    "keyThreads": "Rend Your Hearts (Joel 2:12–13), Outpouring of the Spirit (Joel 2:28–32 / Acts 2:17–21), Valley of Decision (Joel 3:14)."
+  },
+  {
+    "book_order": 30,
+    "bookId": "AMO",
+    "bookName": "Amos",
+    "authorDate": "Amos • c. 760–750 BC",
+    "themeSummary": "God rejects empty religious ritual paired with social injustice, roaring in judgment against Israel while promising to restore David’s fallen booth.",
+    "keyThreads": "Justice Rolling Down (Amos 5:24), Famine of God’s Word (Amos 8:11), David’s Fallen Booth Restored (Amos 9:11–12 / Acts 15:16–17)."
+  },
+  {
+    "book_order": 31,
+    "bookId": "OBA",
+    "bookName": "Obadiah",
+    "authorDate": "Obadiah • c. 586 BC",
+    "themeSummary": "God humbles Edom’s arrogant betrayal of Judah, assuring His people that divine justice prevails and the kingdom belongs to the Lord.",
+    "keyThreads": "Pride Before the Fall (Obad 3–4), Reaping What Was Sown (Obad 15), The Kingdom Is the Lord’s (Obad 21)."
+  },
+  {
+    "book_order": 32,
+    "bookId": "JON",
+    "bookName": "Jonah",
+    "authorDate": "Jonah • c. 785–760 BC",
+    "themeSummary": "God pursues a reluctant prophet and extends mercy to repentant Nineveh, demonstrating that His compassion reaches beyond Israel to all nations.",
+    "keyThreads": "Sign of Jonah (Jonah 1:17 / Matt 12:39–40), Salvation Belongs to the Lord (Jonah 2:9), God’s Compassion for the Nations (Jonah 4:10–11)."
+  },
+  {
+    "book_order": 33,
+    "bookId": "MIC",
+    "bookName": "Micah",
+    "authorDate": "Micah • c. 735–700 BC",
+    "themeSummary": "God indicts corrupt leaders and false security, requiring humble justice while promising a Shepherd-Ruler born in Bethlehem who pardons iniquity.",
+    "keyThreads": "Act Justly, Love Mercy (Mic 6:8), Ruler Born in Bethlehem (Mic 5:2 / Matt 2:5–6), Casting Sins into the Sea (Mic 7:18–19)."
+  },
+  {
+    "book_order": 34,
+    "bookId": "NAM",
+    "bookName": "Nahum",
+    "authorDate": "Nahum • c. 650–615 BC",
+    "themeSummary": "The jealous and avenging Lord pronounces certain doom on ruthless Nineveh, bringing comfort and deliverance to His oppressed people.",
+    "keyThreads": "Slow to Anger, Great in Power (Nah 1:3), A Refuge in Trouble (Nah 1:7), Fall of Nineveh (Nah 3:7)."
+  },
+  {
+    "book_order": 35,
+    "bookId": "HAB",
+    "bookName": "Habakkuk",
+    "authorDate": "Habakkuk • c. 612–606 BC",
+    "themeSummary": "Wrestling with why God uses wicked Babylon to judge Judah, the prophet learns to live by faith and rejoice in God despite every circumstance.",
+    "keyThreads": "Righteous Live by Faith (Hab 2:4 / Rom 1:17), Earth Filled With God’s Glory (Hab 2:14), Rejoicing in the Lord Alone (Hab 3:17–19)."
+  },
+  {
+    "book_order": 36,
+    "bookId": "ZEP",
+    "bookName": "Zephaniah",
+    "authorDate": "Zephaniah • c. 635–625 BC",
+    "themeSummary": "The consuming fire of the Day of the Lord sweeps away all pride and idolatry, leaving a humble remnant over whom God rejoices with singing.",
+    "keyThreads": "The Great Day of the Lord (Zeph 1:14–18), Seek Righteousness & Humility (Zeph 2:3), God Rejoices Over His People (Zeph 3:17)."
+  },
+  {
+    "book_order": 37,
+    "bookId": "HAG",
+    "bookName": "Haggai",
+    "authorDate": "Haggai • c. 520 BC",
+    "themeSummary": "God calls returned exiles to reorder their misplaced priorities, rebuild His neglected Temple, and trust that its future glory will surpass the former.",
+    "keyThreads": "Consider Your Ways (Hag 1:5–7), I Am With You (Hag 1:13), Greater Glory of the House (Hag 2:9)."
+  },
+  {
+    "book_order": 38,
+    "bookId": "ZEC",
+    "bookName": "Zechariah",
+    "authorDate": "Zechariah • c. 520–480 BC",
+    "themeSummary": "Through apocalyptic visions and messianic prophecies, God urges Israel to rebuild the Temple and look forward to their humble, pierced, and reigning King.",
+    "keyThreads": "Not by Might, but by My Spirit (Zech 4:6), Humble King on a Donkey (Zech 9:9 / Matt 21:5), Looking on Him Whom They Pierced (Zech 12:10 / John 19:37)."
+  },
+  {
+    "book_order": 39,
+    "bookId": "MAL",
+    "bookName": "Malachi",
+    "authorDate": "Malachi • c. 435–425 BC",
+    "themeSummary": "Confronting halfhearted worship and covenant unfaithfulness, God calls His people to honor Him and promises a forerunner before the Sun of Righteousness rises.",
+    "keyThreads": "Unblemished Worship (Mal 1:6–14), Messenger Preparing the Way (Mal 3:1 / Mark 1:2), Sun of Righteousness (Mal 4:2)."
+  },
+  {
+    "book_order": 40,
+    "bookId": "MAT",
+    "bookName": "Matthew",
+    "authorDate": "Matthew • c. AD 55–65",
+    "themeSummary": "Jesus of Nazareth is the promised Messiah and King of Israel who fulfills Old Testament prophecy and commissions His disciples to make disciples of all nations.",
+    "keyThreads": "Immanuel, God With Us (Matt 1:23), Sermon on the Mount (Matt 5–7), The Great Commission (Matt 28:18–20)."
+  },
+  {
+    "book_order": 41,
+    "bookId": "MRK",
+    "bookName": "Mark",
+    "authorDate": "John Mark • c. AD 55–65",
+    "themeSummary": "Jesus Christ, the Son of God, moves urgently in power and authority to serve humanity and give His life as a ransom for many.",
+    "keyThreads": "Immediate Authority Over Evil (Mark 1:21–28), Ransom for Many (Mark 10:45), Centurion’s Confession at the Cross (Mark 15:39)."
+  },
+  {
+    "book_order": 42,
+    "bookId": "LUK",
+    "bookName": "Luke",
+    "authorDate": "Luke • c. AD 60–62",
+    "themeSummary": "Presenting an orderly historical account, Luke reveals Jesus as the compassionate Savior of the world who seeks and saves the lost, outcast, and Gentile.",
+    "keyThreads": "Good News for the Poor (Luke 4:18–19), Seeking & Saving the Lost (Luke 19:10), Road to Emmaus (Luke 24:27)."
+  },
+  {
+    "book_order": 43,
+    "bookId": "JHN",
+    "bookName": "John",
+    "authorDate": "John • c. AD 85–90",
+    "themeSummary": "Through seven miraculous signs and “I Am” declarations, John reveals Jesus as the eternal Word made flesh so that all who believe in Him have eternal life.",
+    "keyThreads": "The Word Became Flesh (John 1:14), Seven “I Am” Statements (John 6–15), Believe & Have Life (John 20:30–31)."
+  },
+  {
+    "book_order": 44,
+    "bookId": "ACT",
+    "bookName": "Acts",
+    "authorDate": "Luke • c. AD 62–64",
+    "themeSummary": "Empowered by the risen Christ and the Holy Spirit, the early Church bears witness to the Gospel from Jerusalem to Judea, Samaria, and the ends of the earth.",
+    "keyThreads": "Pentecost & the Spirit (Acts 2:1–4), Conversion of Saul (Acts 9:1–19), Gospel to the Gentiles (Acts 10:34–48)."
+  },
+  {
+    "book_order": 45,
+    "bookId": "ROM",
+    "bookName": "Romans",
+    "authorDate": "Paul • c. AD 57",
+    "themeSummary": "God justifies sinners by grace through faith in Jesus Christ rather than works of the Law, uniting Jew and Gentile in spiritual freedom.",
+    "keyThreads": "The Righteous Live by Faith (Rom 1:17 / Hab 2:4), Adam & Christ (Rom 5:12–21), Nothing Separates Us From God’s Love (Rom 8:38–39)."
+  },
+  {
+    "book_order": 46,
+    "bookId": "1CO",
+    "bookName": "1 Corinthians",
+    "authorDate": "Paul • c. AD 55",
+    "themeSummary": "Paul confronts division, immorality, and disorder in the church, anchoring Christian unity, worship, and ethics in the cross and resurrection of Christ.",
+    "keyThreads": "Wisdom of the Cross (1 Cor 1:18–25), The Way of Love (1 Cor 13:4–7), Victory Over Death (1 Cor 15:54–57)."
+  },
+  {
+    "book_order": 47,
+    "bookId": "2CO",
+    "bookName": "2 Corinthians",
+    "authorDate": "Paul • c. AD 55–56",
+    "themeSummary": "Defending his apostolic ministry, Paul shows that God’s power is perfected in human weakness and calls believers to live as ambassadors of reconciliation.",
+    "keyThreads": "Treasure in Jars of Clay (2 Cor 4:7), Ministry of Reconciliation (2 Cor 5:17–21), Grace Sufficient in Weakness (2 Cor 12:9)."
+  },
+  {
+    "book_order": 48,
+    "bookId": "GAL",
+    "bookName": "Galatians",
+    "authorDate": "Paul • c. AD 48–55",
+    "themeSummary": "Refuting those who add Law-keeping to the Gospel, Paul proclaims that sinners are justified by faith in Christ alone and set free to walk by the Spirit.",
+    "keyThreads": "Crucified With Christ (Gal 2:20), Redeemed From the Curse (Gal 3:13), Fruit of the Spirit (Gal 5:22–23)."
+  },
+  {
+    "book_order": 49,
+    "bookId": "EPH",
+    "bookName": "Ephesians",
+    "authorDate": "Paul • c. AD 60–62",
+    "themeSummary": "Saved by grace through faith, Jew and Gentile are united in Christ as one new Body and equipped to walk in love, light, and spiritual armor.",
+    "keyThreads": "Saved by Grace Through Faith (Eph 2:8–9), One New Humanity (Eph 2:14–16), Armor of God (Eph 6:10–18)."
+  },
+  {
+    "book_order": 50,
+    "bookId": "PHP",
+    "bookName": "Philippians",
+    "authorDate": "Paul • c. AD 61–62",
+    "themeSummary": "Writing from prison, Paul overflows with joy in Christ, urging believers to imitate Jesus’ humble self-emptying and press on toward the upward prize.",
+    "keyThreads": "To Live Is Christ (Phil 1:21), The Humility of Christ (Phil 2:5–11), Peace & Contentment in Christ (Phil 4:6–7, 13)."
+  },
+  {
+    "book_order": 51,
+    "bookId": "COL",
+    "bookName": "Colossians",
+    "authorDate": "Paul • c. AD 60–62",
+    "themeSummary": "Because Christ is supreme over all creation and the fullness of God dwells in Him, believers are complete in Him alone without empty human philosophies.",
+    "keyThreads": "Supremacy of Christ (Col 1:15–20), Fullness of Deity in Christ (Col 2:9–10), Set Your Minds Above (Col 3:1–4)."
+  },
+  {
+    "book_order": 52,
+    "bookId": "1TH",
+    "bookName": "1 Thessalonians",
+    "authorDate": "Paul • c. AD 50–51",
+    "themeSummary": "Paul commends a young, persecuted church for its faith and love, urging holy living and offering comfort in the hope of Christ’s return.",
+    "keyThreads": "Turning From Idols to God (1 Thess 1:9–10), Call to Sanctification (1 Thess 4:3–7), The Lord’s Return (1 Thess 4:13–18)."
+  },
+  {
+    "book_order": 53,
+    "bookId": "2TH",
+    "bookName": "2 Thessalonians",
+    "authorDate": "Paul • c. AD 51–52",
+    "themeSummary": "Correcting confusion about the Day of the Lord, Paul encourages persecuted believers to stand firm in truth and persevere in disciplined, faithful work.",
+    "keyThreads": "Relief at Christ’s Coming (2 Thess 1:6–10), Man of Lawlessness (2 Thess 2:1–12), Stand Firm & Work Diligently (2 Thess 2:15; 3:10)."
+  },
+  {
+    "book_order": 54,
+    "bookId": "1TI",
+    "bookName": "1 Timothy",
+    "authorDate": "Paul • c. AD 62–64",
+    "themeSummary": "Paul instructs Timothy on guarding sound doctrine, appointing qualified leaders, and ordering church life so the household of God upholds the truth.",
+    "keyThreads": "Christ Jesus Came to Save Sinners (1 Tim 1:15), Qualifications for Overseers & Deacons (1 Tim 3:1–13), Fight the Good Fight of Faith (1 Tim 6:12)."
+  },
+  {
+    "book_order": 55,
+    "bookId": "2TI",
+    "bookName": "2 Timothy",
+    "authorDate": "Paul • c. AD 66–67",
+    "themeSummary": "Facing imminent martyrdom, Paul urges Timothy to fan his gift into flame, endure hardship for the Gospel, and faithfully preach the inspired Word.",
+    "keyThreads": "Spirit of Power, Love & Self-Control (2 Tim 1:7), God-Breathed Scripture (2 Tim 3:16–17), I Have Finished the Race (2 Tim 4:7)."
+  },
+  {
+    "book_order": 56,
+    "bookId": "TIT",
+    "bookName": "Titus",
+    "authorDate": "Paul • c. AD 62–64",
+    "themeSummary": "Paul directs Titus to establish elders and sound teaching in Crete, demonstrating how God’s saving grace trains believers to adorn the Gospel with good works.",
+    "keyThreads": "Elders & Sound Doctrine (Titus 1:5–9), Grace That Trains Us (Titus 2:11–14), Saved by Mercy & Renewal (Titus 3:5)."
+  },
+  {
+    "book_order": 57,
+    "bookId": "PHM",
+    "bookName": "Philemon",
+    "authorDate": "Paul • c. AD 60–62",
+    "themeSummary": "Appealing on behalf of the runaway slave Onesimus, Paul illustrates Gospel reconciliation as Christ-like love transforms social barriers into brotherhood.",
+    "keyThreads": "A Beloved Brother (Phlm 16), Charge It to My Account (Phlm 18), One in Christ Jesus (Gal 3:28)."
+  },
+  {
+    "book_order": 58,
+    "bookId": "HEB",
+    "bookName": "Hebrews",
+    "authorDate": "Unknown • c. AD 64–68",
+    "themeSummary": "Jesus Christ is superior to angels, Moses, and the entire Levitical system, offering one final sacrifice as our Great High Priest and anchoring our faith.",
+    "keyThreads": "Radiance of God’s Glory (Heb 1:1–3), Great High Priest (Heb 4:14–16), Great Cloud of Witnesses (Heb 12:1–2)."
+  },
+  {
+    "book_order": 59,
+    "bookId": "JAS",
+    "bookName": "James",
+    "authorDate": "James • c. AD 45–49",
+    "themeSummary": "Genuine saving faith proves itself through persevering under trials, taming the tongue, rejecting favoritism, and living out practical obedience.",
+    "keyThreads": "Joy in Trials (Jas 1:2–4), Doers of the Word (Jas 1:22), Faith Without Works Is Dead (Jas 2:17)."
+  },
+  {
+    "book_order": 60,
+    "bookId": "1PE",
+    "bookName": "1 Peter",
+    "authorDate": "Peter • c. AD 62–64",
+    "themeSummary": "Scattered believers in a hostile world are called to rejoice in their living hope and follow Christ’s example of faithful endurance.",
+    "keyThreads": "Born Again to a Living Hope (1 Pet 1:3), Royal Priesthood (1 Pet 2:9), Suffering for Righteousness (1 Pet 3:14–18)."
+  },
+  {
+    "book_order": 61,
+    "bookId": "2PE",
+    "bookName": "2 Peter",
+    "authorDate": "Peter • c. AD 65–68",
+    "themeSummary": "Peter urges believers to grow in spiritual maturity, hold fast to prophetic Scripture, and stand firm against false teachers while awaiting the Day of the Lord.",
+    "keyThreads": "Partakers of the Divine Nature (2 Pet 1:3–4), Moved by the Holy Spirit (2 Pet 1:20–21), Patience Before the New Heavens (2 Pet 3:9–13)."
+  },
+  {
+    "book_order": 62,
+    "bookId": "1JN",
+    "bookName": "1 John",
+    "authorDate": "John • c. AD 85–95",
+    "themeSummary": "John assures believers of eternal life by testing genuine fellowship with God through sound truth about Christ, obedience, and sacrificial love.",
+    "keyThreads": "Walking in the Light (1 John 1:5–7), God Is Love (1 John 4:7–10), Assurance of Eternal Life (1 John 5:11–13)."
+  },
+  {
+    "book_order": 63,
+    "bookId": "2JN",
+    "bookName": "2 John",
+    "authorDate": "John • c. AD 85–95",
+    "themeSummary": "John commends walking in truth and love while warning believers not to welcome deceivers who deny that Jesus Christ came in the flesh.",
+    "keyThreads": "Walking in Truth & Love (2 John 4–6), Denying Christ in the Flesh (2 John 7), Guarding Against Deceivers (2 John 9–11)."
+  },
+  {
+    "book_order": 64,
+    "bookId": "3JN",
+    "bookName": "3 John",
+    "authorDate": "John • c. AD 85–95",
+    "themeSummary": "Contrasting hospitable Gaius with arrogant Diotrephes, John encourages believers to support faithful Gospel workers as fellow workers for the truth.",
+    "keyThreads": "Walking in the Truth (3 John 3–4), Fellow Workers for the Truth (3 John 8), Imitating What Is Good (3 John 11)."
+  },
+  {
+    "book_order": 65,
+    "bookId": "JUD",
+    "bookName": "Jude",
+    "authorDate": "Jude • c. AD 65–80",
+    "themeSummary": "Jude urges believers to contend earnestly for the faith once delivered to the saints against ungodly infiltrators, resting in God’s power to keep them from stumbling.",
+    "keyThreads": "Contend for the Faith (Jude 3), Judgment on False Teachers (Jude 5–16), Kept From Stumbling (Jude 24–25)."
+  },
+  {
+    "book_order": 66,
+    "bookId": "REV",
+    "bookName": "Revelation",
+    "authorDate": "John • c. AD 95",
+    "themeSummary": "The risen, exalted Lamb of God unveils His sovereign triumph over Satan, sin, and death, comforting His persecuted Church with the promise of His return and New Creation.",
+    "keyThreads": "Letters to the Seven Churches (Rev 2–3), Worthy Is the Lamb (Rev 5:9–12), New Heaven & New Earth (Rev 21:1–5)."
+  }
+]

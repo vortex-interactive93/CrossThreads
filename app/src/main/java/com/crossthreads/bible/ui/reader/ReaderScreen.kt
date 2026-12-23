@@ -1,62 +1,68 @@
 package com.crossthreads.bible.ui.reader
 
-import android.util.Log
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Hub
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.TextFields
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.Book
+import com.crossthreads.bible.data.model.ReadingHistoryItem
 import com.crossthreads.bible.data.model.TrailStop
-import com.crossthreads.bible.data.model.VerseAnnotation
-import com.crossthreads.bible.data.repository.AnnotationRepository
 import com.crossthreads.bible.data.repository.BibleRepository
-import com.crossthreads.bible.data.repository.BookmarkRepository
 import com.crossthreads.bible.data.repository.ChapterReference
+import com.crossthreads.bible.data.repository.LineSpacingMode
+import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.theme.AntiqueGold
-import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
-import com.crossthreads.bible.ui.theme.UiFontFamily
+import com.crossthreads.bible.ui.theme.scriptoriumBackground
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,20 +74,118 @@ fun ReaderScreen(
     currentTheme: ThemeMode,
     currentFontSizeSp: Float,
     wordsOfChristEnabled: Boolean = true,
+    cleanReaderMode: Boolean = false,
+    lineSpacingMode: LineSpacingMode = LineSpacingMode.COMFORTABLE,
+    useSerifScripture: Boolean = true,
+    showVerseNumbers: Boolean = true,
+    returnToTriviaLabel: String? = null,
+    openBottomSheetOnVerseNumber: Int? = null,
     studyTrail: List<TrailStop> = emptyList(),
     onChapterChanged: (String, Int, Int?) -> Unit,
     onThemeChanged: (ThemeMode) -> Unit,
     onFontSizeChanged: (Float) -> Unit,
+    onLineSpacingChanged: (LineSpacingMode) -> Unit = {},
+    onUseSerifToggle: (Boolean) -> Unit = {},
+    onShowVerseNumbersToggle: (Boolean) -> Unit = {},
     onWordsOfChristToggle: (Boolean) -> Unit = {},
+    onCleanReaderModeToggle: (Boolean) -> Unit = {},
+    onReturnToTrivia: () -> Unit = {},
+    onOpenSearch: () -> Unit = {},
     onClearTargetVerse: () -> Unit = {},
     onAddTrailIntersection: (BibleVerse, String, Int, Int, String) -> Unit = { _, _, _, _, _ -> },
     onSelectTrailStop: (Int, TrailStop) -> Unit = { _, _ -> },
-    onClearTrail: () -> Unit = {}
+    onClearTrail: () -> Unit = {},
+    onSaveTrail: (List<TrailStop>) -> Unit = {}
 ) {
-    val context = LocalContext.current
-    val bookmarkRepo = remember { BookmarkRepository(context) }
-    val annotationRepo = remember { AnnotationRepository(context) }
+    val appContainer = rememberAppContainer()
+    val coroutineScope = rememberCoroutineScope()
+    val bookmarkRepo = appContainer.bookmarkRepository
+    val annotationRepo = appContainer.annotationRepository
+    val planRepo = appContainer.readingPlanRepository
+    val historyRepo = appContainer.readingHistoryRepository
+    val studyNoteRepo = appContainer.studyNoteRepository
+    val studyTrailRepo = appContainer.studyTrailRepository
+    var trailSaveTrigger by remember { mutableIntStateOf(0) }
+    val isTrailSaved = remember(studyTrail, trailSaveTrigger) {
+        studyTrailRepo.isTrailSaved(studyTrail)
+    }
     val listState = rememberLazyListState()
+
+    val activePlan = remember { planRepo.getActivePlan() }
+    val activeCompletedDaysState = remember(activePlan.id) {
+        mutableStateOf(planRepo.getCompletedDayNumbers(activePlan.id))
+    }
+    val activeCompletedDays = activeCompletedDaysState.value
+
+    // Lock in the specific session day number when opening this chapter
+    val sessionDayNumber = remember(currentBookId, currentChapter) {
+        planRepo.getSessionDayNumber(activePlan.id)
+    }
+
+    var activePlanDay by remember(currentBookId, currentChapter, activeCompletedDays) {
+        mutableStateOf(planRepo.getActivePlanDay())
+    }
+
+    var isSessionCompletedForPassage by remember(currentBookId, currentChapter) {
+        mutableStateOf(false)
+    }
+
+    val onMarkDayCompletedLambda: (Int) -> Unit = remember(activePlan.id) {
+        { dayNumber ->
+            planRepo.markDayCompleted(activePlan.id, dayNumber, true)
+            val updatedCompleted = planRepo.getCompletedDayNumbers(activePlan.id)
+            activeCompletedDaysState.value = updatedCompleted
+
+            val nextUncompletedDay = activePlan.days.firstOrNull { !updatedCompleted.contains(it.dayNumber) }
+            if (nextUncompletedDay != null) {
+                planRepo.setSessionDayNumber(activePlan.id, nextUncompletedDay.dayNumber)
+            } else {
+                planRepo.setSessionDayNumber(activePlan.id, null)
+            }
+        }
+    }
+
+    var hasUserManuallyScrolled by remember(currentBookId, currentChapter) {
+        mutableStateOf(false)
+    }
+
+    LaunchedEffect(listState.isScrollInProgress) {
+        if (listState.isScrollInProgress) {
+            hasUserManuallyScrolled = true
+        }
+    }
+
+    val isScrolledToEnd by remember {
+        derivedStateOf {
+            val totalItems = listState.layoutInfo.totalItemsCount
+            totalItems > 1 && !listState.canScrollForward && listState.firstVisibleItemIndex > 0
+        }
+    }
+
+    LaunchedEffect(isScrolledToEnd, hasUserManuallyScrolled, currentBookId, currentChapter) {
+        if (hasUserManuallyScrolled && isScrolledToEnd && !isSessionCompletedForPassage) {
+            val dayToMark = sessionDayNumber ?: activePlanDay?.dayNumber
+            if (dayToMark != null) {
+                val dayObj = activePlan.days.firstOrNull { it.dayNumber == dayToMark }
+                val matchesCurrentChapter = dayObj?.let { day ->
+                    (day.primaryPassage.bookId.equals(currentBookId, ignoreCase = true) && day.primaryPassage.chapter == currentChapter) ||
+                        day.pairedPassages.any { it.bookId.equals(currentBookId, ignoreCase = true) && it.chapter == currentChapter }
+                } ?: false
+
+                if (matchesCurrentChapter) {
+                    val isAlreadyCompleted = activeCompletedDays.contains(dayToMark)
+                    if (!isAlreadyCompleted) {
+                        isSessionCompletedForPassage = true
+                        onMarkDayCompletedLambda(dayToMark)
+                    }
+                }
+            }
+        }
+    }
+
+    var isBridgeBannerDismissed by remember(currentBookId, currentChapter) {
+        mutableStateOf(false)
+    }
 
     var showBookPicker by remember { mutableStateOf(false) }
     var showFontThemePopover by remember { mutableStateOf(false) }
@@ -95,6 +199,10 @@ fun ReaderScreen(
     var currentBook by remember { mutableStateOf<Book?>(null) }
     var verses by remember { mutableStateOf<List<BibleVerse>>(emptyList()) }
     var versesWithThreads by remember { mutableStateOf<Set<String>>(emptySet()) }
+    val studyNoteVerseNumbers = remember(currentBookId, currentChapter) {
+        studyNoteRepo.getStudyNoteVerseNumbers(currentBookId, currentChapter)
+    }
+    val bookOverview = remember(currentBookId) { studyNoteRepo.getBookOverview(currentBookId) }
     var chapterAnnotations by remember(currentBookId, currentChapter, annotationRefreshTrigger) {
         mutableStateOf(annotationRepo.getAnnotationsForChapter(currentBookId, currentChapter))
     }
@@ -146,6 +254,22 @@ fun ReaderScreen(
         }
     }
 
+    LaunchedEffect(currentBookId, currentChapter, verses, isLoading) {
+        if (!isLoading && verses.isNotEmpty()) {
+            val firstVerse = verses.first()
+            historyRepo.recordVisit(
+                ReadingHistoryItem(
+                    bookId = currentBookId,
+                    bookName = currentBook?.name ?: currentBookId,
+                    chapter = currentChapter,
+                    verseNumber = targetVerseNumber ?: 1,
+                    previewSnippet = firstVerse.plainText,
+                    visitedAtEpochMs = System.currentTimeMillis()
+                )
+            )
+        }
+    }
+
     LaunchedEffect(verses, targetVerseNumber, isLoading) {
         if (!isLoading && verses.isNotEmpty() && targetVerseNumber != null) {
             val targetIndex = verses.indexOfFirst { it.verseNumber == targetVerseNumber }
@@ -175,12 +299,74 @@ fun ReaderScreen(
         }
     }
 
+    LaunchedEffect(verses, openBottomSheetOnVerseNumber, isLoading) {
+        if (!isLoading && verses.isNotEmpty() && openBottomSheetOnVerseNumber != null) {
+            val targetVerse = verses.firstOrNull { it.verseNumber == openBottomSheetOnVerseNumber }
+            if (targetVerse != null) {
+                activeVerseForBottomSheet = targetVerse
+            }
+        }
+    }
+
+    val renderScripturePane: @Composable () -> Unit = {
+        ScriptureContent(
+            isLoading = isLoading,
+            verses = verses,
+            currentBook = currentBook,
+            currentBookId = currentBookId,
+            currentChapter = currentChapter,
+            currentTheme = currentTheme,
+            wordsOfChristEnabled = wordsOfChristEnabled,
+            cleanReaderMode = cleanReaderMode,
+            lineSpacingMode = lineSpacingMode,
+            useSerifScripture = useSerifScripture,
+            showVerseNumbers = showVerseNumbers,
+            activePlanDay = activePlanDay,
+            activeCompletedDays = activeCompletedDays,
+            onMarkDayCompleted = { dayNum -> onMarkDayCompletedLambda(dayNum) },
+            isBridgeBannerDismissed = isBridgeBannerDismissed,
+            listState = listState,
+            currentFontSizeSp = currentFontSizeSp,
+            versesWithThreads = versesWithThreads,
+            studyNoteVerseNumbers = studyNoteVerseNumbers,
+            bookOverview = bookOverview,
+            chapterAnnotations = chapterAnnotations,
+            activeVerseForBottomSheet = activeVerseForBottomSheet,
+            pulseVerseNumber = pulseVerseNumber,
+            pulseAlphaValue = pulseAlpha.value,
+            audioController = audioController,
+            prevChapterRef = prevChapterRef,
+            nextChapterRef = nextChapterRef,
+            onExploreAnchorVerse = { anchorVerse ->
+                activeVerseForBottomSheet = anchorVerse
+            },
+            onDismissBridgeBanner = {
+                isBridgeBannerDismissed = true
+            },
+            onAddTrailIntersection = onAddTrailIntersection,
+            onVerseClick = { verse ->
+                activeVerseForBottomSheet = verse
+                val verseIndex = verses.indexOfFirst { it.canonicalKey == verse.canonicalKey }
+                if (verseIndex != -1) {
+                    val targetIndex = verseIndex + 1
+                    if (listState.layoutInfo.visibleItemsInfo.none { it.index == targetIndex }) {
+                        coroutineScope.launch {
+                            listState.animateScrollToItem(targetIndex)
+                        }
+                    }
+                }
+            },
+            onChapterChanged = onChapterChanged,
+            onClearTrail = onClearTrail
+        )
+    }
+
     Scaffold(
         topBar = {
             Column {
                 TopAppBar(
                     title = {
-                        // Book & Chapter Picker Pill ("John 1 ▾")
+                        // Book & Chapter & Translation Picker Pill ("John 1 • BSB ▾")
                         Surface(
                             onClick = { showBookPicker = true },
                             shape = RoundedCornerShape(20.dp),
@@ -191,7 +377,7 @@ fun ReaderScreen(
                             Row(
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Text(
                                     text = "${currentBook?.name ?: currentBookId} $currentChapter",
@@ -199,55 +385,101 @@ fun ReaderScreen(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
+                                Text(
+                                    text = "BSB",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AntiqueGold
+                                )
                                 Icon(
                                     imageVector = Icons.Default.ArrowDropDown,
                                     contentDescription = "Select Book or Chapter",
-                                    tint = AntiqueGold
+                                    tint = AntiqueGold,
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
                     },
                     actions = {
-                        // Translation Pill
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = AntiqueGold.copy(alpha = 0.15f),
-                            border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.3f)),
-                            modifier = Modifier.padding(end = 4.dp)
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = "BSB",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = AntiqueGold,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            // Reader vs. Study Mode Toggle Chip
+                            val chipBgColor by animateColorAsState(
+                                targetValue = if (cleanReaderMode) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
+                                animationSpec = tween(250),
+                                label = "ReaderModeChipBg"
                             )
-                        }
+                            val chipBorderColor by animateColorAsState(
+                                targetValue = if (cleanReaderMode) AntiqueGold.copy(alpha = 0.6f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+                                animationSpec = tween(250),
+                                label = "ReaderModeChipBorder"
+                            )
+                            val chipTextColor by animateColorAsState(
+                                targetValue = if (cleanReaderMode) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                animationSpec = tween(250),
+                                label = "ReaderModeChipText"
+                            )
 
-                        // Read Aloud Headphones Button
-                        IconButton(onClick = {
-                            if (audioController.isPlaying) {
-                                audioController.pause()
-                            } else if (audioController.isPaused) {
-                                audioController.resume()
-                            } else {
-                                audioController.playChapter(currentBookId, currentChapter, verses, 0)
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = chipBgColor,
+                                border = BorderStroke(1.dp, chipBorderColor),
+                                modifier = Modifier.clickable { onCleanReaderModeToggle(!cleanReaderMode) }
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = if (cleanReaderMode) Icons.AutoMirrored.Filled.MenuBook else Icons.Default.Hub,
+                                        contentDescription = if (cleanReaderMode) "Reader Mode" else "Study Mode",
+                                        tint = chipTextColor,
+                                        modifier = Modifier.size(13.dp)
+                                    )
+                                    Text(
+                                        text = if (cleanReaderMode) "Reader" else "Study",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = chipTextColor
+                                    )
+                                }
                             }
-                        }) {
-                            Icon(
-                                imageVector = Icons.Default.Headphones,
-                                contentDescription = "Read Aloud",
-                                tint = if (audioController.isPlaying || audioController.isPaused) AntiqueGold else MaterialTheme.colorScheme.onSurface
-                            )
-                        }
 
-                        // "Aa" Font & Theme Popover Button
-                        IconButton(onClick = { showFontThemePopover = true }) {
-                            Icon(
-                                imageVector = Icons.Default.TextFields,
-                                contentDescription = "Text Settings",
-                                tint = MaterialTheme.colorScheme.onSurface
-                            )
+                            // Read Aloud Headphones Button
+                            IconButton(
+                                onClick = {
+                                    if (audioController.isPlaying) {
+                                        audioController.pause()
+                                    } else if (audioController.isPaused) {
+                                        audioController.resume()
+                                    } else {
+                                        audioController.playChapter(currentBookId, currentChapter, verses, 0)
+                                    }
+                                },
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Headphones,
+                                    contentDescription = "Read Aloud",
+                                    tint = if (audioController.isPlaying || audioController.isPaused) AntiqueGold else MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+
+                            // "Aa" Font & Theme Popover Button
+                            IconButton(
+                                onClick = { showFontThemePopover = true },
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.TextFields,
+                                    contentDescription = "Text Settings",
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
@@ -255,12 +487,54 @@ fun ReaderScreen(
                     )
                 )
 
-                // Study Trail Bar (Shown when user has jumped across 2 or more verses)
-                if (studyTrail.size >= 2) {
+                // Return to Trivia Pill (Shown when navigating from trivia "Read in Context")
+                if (returnToTriviaLabel != null) {
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = AntiqueGold.copy(alpha = 0.22f),
+                        border = BorderStroke(1.dp, AntiqueGold),
+                        modifier = Modifier
+                            .padding(horizontal = 16.dp, vertical = 4.dp)
+                            .clickable { onReturnToTrivia() }
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Psychology,
+                                contentDescription = null,
+                                tint = AntiqueGold,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = returnToTriviaLabel,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = AntiqueGold
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = null,
+                                tint = AntiqueGold,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Study Trail Bar (Shown in Study Mode when user has jumped across 2 or more verses)
+                if (!cleanReaderMode && studyTrail.size >= 2) {
                     StudyTrailBar(
                         studyTrail = studyTrail,
+                        isTrailSaved = isTrailSaved,
                         onSelectTrailStop = onSelectTrailStop,
-                        onClearTrail = onClearTrail
+                        onClearTrail = onClearTrail,
+                        onSaveTrail = { stops ->
+                            onSaveTrail(stops)
+                            trailSaveTrigger++
+                        }
                     )
                 }
             }
@@ -295,6 +569,7 @@ fun ReaderScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .scriptoriumBackground(currentTheme)
         ) {
             val isWideScreen = maxWidth >= 600.dp
 
@@ -307,28 +582,7 @@ fun ReaderScreen(
                             .weight(0.54f)
                             .fillMaxHeight()
                     ) {
-                        ScriptureContent(
-                            isLoading = isLoading,
-                            verses = verses,
-                            currentBook = currentBook,
-                            currentBookId = currentBookId,
-                            currentChapter = currentChapter,
-                            currentTheme = currentTheme,
-                            wordsOfChristEnabled = wordsOfChristEnabled,
-                            listState = listState,
-                            currentFontSizeSp = currentFontSizeSp,
-                            versesWithThreads = versesWithThreads,
-                            chapterAnnotations = chapterAnnotations,
-                            activeVerseForBottomSheet = activeVerseForBottomSheet,
-                            pulseVerseNumber = pulseVerseNumber,
-                            pulseAlphaValue = pulseAlpha.value,
-                            audioController = audioController,
-                            prevChapterRef = prevChapterRef,
-                            nextChapterRef = nextChapterRef,
-                            onVerseClick = { verse -> activeVerseForBottomSheet = verse },
-                            onChapterChanged = onChapterChanged,
-                            onClearTrail = onClearTrail
-                        )
+                        renderScripturePane()
                     }
 
                     VerticalDivider(
@@ -353,6 +607,10 @@ fun ReaderScreen(
                                 isBookmarked = isBookmarked,
                                 currentTheme = currentTheme,
                                 wordsOfChristEnabled = wordsOfChristEnabled,
+                                studyTrail = studyTrail,
+                                onSelectTrailStop = { index, stop ->
+                                    onSelectTrailStop(index, stop)
+                                },
                                 onToggleBookmark = {
                                     bookmarkRepo.toggleBookmark(verse.canonicalKey)
                                     bookmarkRefreshTrigger++
@@ -379,28 +637,7 @@ fun ReaderScreen(
             } else {
                 // Single-Pane Content (Compact Mobile Layout)
                 Box(modifier = Modifier.fillMaxSize()) {
-                    ScriptureContent(
-                        isLoading = isLoading,
-                        verses = verses,
-                        currentBook = currentBook,
-                        currentBookId = currentBookId,
-                        currentChapter = currentChapter,
-                        currentTheme = currentTheme,
-                        wordsOfChristEnabled = wordsOfChristEnabled,
-                        listState = listState,
-                        currentFontSizeSp = currentFontSizeSp,
-                        versesWithThreads = versesWithThreads,
-                        chapterAnnotations = chapterAnnotations,
-                        activeVerseForBottomSheet = activeVerseForBottomSheet,
-                        pulseVerseNumber = pulseVerseNumber,
-                        pulseAlphaValue = pulseAlpha.value,
-                        audioController = audioController,
-                        prevChapterRef = prevChapterRef,
-                        nextChapterRef = nextChapterRef,
-                        onVerseClick = { verse -> activeVerseForBottomSheet = verse },
-                        onChapterChanged = onChapterChanged,
-                        onClearTrail = onClearTrail
-                    )
+                    renderScripturePane()
                 }
 
                 // Show ModalBottomSheet only on compact screens
@@ -415,6 +652,10 @@ fun ReaderScreen(
                             isBookmarked = isBookmarked,
                             currentTheme = currentTheme,
                             wordsOfChristEnabled = wordsOfChristEnabled,
+                            studyTrail = studyTrail,
+                            onSelectTrailStop = { index, stop ->
+                                onSelectTrailStop(index, stop)
+                            },
                             onToggleBookmark = {
                                 bookmarkRepo.toggleBookmark(verse.canonicalKey)
                                 bookmarkRefreshTrigger++
@@ -459,10 +700,16 @@ fun ReaderScreen(
             currentTheme = currentTheme,
             currentFontSizeSp = currentFontSizeSp,
             wordsOfChristEnabled = wordsOfChristEnabled,
+            lineSpacingMode = lineSpacingMode,
+            useSerifScripture = useSerifScripture,
+            showVerseNumbers = showVerseNumbers,
             availableVoices = audioController.availableVoices,
             selectedVoiceName = audioController.selectedVoiceName,
             onThemeSelected = onThemeChanged,
             onFontSizeChanged = onFontSizeChanged,
+            onLineSpacingSelected = onLineSpacingChanged,
+            onUseSerifToggle = onUseSerifToggle,
+            onShowVerseNumbersToggle = onShowVerseNumbersToggle,
             onWordsOfChristToggle = onWordsOfChristToggle,
             onVoiceSelected = { voiceName -> audioController.selectVoice(voiceName) },
             onOpenNarratorSettings = { showNarratorSettingsSheet = true },
@@ -475,587 +722,5 @@ fun ReaderScreen(
             audioController = audioController,
             onDismissRequest = { showNarratorSettingsSheet = false }
         )
-    }
-}
-
-@Composable
-private fun ScriptureContent(
-    isLoading: Boolean,
-    verses: List<BibleVerse>,
-    currentBook: Book?,
-    currentBookId: String,
-    currentChapter: Int,
-    currentTheme: ThemeMode,
-    wordsOfChristEnabled: Boolean,
-    listState: LazyListState,
-    currentFontSizeSp: Float,
-    versesWithThreads: Set<String>,
-    chapterAnnotations: Map<String, VerseAnnotation>,
-    activeVerseForBottomSheet: BibleVerse?,
-    pulseVerseNumber: Int?,
-    pulseAlphaValue: Float,
-    audioController: BibleAudioController,
-    prevChapterRef: ChapterReference?,
-    nextChapterRef: ChapterReference?,
-    onVerseClick: (BibleVerse) -> Unit,
-    onChapterChanged: (String, Int, Int?) -> Unit,
-    onClearTrail: () -> Unit
-) {
-    if (isLoading) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            CircularProgressIndicator(color = AntiqueGold)
-        }
-    } else if (verses.isEmpty()) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "No verses loaded for ${currentBook?.name ?: currentBookId} $currentChapter",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    } else {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            // Chapter Header
-            item {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = currentBook?.name ?: currentBookId,
-                        style = MaterialTheme.typography.headlineLarge.copy(fontFamily = ScriptureFontFamily),
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = "CHAPTER $currentChapter",
-                        style = MaterialTheme.typography.labelMedium.copy(fontFamily = UiFontFamily),
-                        fontWeight = FontWeight.Bold,
-                        color = AntiqueGold,
-                        letterSpacing = 2.sp
-                    )
-                }
-            }
-
-            // Verses List
-            items(verses) { verse ->
-                val hasThreads = versesWithThreads.contains(verse.canonicalKey)
-                val annotation = chapterAnnotations[verse.canonicalKey]
-                val isSelected = activeVerseForBottomSheet?.canonicalKey == verse.canonicalKey
-                val isPulseTarget = pulseVerseNumber == verse.verseNumber
-                val isSpokenTarget = audioController.activeVerseNumber == verse.verseNumber && !audioController.isRecordedAudio && (audioController.isPlaying || audioController.isPaused)
-
-                VerseRow(
-                    verse = verse,
-                    fontSizeSp = currentFontSizeSp,
-                    currentTheme = currentTheme,
-                    wordsOfChristEnabled = wordsOfChristEnabled,
-                    hasCrossReferences = hasThreads,
-                    annotation = annotation,
-                    isSelected = isSelected,
-                    isPulseTarget = isPulseTarget,
-                    pulseAlphaValue = pulseAlphaValue,
-                    isSpokenTarget = isSpokenTarget,
-                    onClick = { onVerseClick(verse) }
-                )
-            }
-
-            // Chapter Navigation Footer (Prev / Next Chapter)
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 24.dp, bottom = 32.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    if (prevChapterRef != null) {
-                        OutlinedButton(
-                            onClick = {
-                                onChapterChanged(prevChapterRef.bookId, prevChapterRef.chapter, null)
-                                onClearTrail()
-                            },
-                            shape = RoundedCornerShape(20.dp),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Previous Chapter",
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("${prevChapterRef.bookName} ${prevChapterRef.chapter}")
-                        }
-                    } else {
-                        Spacer(modifier = Modifier.width(1.dp))
-                    }
-
-                    if (nextChapterRef != null) {
-                        Button(
-                            onClick = {
-                                onChapterChanged(nextChapterRef.bookId, nextChapterRef.chapter, null)
-                                onClearTrail()
-                            },
-                            shape = RoundedCornerShape(20.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold)
-                        ) {
-                            Text("${nextChapterRef.bookName} ${nextChapterRef.chapter}")
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = "Next Chapter",
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-private fun getWordsOfChristColor(themeMode: ThemeMode): Color {
-    return when (themeMode) {
-        ThemeMode.DARK -> Color(0xFFE06C65) // Warm coral-crimson for Midnight & Gold
-        ThemeMode.LIGHT -> Color(0xFF9E1B1B) // Deep rubric crimson for Parchment
-        ThemeMode.SEPIA -> Color(0xFF8F321E) // Warm oxblood / burnt rust for Sepia
-    }
-}
-
-@Composable
-private fun AudioControlBar(
-    bookName: String,
-    chapter: Int,
-    activeVerseNumber: Int?,
-    isPlaying: Boolean,
-    isPaused: Boolean,
-    isRecordedAudio: Boolean,
-    speechRate: Float,
-    sleepTimerOption: SleepTimerOption,
-    sleepTimerRemainingSeconds: Int?,
-    formatRemainingTime: (Int) -> String,
-    onPlayPause: () -> Unit,
-    onSkipPrevious: () -> Unit,
-    onSkipNext: () -> Unit,
-    onCycleSpeed: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onClose: () -> Unit
-) {
-    Surface(
-        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-        tonalElevation = 8.dp,
-        shadowElevation = 4.dp,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier
-                .padding(horizontal = 16.dp, vertical = 10.dp)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            // Verse Label
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.weight(1f)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Headphones,
-                    contentDescription = "Audio Playing",
-                    tint = AntiqueGold,
-                    modifier = Modifier.size(18.dp)
-                )
-                Text(
-                    text = if (isRecordedAudio || activeVerseNumber == null) "$bookName $chapter" else "$bookName $chapter:$activeVerseNumber",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1
-                )
-            }
-
-            // Playback Controls
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                IconButton(
-                    onClick = onSkipPrevious,
-                    enabled = !isRecordedAudio
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.SkipPrevious,
-                        contentDescription = "Previous Verse",
-                        tint = if (!isRecordedAudio) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                    )
-                }
-
-                FilledIconButton(
-                    onClick = onPlayPause,
-                    colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = AntiqueGold
-                    )
-                ) {
-                    Icon(
-                        imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                        contentDescription = if (isPlaying) "Pause" else "Play",
-                        tint = MaterialTheme.colorScheme.surface
-                    )
-                }
-
-                IconButton(
-                    onClick = onSkipNext,
-                    enabled = !isRecordedAudio
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.SkipNext,
-                        contentDescription = "Next Verse",
-                        tint = if (!isRecordedAudio) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(4.dp))
-
-            // Speed Pill, Sleep Timer Pill, Settings & Dismiss Button
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                if (sleepTimerOption != SleepTimerOption.OFF) {
-                    Surface(
-                        onClick = onOpenSettings,
-                        shape = RoundedCornerShape(12.dp),
-                        color = AntiqueGold.copy(alpha = 0.18f),
-                        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.4f))
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Schedule,
-                                contentDescription = "Sleep Timer",
-                                tint = AntiqueGold,
-                                modifier = Modifier.size(12.dp)
-                            )
-                            Text(
-                                text = if (sleepTimerOption == SleepTimerOption.END_OF_CHAPTER) "End of Ch." else (sleepTimerRemainingSeconds?.let { formatRemainingTime(it) } ?: "Timer"),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = AntiqueGold
-                            )
-                        }
-                    }
-                }
-
-                Surface(
-                    onClick = onCycleSpeed,
-                    shape = RoundedCornerShape(12.dp),
-                    color = AntiqueGold.copy(alpha = 0.15f),
-                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.3f))
-                ) {
-                    Text(
-                        text = "${speechRate}x",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = AntiqueGold,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
-                }
-
-                IconButton(
-                    onClick = onOpenSettings,
-                    modifier = Modifier.size(34.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Settings,
-                        contentDescription = "Open Voice Settings",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-
-                IconButton(
-                    onClick = onClose,
-                    modifier = Modifier.size(34.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Close Audio Bar",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StudyTrailBar(
-    studyTrail: List<TrailStop>,
-    onSelectTrailStop: (Int, TrailStop) -> Unit,
-    onClearTrail: () -> Unit
-) {
-    val scrollState = rememberScrollState()
-
-    LaunchedEffect(studyTrail.size) {
-        scrollState.animateScrollTo(scrollState.maxValue)
-    }
-
-    Surface(
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outline),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(
-                onClick = onClearTrail,
-                modifier = Modifier.size(24.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = "Clear Trail",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.width(6.dp))
-
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .horizontalScroll(scrollState),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                studyTrail.forEachIndexed { index, stop ->
-                    val isLast = index == studyTrail.size - 1
-
-                    Surface(
-                        onClick = { onSelectTrailStop(index, stop) },
-                        shape = RoundedCornerShape(12.dp),
-                        color = if (isLast) AntiqueGold.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceVariant,
-                        border = BorderStroke(1.dp, if (isLast) AntiqueGold else MaterialTheme.colorScheme.outline)
-                    ) {
-                        Text(
-                            text = stop.shortLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = if (isLast) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isLast) AntiqueGold else MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
-                    }
-
-                    if (!isLast) {
-                        Icon(
-                            imageVector = Icons.Default.ChevronRight,
-                            contentDescription = "to",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                            modifier = Modifier.size(14.dp)
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun VerseRow(
-    verse: BibleVerse,
-    fontSizeSp: Float,
-    currentTheme: ThemeMode,
-    wordsOfChristEnabled: Boolean,
-    hasCrossReferences: Boolean,
-    isSelected: Boolean,
-    isPulseTarget: Boolean,
-    pulseAlphaValue: Float,
-    isSpokenTarget: Boolean = false,
-    annotation: VerseAnnotation? = null,
-    onClick: () -> Unit
-) {
-    val highlightColor = annotation?.highlightColor
-
-    if (highlightColor != null) {
-        Log.d("CrossThreadsAnnotate", "VerseRow rendering highlighted verse: key='${verse.canonicalKey}', color=${highlightColor.name}")
-    }
-
-    val backgroundColor = when {
-        isPulseTarget -> AntiqueGold.copy(alpha = pulseAlphaValue)
-        isSpokenTarget -> AntiqueGold.copy(alpha = 0.22f)
-        isSelected -> AntiqueGold.copy(alpha = 0.15f)
-        highlightColor != null -> highlightColor.composeColor.copy(alpha = 0.18f)
-        else -> Color.Transparent
-    }
-
-    val borderStroke = when {
-        isPulseTarget -> BorderStroke(1.dp, AntiqueGold.copy(alpha = (pulseAlphaValue * 2f).coerceAtMost(0.7f)))
-        isSpokenTarget -> BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f))
-        isSelected -> BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.4f))
-        highlightColor != null -> BorderStroke(1.dp, highlightColor.composeColor.copy(alpha = 0.55f))
-        else -> null
-    }
-
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
-        color = backgroundColor,
-        border = borderStroke,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.Top
-        ) {
-            val wordsOfChristColor = getWordsOfChristColor(currentTheme)
-
-            val annotatedText = buildAnnotatedString {
-                withStyle(
-                    style = SpanStyle(
-                        color = AntiqueGold,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = UiFontFamily,
-                        fontSize = (fontSizeSp * 0.85f).sp
-                    )
-                ) {
-                    append("${verse.verseNumber}  ")
-                }
-
-                if (wordsOfChristEnabled && verse.text.contains("<wj>")) {
-                    val regex = Regex("""<wj>(.*?)</wj>""")
-                    var lastEnd = 0
-                    for (match in regex.findAll(verse.text)) {
-                        val start = match.range.first
-                        val end = match.range.last + 1
-                        val spokenText = match.groupValues[1]
-
-                        if (start > lastEnd) {
-                            val normalText = verse.text.substring(lastEnd, start)
-                            withStyle(
-                                style = SpanStyle(
-                                    color = MaterialTheme.colorScheme.onBackground,
-                                    fontFamily = ScriptureFontFamily,
-                                    fontSize = fontSizeSp.sp
-                                )
-                            ) {
-                                append(normalText)
-                            }
-                        }
-
-                        withStyle(
-                            style = SpanStyle(
-                                color = wordsOfChristColor,
-                                fontFamily = ScriptureFontFamily,
-                                fontSize = fontSizeSp.sp,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        ) {
-                            append(spokenText)
-                        }
-                        lastEnd = end
-                    }
-
-                    if (lastEnd < verse.text.length) {
-                        val normalText = verse.text.substring(lastEnd)
-                        withStyle(
-                            style = SpanStyle(
-                                color = MaterialTheme.colorScheme.onBackground,
-                                fontFamily = ScriptureFontFamily,
-                                fontSize = fontSizeSp.sp
-                            )
-                        ) {
-                            append(normalText)
-                        }
-                    }
-                } else {
-                    val cleanText = verse.plainText
-                    withStyle(
-                        style = SpanStyle(
-                            color = MaterialTheme.colorScheme.onBackground,
-                            fontFamily = ScriptureFontFamily,
-                            fontSize = fontSizeSp.sp
-                        )
-                    ) {
-                        append(cleanText)
-                    }
-                }
-            }
-
-            Text(
-                text = annotatedText,
-                style = TextStyle(
-                    lineHeight = (fontSizeSp * 1.55f).sp
-                ),
-                modifier = Modifier.weight(1f)
-            )
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                if (!annotation?.noteText.isNullOrEmpty()) {
-                    Box(
-                        modifier = Modifier
-                            .padding(top = 4.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(AntiqueGold.copy(alpha = 0.18f))
-                            .padding(horizontal = 6.dp, vertical = 3.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.EditNote,
-                            contentDescription = "Personal Study Note",
-                            tint = AntiqueGold,
-                            modifier = Modifier.size(13.dp)
-                        )
-                    }
-                }
-
-                if (hasCrossReferences) {
-                    Box(
-                        modifier = Modifier
-                            .padding(top = 4.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(AntiqueGold.copy(alpha = 0.18f))
-                            .padding(horizontal = 6.dp, vertical = 3.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Hub,
-                            contentDescription = "Scripture Thread",
-                            tint = AntiqueGold,
-                            modifier = Modifier.size(13.dp)
-                        )
-                    }
-                }
-            }
-        }
     }
 }

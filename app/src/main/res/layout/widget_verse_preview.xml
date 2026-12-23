@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="14dp"
+    android:background="@drawable/widget_bg_dark">
+
+    <!-- Luminous Vertical Thread Rail -->
+    <ImageView
+        android:layout_width="8dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/widget_thread_rail"
+        android:contentDescription="Thread Rail" />
+
+    <!-- Main Content Container -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Top Header Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="CROSSTHREADS · DAILY THREAD"
+                android:textColor="#CFB53B"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_refresh"
+                android:contentDescription="Cycle Next Verse" />
+        </LinearLayout>
+
+        <!-- Centered Verse Body -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:text="“In the beginning was the Word, and the Word was with God, and the Word was God.”"
+                android:textColor="#E6E8EC"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp"
+                android:ellipsize="end"
+                android:maxLines="4"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="John 1:1 · BSB"
+                android:textColor="#CFB53B"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Tactile Thread Bridge Pill -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/widget_thread_pill_dark"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:text="↔ Genesis 1:1  ·  Explore Threads →"
+            android:textColor="#CFB53B"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</LinearLayout>

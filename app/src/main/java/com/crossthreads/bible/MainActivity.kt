@@ -1,49 +1,50 @@
 package com.crossthreads.bible
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.crossthreads.bible.data.repository.BibleRepository
+import androidx.lifecycle.ViewModelProvider
+import com.crossthreads.bible.di.ProvideAppContainer
+import com.crossthreads.bible.ui.navigation.DeepLinkParser
 import com.crossthreads.bible.ui.navigation.MainScreen
-import com.crossthreads.bible.ui.reader.BibleAudioController
+import com.crossthreads.bible.ui.navigation.MainViewModel
 
 class MainActivity : ComponentActivity() {
 
-    private lateinit var audioController: BibleAudioController
+    private lateinit var mainViewModel: MainViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        BibleRepository.init(applicationContext)
         enableEdgeToEdge()
 
-        @Suppress("DEPRECATION")
-        audioController = (lastCustomNonConfigurationInstance as? BibleAudioController)
-            ?: BibleAudioController(applicationContext)
+        mainViewModel = ViewModelProvider(
+            this,
+            MainViewModel.Factory(application)
+        )[MainViewModel::class.java]
 
-        val extraBookId = intent?.getStringExtra("extra_book_id")
-        val extraChapter = intent?.getIntExtra("extra_chapter", -1)?.takeIf { it > 0 }
-        val extraVerse = intent?.getIntExtra("extra_verse", -1)?.takeIf { it > 0 }
+        val initialDeepLink = if (savedInstanceState == null) {
+            DeepLinkParser.parseIntent(intent)?.also { mainViewModel.applyDeepLink(it) }
+        } else {
+            null
+        }
 
         setContent {
-            MainScreen(
-                audioController = audioController,
-                initialBookId = extraBookId,
-                initialChapter = extraChapter,
-                initialVerse = extraVerse
-            )
+            ProvideAppContainer(mainViewModel.container) {
+                MainScreen(
+                    viewModel = mainViewModel,
+                    startOnReader = initialDeepLink != null
+                )
+            }
         }
     }
 
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun onRetainCustomNonConfigurationInstance(): Any {
-        return audioController
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        if (isFinishing && !isChangingConfigurations) {
-            audioController.shutdown()
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        DeepLinkParser.parseIntent(intent)?.let { deepLink ->
+            mainViewModel.applyDeepLink(deepLink)
         }
     }
 }

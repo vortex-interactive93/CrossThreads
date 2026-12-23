@@ -12,3 +12,4 @@
 -keep class com.crossthreads.bible.data.model.** { *; }
 -keep class com.crossthreads.bible.data.repository.** { *; }
 -keep class com.crossthreads.bible.notifications.** { *; }
+-keep class com.crossthreads.bible.widget.** { *; }

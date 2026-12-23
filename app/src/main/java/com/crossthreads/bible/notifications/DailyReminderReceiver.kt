@@ -26,9 +26,9 @@ class DailyReminderReceiver : BroadcastReceiver() {
 
         val mainIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            putExtra("extra_book_id", todayDay.bookId)
-            putExtra("extra_chapter", todayDay.chapter)
-            todayDay.highlightVerseNumber?.let { putExtra("extra_verse", it) }
+            putExtra("extra_book_id", todayDay.primaryPassage.bookId)
+            putExtra("extra_chapter", todayDay.primaryPassage.chapter)
+            todayDay.primaryPassage.startVerse?.let { putExtra("extra_verse", it) }
             putExtra("extra_open_plan", true)
         }
 
@@ -46,7 +46,7 @@ class DailyReminderReceiver : BroadcastReceiver() {
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(contentTitle)
             .setContentText(contentText)
-            .setStyle(NotificationCompat.BigTextStyle().bigText("$contentText\n${todayDay.focusNote}"))
+            .setStyle(NotificationCompat.BigTextStyle().bigText("$contentText\n${todayDay.bridgeSummary}"))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)

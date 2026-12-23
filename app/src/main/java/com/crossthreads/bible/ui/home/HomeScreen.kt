@@ -1,0 +1,818 @@
+package com.crossthreads.bible.ui.home
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.crossthreads.bible.R
+import com.crossthreads.bible.data.model.BibleVerse
+import com.crossthreads.bible.data.model.Book
+import com.crossthreads.bible.data.model.PerspectiveLens
+import com.crossthreads.bible.data.model.TrailStop
+import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.data.repository.BibleRepository
+import com.crossthreads.bible.data.repository.GuidedPerspectivesRepository
+import com.crossthreads.bible.data.repository.ReaderPreferences
+import com.crossthreads.bible.data.repository.ReadingPlanRepository
+import com.crossthreads.bible.data.repository.StudyNoteRepository
+import com.crossthreads.bible.data.repository.StudyTrailRepository
+import androidx.compose.material.icons.filled.CheckCircle
+import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
+import com.crossthreads.bible.ui.navigation.Screen
+import com.crossthreads.bible.ui.theme.AntiqueGold
+import com.crossthreads.bible.ui.theme.ScriptureFontFamily
+import com.crossthreads.bible.ui.theme.ThemeMode
+import com.crossthreads.bible.ui.theme.UiFontFamily
+import java.util.Calendar
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen(
+    onNavigateToReader: (String, Int, Int?) -> Unit,
+    onNavigateToThread: (String, Int, Int) -> Unit,
+    onNavigateToTab: (Screen) -> Unit,
+    onOpenWidgetConfig: () -> Unit = {},
+    studyTrail: List<TrailStop> = emptyList(),
+    onSelectTrailStop: (Int, TrailStop) -> Unit = { _, _ -> },
+    onSaveTrail: (List<TrailStop>) -> Unit = {}
+) {
+    val context = LocalContext.current
+    val appContainer = rememberAppContainer()
+    val readerPrefs = appContainer.readerPreferences
+    val planRepo = appContainer.readingPlanRepository
+    val studyNoteRepo = appContainer.studyNoteRepository
+    val studyTrailRepo = appContainer.studyTrailRepository
+    var trailSaveTrigger by remember { mutableIntStateOf(0) }
+
+    val lastBookId = readerPrefs.lastBookId
+    val lastChapter = readerPrefs.lastChapter
+
+    var lastBookName by remember { mutableStateOf(lastBookId) }
+    var previewVerse by remember { mutableStateOf<BibleVerse?>(null) }
+
+    // Today's Spotlight Note Calculation
+    val allNotes = remember { studyNoteRepo.allStudyNotes.values.toList().distinctBy { it.canonicalKey } }
+    val spotlightNote = remember(allNotes) {
+        if (allNotes.isNotEmpty()) {
+            val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
+            allNotes[dayOfYear % allNotes.size]
+        } else null
+    }
+
+    // Active Plan Calculation & Sync
+    var activePlan by remember { mutableStateOf(planRepo.getActivePlan()) }
+    var completedDays by remember { mutableStateOf(planRepo.getCompletedDayNumbers(activePlan.id)) }
+    var todayDay by remember { mutableStateOf(planRepo.getActivePlanDay() ?: activePlan.days.first()) }
+
+    fun refreshActivePlanState() {
+        val currentPlan = planRepo.getActivePlan()
+        activePlan = currentPlan
+        completedDays = planRepo.getCompletedDayNumbers(currentPlan.id)
+        todayDay = planRepo.getActivePlanDay() ?: currentPlan.days.firstOrNull() ?: currentPlan.days.first()
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                refreshActivePlanState()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    LaunchedEffect(lastBookId, lastChapter) {
+        val books = BibleRepository.getBooks()
+        val foundBook = books.firstOrNull { it.id.equals(lastBookId, ignoreCase = true) }
+        lastBookName = foundBook?.name ?: lastBookId
+
+        val verses = BibleRepository.getVerses(lastBookId, lastChapter)
+        previewVerse = verses.firstOrNull()
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Hub,
+                            contentDescription = "CrossThreads Logo",
+                            tint = AntiqueGold,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Column {
+                            Text(
+                                text = "CrossThreads",
+                                style = MaterialTheme.typography.titleLarge.copy(fontFamily = ScriptureFontFamily),
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "Scripture Intersections & Study",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 10.sp,
+                                color = AntiqueGold
+                            )
+                        }
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                )
+            )
+        },
+        containerColor = MaterialTheme.colorScheme.background
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp)
+                .verticalScroll(rememberScrollState())
+                .scriptoriumScrollStabilizer(),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            // Hero Card ("Continue Your Study")
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f)),
+                tonalElevation = 6.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(240.dp)
+            ) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    // Scriptorium WebP Artwork Background
+                    Image(
+                        painter = painterResource(R.drawable.home_hero_scriptorium),
+                        contentDescription = "Scriptorium Hero Artwork",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+
+                    // Theme-Aware Gradient Scrim
+                    val scrimBrush = when (readerPrefs.themeMode) {
+                        ThemeMode.LIGHT -> Brush.verticalGradient(
+                            colors = listOf(Color(0xB3FBF7F0), Color(0xF2FBF7F0))
+                        )
+                        ThemeMode.SEPIA -> Brush.verticalGradient(
+                            colors = listOf(Color(0xC0F4E8D4), Color(0xF5F4E8D4))
+                        )
+                        else -> Brush.verticalGradient(
+                            colors = listOf(Color(0xCC0C0D12), Color(0xF5121418))
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(scrimBrush)
+                    )
+
+                    // Hero Card Content
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(18.dp),
+                        verticalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = AntiqueGold.copy(alpha = 0.22f),
+                                border = BorderStroke(1.dp, AntiqueGold)
+                            ) {
+                                Text(
+                                    text = "CONTINUE STUDY",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AntiqueGold,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+
+                            if (studyTrail.isNotEmpty()) {
+                                Text(
+                                    text = "🔗 ${studyTrail.size} Trail Stops",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AntiqueGold,
+                                    fontSize = 11.sp
+                                )
+                            }
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = "$lastBookName $lastChapter",
+                                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = UiFontFamily),
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+
+                            if (previewVerse != null) {
+                                Text(
+                                    text = "“${previewVerse!!.plainText}”",
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontFamily = ScriptureFontFamily),
+                                    fontStyle = FontStyle.Italic,
+                                    maxLines = 2,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Button(
+                                onClick = { onNavigateToReader(lastBookId, lastChapter, null) },
+                                shape = RoundedCornerShape(12.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                                    contentDescription = "Read",
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Continue Reading", fontWeight = FontWeight.Bold)
+                            }
+
+                            if (studyTrail.isNotEmpty()) {
+                                OutlinedButton(
+                                    onClick = {
+                                        val lastStop = studyTrail.lastOrNull()
+                                        if (lastStop != null) {
+                                            onNavigateToThread(lastStop.bookId, lastStop.chapter, lastStop.verseNumber)
+                                        }
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    border = BorderStroke(1.dp, AntiqueGold)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Explore,
+                                        contentDescription = "Trail",
+                                        tint = AntiqueGold,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("Trail", color = AntiqueGold, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Quick Utility Strip (4 Action Tiles)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                QuickTile(
+                    title = "Search",
+                    icon = Icons.Default.Hub,
+                    onClick = { onNavigateToTab(Screen.Search) },
+                    modifier = Modifier.weight(1f)
+                )
+
+                QuickTile(
+                    title = "Saved Hub",
+                    icon = Icons.Default.Bookmark,
+                    onClick = { onNavigateToTab(Screen.Bookmarks) },
+                    modifier = Modifier.weight(1f)
+                )
+
+                QuickTile(
+                    title = "Trivia",
+                    icon = Icons.Default.Psychology,
+                    onClick = { onNavigateToTab(Screen.Plans) },
+                    modifier = Modifier.weight(1f)
+                )
+
+                QuickTile(
+                    title = "Widget",
+                    icon = Icons.Default.Tune,
+                    onClick = onOpenWidgetConfig,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            // "What's on Your Heart?" Guided Perspectives Row
+            val guidedRepo = remember { GuidedPerspectivesRepository(context) }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Explore,
+                            contentDescription = "Guided Lenses",
+                            tint = AntiqueGold,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = "WHAT'S ON YOUR HEART?",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = AntiqueGold,
+                            letterSpacing = 1.sp
+                        )
+                    }
+                }
+
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    items(PerspectiveLens.entries.toTypedArray(), key = { it.id }) { lens ->
+                        Surface(
+                            onClick = {
+                                val note = guidedRepo.getTopNoteForLens(lens)
+                                if (note != null) {
+                                    val parts = note.canonicalKey.replace(".", " ").split(Regex("""[\s:]+"""))
+                                    if (parts.size >= 3) {
+                                        val bId = parts[0]
+                                        val ch = parts[1].toIntOrNull() ?: 1
+                                        val v = parts[2].toIntOrNull() ?: 1
+                                        onNavigateToThread(bId, ch, v)
+                                    }
+                                }
+                            },
+                            shape = RoundedCornerShape(18.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                            tonalElevation = 2.dp,
+                            modifier = Modifier.width(180.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .padding(horizontal = 14.dp, vertical = 15.dp)
+                                    .fillMaxWidth(),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Image(
+                                        painter = painterResource(lens.drawableRes),
+                                        contentDescription = lens.title,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier
+                                            .size(44.dp)
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .border(1.dp, AntiqueGold.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+                                    )
+                                    Text(
+                                        text = lens.title,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 2,
+                                        fontSize = 12.5.sp,
+                                        lineHeight = 16.sp
+                                    )
+                                }
+
+                                Text(
+                                    text = lens.description,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontSize = 10.5.sp,
+                                    lineHeight = 14.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Active Session Study Trail Strip (if trail exists)
+            if (studyTrail.isNotEmpty()) {
+                val isTrailSaved = remember(studyTrail, trailSaveTrigger) {
+                    studyTrailRepo.isTrailSaved(studyTrail)
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Explore,
+                                    contentDescription = "Trail",
+                                    tint = AntiqueGold,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = "ACTIVE SESSION TRAIL (${studyTrail.size} STOPS)",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AntiqueGold,
+                                    letterSpacing = 1.sp
+                                )
+                            }
+
+                            TextButton(
+                                onClick = {
+                                    onSaveTrail(studyTrail)
+                                    trailSaveTrigger++
+                                },
+                                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
+                            ) {
+                                Icon(
+                                    imageVector = if (isTrailSaved) Icons.Default.CheckCircle else Icons.Default.Bookmark,
+                                    contentDescription = if (isTrailSaved) "Saved" else "Save Trail",
+                                    tint = AntiqueGold,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = if (isTrailSaved) "Saved ✓" else "Save Trail",
+                                    color = AntiqueGold,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            itemsIndexed(studyTrail) { idx, stop ->
+                                val isLast = idx == studyTrail.size - 1
+                                Surface(
+                                    onClick = { onSelectTrailStop(idx, stop) },
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = if (isLast) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
+                                    border = BorderStroke(1.dp, if (isLast) AntiqueGold else Color.Transparent)
+                                ) {
+                                    Text(
+                                        text = stop.shortLabel,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = if (isLast) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (isLast) AntiqueGold else MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    )
+                                }
+
+                                if (!isLast) {
+                                    Icon(
+                                        imageVector = Icons.Default.ChevronRight,
+                                        contentDescription = "to",
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                                        modifier = Modifier.size(12.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Today's Study Spotlight Card
+            if (spotlightNote != null) {
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f)),
+                    tonalElevation = 2.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Lightbulb,
+                                    contentDescription = "Spotlight",
+                                    tint = AntiqueGold,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = "TODAY'S STUDY SPOTLIGHT",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AntiqueGold,
+                                    letterSpacing = 1.sp
+                                )
+                            }
+
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = AntiqueGold.copy(alpha = 0.18f)
+                            ) {
+                                Text(
+                                    text = spotlightNote.referenceLabel,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AntiqueGold,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
+
+                        // Meaning & Context
+                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                text = "MEANING & CONTEXT",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = AntiqueGold,
+                                fontSize = 9.sp,
+                                letterSpacing = 1.sp
+                            )
+                            Text(
+                                text = spotlightNote.contextNote,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = ScriptureFontFamily),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 3
+                            )
+                        }
+
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+
+                        // Life Application
+                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                text = "LIFE APPLICATION",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = AntiqueGold,
+                                fontSize = 9.sp,
+                                letterSpacing = 1.sp
+                            )
+                            Text(
+                                text = spotlightNote.applicationNote,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = ScriptureFontFamily),
+                                fontStyle = FontStyle.Italic,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 3
+                            )
+                        }
+
+                        // Action Buttons
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            TextButton(onClick = {
+                                val parts = spotlightNote.canonicalKey.replace(".", " ").split(Regex("""[\s:]+"""))
+                                if (parts.size >= 3) {
+                                    val bId = parts[0]
+                                    val ch = parts[1].toIntOrNull() ?: 1
+                                    val v = parts[2].toIntOrNull() ?: 1
+                                    onNavigateToThread(bId, ch, v)
+                                }
+                            }) {
+                                Icon(
+                                    imageVector = Icons.Default.Hub,
+                                    contentDescription = "Explore Threads",
+                                    tint = AntiqueGold,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text("Explore Threads", color = AntiqueGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            }
+
+                            TextButton(onClick = {
+                                val parts = spotlightNote.canonicalKey.replace(".", " ").split(Regex("""[\s:]+"""))
+                                if (parts.size >= 3) {
+                                    val bId = parts[0]
+                                    val ch = parts[1].toIntOrNull() ?: 1
+                                    val v = parts[2].toIntOrNull() ?: 1
+                                    onNavigateToReader(bId, ch, v)
+                                }
+                            }) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                                    contentDescription = "Read Passage",
+                                    tint = AntiqueGold,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text("Read Passage", color = AntiqueGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Active Reading Plan Card
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Schedule,
+                                contentDescription = "Plan",
+                                tint = AntiqueGold,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = "ACTIVE READING PLAN",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = AntiqueGold,
+                                letterSpacing = 1.sp
+                            )
+                        }
+
+                        Text(
+                            text = "Day ${todayDay.dayNumber} of ${activePlan.totalDays}",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    Text(
+                        text = activePlan.title,
+                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = ScriptureFontFamily),
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                    Text(
+                        text = "Day ${todayDay.dayNumber}: ${todayDay.title} (${todayDay.primaryPassage.passageRef})",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "${completedDays.size} / ${activePlan.totalDays} Days",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = AntiqueGold
+                        )
+
+                        Button(
+                            onClick = {
+                                planRepo.setSessionDayNumber(activePlan.id, todayDay.dayNumber)
+                                val p = todayDay.primaryPassage
+                                onNavigateToReader(p.bookId, p.chapter, p.startVerse)
+                            },
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold)
+                        ) {
+                            Text("Resume Day ${todayDay.dayNumber}", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun QuickTile(
+    title: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        tonalElevation = 2.dp,
+        modifier = modifier.height(72.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = title,
+                tint = AntiqueGold,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelSmall,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
+}

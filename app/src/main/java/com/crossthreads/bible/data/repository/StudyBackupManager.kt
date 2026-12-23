@@ -3,6 +3,10 @@ package com.crossthreads.bible.data.repository
 import android.content.Context
 import android.net.Uri
 import com.crossthreads.bible.data.model.HighlightColor
+import com.crossthreads.bible.data.model.JournalEntry
+import com.crossthreads.bible.data.model.JournalType
+import com.crossthreads.bible.data.model.SavedStudyTrail
+import com.crossthreads.bible.data.model.TrailStop
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -18,7 +22,9 @@ data class BackupSummary(
     val bookmarkCount: Int,
     val annotationCount: Int,
     val planDayCount: Int,
-    val audioPrefCount: Int
+    val audioPrefCount: Int,
+    val journalEntryCount: Int = 0,
+    val studyTrailCount: Int = 0
 )
 
 object StudyBackupManager {
@@ -78,6 +84,24 @@ object StudyBackupManager {
                 put("completedDays", completedDaysObj)
             }
 
+            // Extended Reading Plans ("readingPlans")
+            val readingPlansObj = JSONObject().apply {
+                put("activePlanId", planRepo.activePlanId)
+                val progressArray = JSONArray()
+                planRepo.getAllProgressRecords().forEach { rec ->
+                    val recObj = JSONObject().apply {
+                        put("planId", rec.planId)
+                        put("currentDay", rec.currentDay)
+                        val daysArr = JSONArray()
+                        rec.completedDays.sorted().forEach { daysArr.put(it) }
+                        put("completedDays", daysArr)
+                        put("lastUpdatedEpochMs", rec.lastUpdatedEpochMs)
+                    }
+                    progressArray.put(recObj)
+                }
+                put("progressByPlan", progressArray)
+            }
+
             // Audio Prefs
             val audioObj = JSONObject().apply {
                 put("selectedVoiceName", audioPrefs.getString("selected_voice_name", ""))
@@ -91,6 +115,54 @@ object StudyBackupManager {
                 put("favoriteVoices", favArr)
             }
 
+            // Export Journal Entries ("journalEntries")
+            val journalRepo = JournalRepository(context)
+            val journalEntries = journalRepo.getAllEntries()
+            val journalArray = JSONArray()
+            journalEntries.forEach { entry ->
+                val obj = JSONObject().apply {
+                    put("id", entry.id)
+                    put("entryType", entry.entryType.name)
+                    put("title", entry.title)
+                    put("body", entry.body)
+                    if (entry.canonicalKey != null) put("canonicalKey", entry.canonicalKey)
+                    if (entry.bookId != null) put("bookId", entry.bookId)
+                    if (entry.chapter != null) put("chapter", entry.chapter)
+                    if (entry.verseNumber != null) put("verseNumber", entry.verseNumber)
+                    if (entry.referenceLabel != null) put("referenceLabel", entry.referenceLabel)
+                    put("isAnswered", entry.isAnswered)
+                    put("createdAtEpochMs", entry.createdAtEpochMs)
+                    put("updatedAtEpochMs", entry.updatedAtEpochMs)
+                }
+                journalArray.put(obj)
+            }
+
+            // Export Saved Study Trails ("studyTrails")
+            val studyTrailRepo = StudyTrailRepository(context)
+            val savedTrails = studyTrailRepo.getAllTrails()
+            val trailsArray = JSONArray()
+            savedTrails.forEach { trail ->
+                val obj = JSONObject().apply {
+                    put("id", trail.id)
+                    put("title", trail.title)
+                    put("createdAtEpochMs", trail.createdAtEpochMs)
+                    put("noteSummary", trail.noteSummary)
+
+                    val stopsArray = JSONArray()
+                    trail.stops.forEach { stop ->
+                        val sObj = JSONObject().apply {
+                            put("bookId", stop.bookId)
+                            put("bookName", stop.bookName)
+                            put("chapter", stop.chapter)
+                            put("verseNumber", stop.verseNumber)
+                        }
+                        stopsArray.put(sObj)
+                    }
+                    put("stops", stopsArray)
+                }
+                trailsArray.put(obj)
+            }
+
             val root = JSONObject().apply {
                 put("version", 1)
                 put("app", "CrossThreads")
@@ -98,7 +170,10 @@ object StudyBackupManager {
                 put("bookmarks", bookmarksArray)
                 put("annotations", annotationsArray)
                 put("plans", plansObj)
+                put("readingPlans", readingPlansObj)
                 put("audioPrefs", audioObj)
+                put("journalEntries", journalArray)
+                put("studyTrails", trailsArray)
             }
 
             context.contentResolver.openOutputStream(uri)?.use { os ->
@@ -111,7 +186,9 @@ object StudyBackupManager {
                 bookmarkCount = bookmarkKeys.size,
                 annotationCount = annotationCount,
                 planDayCount = plansObj.optJSONObject("completedDays")?.length() ?: 0,
-                audioPrefCount = if (audioObj.length() > 0) 1 else 0
+                audioPrefCount = if (audioObj.length() > 0) 1 else 0,
+                journalEntryCount = journalEntries.size,
+                studyTrailCount = savedTrails.size
             )
 
             Result.success(summary)
@@ -174,32 +251,158 @@ object StudyBackupManager {
                 }
             }
 
-            // Restore Reading Plans
-            val plansObj = root.optJSONObject("plans")
+            // Restore Reading Plans (Supports both extended "readingPlans" and legacy "plans")
+            val readingPlansObj = root.optJSONObject("readingPlans")
             var restoredPlanDays = 0
-            if (plansObj != null) {
+
+            if (readingPlansObj != null) {
                 val planRepo = ReadingPlanRepository(context)
-                val activeId = plansObj.optString("activePlanId")
+                val activeId = readingPlansObj.optString("activePlanId")
                 if (activeId.isNotEmpty()) {
                     planRepo.activePlanId = activeId
                 }
 
-                val completedDaysObj = plansObj.optJSONObject("completedDays")
-                if (completedDaysObj != null) {
-                    val keys = completedDaysObj.keys()
-                    while (keys.hasNext()) {
-                        val pId = keys.next()
-                        val arr = completedDaysObj.optJSONArray(pId)
-                        if (arr != null) {
-                            for (i in 0 until arr.length()) {
-                                val dayNum = arr.optInt(i)
-                                if (dayNum > 0) {
-                                    planRepo.markDayCompleted(pId, dayNum, true)
-                                    restoredPlanDays++
+                val progressArray = readingPlansObj.optJSONArray("progressByPlan")
+                if (progressArray != null) {
+                    for (i in 0 until progressArray.length()) {
+                        val recObj = progressArray.optJSONObject(i) ?: continue
+                        val planId = recObj.optString("planId")
+                        if (planId.isNotEmpty()) {
+                            val currentDay = recObj.optInt("currentDay", 1)
+                            val lastUpdated = recObj.optLong("lastUpdatedEpochMs", System.currentTimeMillis())
+                            val completedArr = recObj.optJSONArray("completedDays")
+                            val completedList = mutableListOf<Int>()
+                            if (completedArr != null) {
+                                for (j in 0 until completedArr.length()) {
+                                    val dNum = completedArr.optInt(j)
+                                    if (dNum > 0) {
+                                        completedList.add(dNum)
+                                        restoredPlanDays++
+                                    }
+                                }
+                            }
+                            planRepo.restoreProgressRecord(
+                                com.crossthreads.bible.data.model.ReadingPlanProgressRecord(
+                                    planId = planId,
+                                    currentDay = currentDay,
+                                    completedDays = completedList,
+                                    lastUpdatedEpochMs = lastUpdated
+                                )
+                            )
+                        }
+                    }
+                }
+            } else {
+                // Fallback for older backup files
+                val plansObj = root.optJSONObject("plans")
+                if (plansObj != null) {
+                    val planRepo = ReadingPlanRepository(context)
+                    val activeId = plansObj.optString("activePlanId")
+                    if (activeId.isNotEmpty()) {
+                        planRepo.activePlanId = activeId
+                    }
+
+                    val completedDaysObj = plansObj.optJSONObject("completedDays")
+                    if (completedDaysObj != null) {
+                        val keys = completedDaysObj.keys()
+                        while (keys.hasNext()) {
+                            val pId = keys.next()
+                            val arr = completedDaysObj.optJSONArray(pId)
+                            if (arr != null) {
+                                for (i in 0 until arr.length()) {
+                                    val dayNum = arr.optInt(i)
+                                    if (dayNum > 0) {
+                                        planRepo.markDayCompleted(pId, dayNum, true)
+                                        restoredPlanDays++
+                                    }
                                 }
                             }
                         }
                     }
+                }
+            }
+
+            // Restore Journal Entries if present ("journalEntries")
+            val journalArray = root.optJSONArray("journalEntries")
+            var restoredJournalEntries = 0
+            if (journalArray != null) {
+                val journalRepo = JournalRepository(context)
+                val restoredJournal = mutableListOf<JournalEntry>()
+                for (i in 0 until journalArray.length()) {
+                    val obj = journalArray.optJSONObject(i) ?: continue
+                    val id = obj.optString("id")
+                    if (id.isNotEmpty()) {
+                        val typeStr = obj.optString("entryType", JournalType.REFLECTION.name)
+                        val type = try { JournalType.valueOf(typeStr) } catch (_: Exception) { JournalType.REFLECTION }
+
+                        restoredJournal.add(
+                            JournalEntry(
+                                id = id,
+                                entryType = type,
+                                title = obj.optString("title", ""),
+                                body = obj.optString("body", ""),
+                                canonicalKey = if (obj.has("canonicalKey") && !obj.isNull("canonicalKey")) obj.getString("canonicalKey") else null,
+                                bookId = if (obj.has("bookId") && !obj.isNull("bookId")) obj.getString("bookId") else null,
+                                chapter = if (obj.has("chapter") && !obj.isNull("chapter")) obj.getInt("chapter") else null,
+                                verseNumber = if (obj.has("verseNumber") && !obj.isNull("verseNumber")) obj.getInt("verseNumber") else null,
+                                referenceLabel = if (obj.has("referenceLabel") && !obj.isNull("referenceLabel")) obj.getString("referenceLabel") else null,
+                                isAnswered = obj.optBoolean("isAnswered", false),
+                                createdAtEpochMs = obj.optLong("createdAtEpochMs", System.currentTimeMillis()),
+                                updatedAtEpochMs = obj.optLong("updatedAtEpochMs", System.currentTimeMillis())
+                            )
+                        )
+                        restoredJournalEntries++
+                    }
+                }
+                if (restoredJournal.isNotEmpty()) {
+                    journalRepo.saveList(restoredJournal)
+                }
+            }
+
+            // Restore Study Trails if present ("studyTrails")
+            val trailsArray = root.optJSONArray("studyTrails")
+            var restoredTrailsCount = 0
+            if (trailsArray != null) {
+                val studyTrailRepo = StudyTrailRepository(context)
+                val restoredTrails = mutableListOf<SavedStudyTrail>()
+                for (i in 0 until trailsArray.length()) {
+                    val obj = trailsArray.optJSONObject(i) ?: continue
+                    val id = obj.optString("id")
+                    if (id.isNotEmpty()) {
+                        val title = obj.optString("title", "")
+                        val createdAtEpochMs = obj.optLong("createdAtEpochMs", System.currentTimeMillis())
+                        val noteSummary = obj.optString("noteSummary", "")
+
+                        val stopsList = mutableListOf<TrailStop>()
+                        val stopsArr = obj.optJSONArray("stops")
+                        if (stopsArr != null) {
+                            for (j in 0 until stopsArr.length()) {
+                                val sObj = stopsArr.optJSONObject(j) ?: continue
+                                stopsList.add(
+                                    TrailStop(
+                                        bookId = sObj.getString("bookId"),
+                                        bookName = sObj.optString("bookName", sObj.getString("bookId")),
+                                        chapter = sObj.getInt("chapter"),
+                                        verseNumber = sObj.getInt("verseNumber")
+                                    )
+                                )
+                            }
+                        }
+
+                        restoredTrails.add(
+                            SavedStudyTrail(
+                                id = id,
+                                title = title,
+                                createdAtEpochMs = createdAtEpochMs,
+                                stops = stopsList,
+                                noteSummary = noteSummary
+                            )
+                        )
+                        restoredTrailsCount++
+                    }
+                }
+                if (restoredTrails.isNotEmpty()) {
+                    studyTrailRepo.saveList(restoredTrails)
                 }
             }
 
@@ -232,7 +435,9 @@ object StudyBackupManager {
                 bookmarkCount = restoredBookmarks,
                 annotationCount = restoredAnnotations,
                 planDayCount = restoredPlanDays,
-                audioPrefCount = if (audioObj != null) 1 else 0
+                audioPrefCount = if (audioObj != null) 1 else 0,
+                journalEntryCount = restoredJournalEntries,
+                studyTrailCount = restoredTrailsCount
             )
 
             Result.success(summary)

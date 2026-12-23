@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">CrossThreads</string>
+    <string name="widget_description">Verse &amp; Thread of the Day (4×2)</string>
+    <string name="widget_continue_description">Continue Reading &amp; Study (2×2)</string>
 </resources>

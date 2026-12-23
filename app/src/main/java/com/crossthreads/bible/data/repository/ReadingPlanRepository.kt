@@ -2,162 +2,273 @@ package com.crossthreads.bible.data.repository
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.crossthreads.bible.R
+import com.crossthreads.bible.data.model.ActivePlanProgress
+import com.crossthreads.bible.data.model.PlanCategory
+import com.crossthreads.bible.data.model.PlanDay
+import com.crossthreads.bible.data.model.PlanPassage
 import com.crossthreads.bible.data.model.ReadingPlan
-import com.crossthreads.bible.data.model.ReadingPlanDay
+import org.json.JSONArray
+import org.json.JSONObject
 
-class ReadingPlanRepository(context: Context) {
+class ReadingPlanRepository(private val context: Context) {
 
     private val prefs: SharedPreferences =
         context.getSharedPreferences("crossthreads_plans_prefs", Context.MODE_PRIVATE)
 
     companion object {
-        const val PLAN_JOHN_21 = "john_21"
-        const val PLAN_THREADS_30 = "scripture_threads_30"
-        const val PLAN_PSALMS_PROVERBS_14 = "psalms_proverbs_14"
-        const val PLAN_NT_30 = "nt_foundations_30"
+        const val DEFAULT_PLAN_ID = "scarlet_thread"
+        private const val KEY_ACTIVE_PLAN_ID = "active_plan_id"
     }
 
-    val allPlans: List<ReadingPlan> = listOf(
-        ReadingPlan(
-            id = PLAN_JOHN_21,
-            title = "Gospel of John in 21 Days",
-            description = "Walk through the 21 chapters of John to witness the divine word, signs, and resurrection of Jesus.",
-            totalDays = 21,
-            category = "Gospel & Life of Christ",
-            days = listOf(
-                ReadingPlanDay(1, "The Eternal Word", "JHN", 1, "The Word was with God and became flesh to reveal divine glory.", 1),
-                ReadingPlanDay(2, "Water to Wine", "JHN", 2, "Jesus manifests His glory at Cana, pointing to the new covenant joy.", 11),
-                ReadingPlanDay(3, "Born Again & God's Love", "JHN", 3, "God so loved the world that He gave His Son for eternal life.", 16),
-                ReadingPlanDay(4, "Living Water", "JHN", 4, "Jesus offers living water at the well that springs up into everlasting life.", 14),
-                ReadingPlanDay(5, "Authority of the Son", "JHN", 5, "Whoever hears My word and believes has passed from death to life.", 24),
-                ReadingPlanDay(6, "The Bread of Life", "JHN", 6, "I am the bread of life; whoever comes to Me shall not hunger.", 35),
-                ReadingPlanDay(7, "Rivers of Living Water", "JHN", 7, "Out of his heart will flow rivers of living water through the Spirit.", 37),
-                ReadingPlanDay(8, "Light of the World", "JHN", 8, "Whoever follows Me will not walk in darkness but have the light of life.", 12),
-                ReadingPlanDay(9, "Healing the Blind", "JHN", 9, "One thing I know: I was blind, but now I see.", 25),
-                ReadingPlanDay(10, "The Good Shepherd", "JHN", 10, "The good shepherd lays down His life for the sheep.", 11),
-                ReadingPlanDay(11, "Resurrection & Life", "JHN", 11, "I am the resurrection and the life; whoever believes shall live.", 25),
-                ReadingPlanDay(12, "Triumphant Entry", "JHN", 12, "If anyone serves Me, he must follow Me; where I am, My servant will be.", 26),
-                ReadingPlanDay(13, "Washing Feet & New Command", "JHN", 13, "Love one another as I have loved you.", 34),
-                ReadingPlanDay(14, "Way, Truth, & Life", "JHN", 14, "No one comes to the Father except through Me.", 6),
-                ReadingPlanDay(15, "The True Vine", "JHN", 15, "Abide in Me, and I in you; apart from Me you can do nothing.", 5),
-                ReadingPlanDay(16, "Promise of the Spirit", "JHN", 16, "In the world you will have tribulation, but take heart; I have overcome the world.", 33),
-                ReadingPlanDay(17, "High Priestly Prayer", "JHN", 17, "This is eternal life, that they know You the only true God.", 3),
-                ReadingPlanDay(18, "Arrest & Trial", "JHN", 18, "For this purpose I was born and came into the world: to bear witness to the truth.", 37),
-                ReadingPlanDay(19, "Crucifixion", "JHN", 19, "When Jesus had received the sour wine, He said: It is finished.", 30),
-                ReadingPlanDay(20, "Empty Tomb", "JHN", 20, "Blessed are those who have not seen and yet have believed.", 29),
-                ReadingPlanDay(21, "Restoration of Peter", "JHN", 21, "Feed My sheep. Follow Me.", 15)
-            )
-        ),
-        ReadingPlan(
-            id = PLAN_THREADS_30,
-            title = "30-Day Scripture Threads",
-            description = "Trace 30 key chapters connecting Old Testament promises to New Testament fulfillment.",
-            totalDays = 30,
-            category = "Cross-References & Covenant",
-            days = listOf(
-                ReadingPlanDay(1, "Creation & Beginning", "GEN", 1, "God creates the heavens and earth by His word.", 1),
-                ReadingPlanDay(2, "The Fall & Redemption Seed", "GEN", 3, "The first promise of the offspring who crushes the serpent.", 15),
-                ReadingPlanDay(3, "The Call of Abraham", "GEN", 12, "All nations of the earth will be blessed through Abraham's seed.", 3),
-                ReadingPlanDay(4, "Sacrifice on Moriah", "GEN", 22, "God will provide Himself the lamb for a burnt offering.", 8),
-                ReadingPlanDay(5, "The Passover Lamb", "EXO", 12, "When I see the blood, I will pass over you.", 13),
-                ReadingPlanDay(6, "The Ten Commandments", "EXO", 20, "I am the Lord your God who brought you out of bondage.", 2),
-                ReadingPlanDay(7, "The Suffering Messiah Psalm", "PSA", 22, "My God, my God, why have you forsaken me?", 1),
-                ReadingPlanDay(8, "The Lord is My Shepherd", "PSA", 23, "The Lord is my shepherd; I shall not want.", 1),
-                ReadingPlanDay(9, "Priest in Melchizedek", "PSA", 110, "You are a priest forever after the order of Melchizedek.", 4),
-                ReadingPlanDay(10, "Trusting with All Your Heart", "PRO", 3, "Trust in the Lord with all your heart and lean not on your own understanding.", 5),
-                ReadingPlanDay(11, "Immanuel Promise", "ISA", 7, "Behold, the virgin shall conceive and bear a son, Immanuel.", 14),
-                ReadingPlanDay(12, "Prince of Peace", "ISA", 9, "Unto us a child is born, unto us a son is given.", 6),
-                ReadingPlanDay(13, "The Suffering Servant", "ISA", 53, "He was wounded for our transgressions, crushed for our iniquities.", 5),
-                ReadingPlanDay(14, "New Covenant Promise", "JER", 31, "I will put my law within them and write it on their hearts.", 31),
-                ReadingPlanDay(15, "Birth of Jesus", "MAT", 1, "You shall call His name Jesus, for He will save His people from their sins.", 21),
-                ReadingPlanDay(16, "Beatitudes & Light", "MAT", 5, "Blessed are the poor in spirit, for theirs is the kingdom of heaven.", 3),
-                ReadingPlanDay(17, "Word Made Flesh", "JHN", 1, "The Word became flesh and dwelt among us.", 14),
-                ReadingPlanDay(18, "God So Loved", "JHN", 3, "Whoever believes in Him should not perish but have eternal life.", 16),
-                ReadingPlanDay(19, "Pentecost Spirit", "ACT", 2, "Repent and be baptized in the name of Jesus Christ.", 38),
-                ReadingPlanDay(20, "Justification by Faith", "ROM", 3, "For all have sinned and fall short of the glory of God.", 23),
-                ReadingPlanDay(21, "Peace Through Grace", "ROM", 5, "God shows His love for us in that while we were still sinners, Christ died for us.", 8),
-                ReadingPlanDay(22, "More Than Conquerors", "ROM", 8, "All things work together for good for those who love God.", 28),
-                ReadingPlanDay(23, "Excellence of Love", "1CO", 13, "So now faith, hope, and love abide, these three; but the greatest of these is love.", 13),
-                ReadingPlanDay(24, "New Creation", "2CO", 5, "If anyone is in Christ, he is a new creation.", 17),
-                ReadingPlanDay(25, "Saved by Grace", "EPH", 2, "By grace you have been saved through faith; it is the gift of God.", 8),
-                ReadingPlanDay(26, "Mind of Christ", "PHP", 2, "Have this mind among yourselves, which is in Christ Jesus.", 5),
-                ReadingPlanDay(27, "Supremacy of Christ", "COL", 1, "He is the image of the invisible God, the firstborn of all creation.", 15),
-                ReadingPlanDay(28, "Hall of Faith", "HEB", 11, "Faith is the assurance of things hoped for, the conviction of things not seen.", 1),
-                ReadingPlanDay(29, "God Is Love", "1JH", 4, "We love because He first loved us.", 19),
-                ReadingPlanDay(30, "New Heaven & New Earth", "REV", 21, "He will wipe away every tear from their eyes, and death shall be no more.", 4)
-            )
-        ),
-        ReadingPlan(
-            id = PLAN_PSALMS_PROVERBS_14,
-            title = "Psalms & Proverbs Daily Rhythm (14 Days)",
-            description = "A 14-day rhythm alternating core Psalms for prayer and Proverbs for wisdom.",
-            totalDays = 14,
-            category = "Wisdom & Devotional",
-            days = listOf(
-                ReadingPlanDay(1, "Planted by the Water", "PSA", 1, "He is like a tree planted by streams of water that yields fruit in its season.", 3),
-                ReadingPlanDay(2, "Beginning of Wisdom", "PRO", 1, "The fear of the Lord is the beginning of knowledge.", 7),
-                ReadingPlanDay(3, "Glory of God in Heavens", "PSA", 19, "The heavens declare the glory of God, and the sky proclaims His handiwork.", 1),
-                ReadingPlanDay(4, "Trust with All Heart", "PRO", 3, "Acknowledge Him in all your ways, and He will make straight your paths.", 5),
-                ReadingPlanDay(5, "Light & Salvation", "PSA", 27, "The Lord is my light and my salvation; whom shall I fear?", 1),
-                ReadingPlanDay(6, "Guard Your Heart", "PRO", 4, "Keep your heart with all vigilance, for from it flow the springs of life.", 23),
-                ReadingPlanDay(7, "Refuge & Strength", "PSA", 46, "Be still, and know that I am God.", 10),
-                ReadingPlanDay(8, "Soft Answer", "PRO", 15, "A soft answer turns away wrath, but a harsh word stirs up anger.", 1),
-                ReadingPlanDay(9, "Abiding Under the Shadow", "PSA", 91, "He who dwells in the shelter of the Most High will abide in the shadow of the Almighty.", 1),
-                ReadingPlanDay(10, "Commit Your Works", "PRO", 16, "Commit your work to the Lord, and your plans will be established.", 3),
-                ReadingPlanDay(11, "Bless the Lord, O My Soul", "PSA", 103, "Bless the Lord, O my soul, and forget not all His benefits.", 2),
-                ReadingPlanDay(12, "Strong Tower", "PRO", 18, "The name of the Lord is a strong tower; the righteous man runs into it and is safe.", 10),
-                ReadingPlanDay(13, "My Help Comes from Lord", "PSA", 121, "My help comes from the Lord, who made heaven and earth.", 2),
-                ReadingPlanDay(14, "Wisdom & Honor", "PRO", 31, "Charm is deceitful, and beauty is vain, but a woman who fears the Lord is to be praised.", 30)
-            )
-        ),
-        ReadingPlan(
-            id = PLAN_NT_30,
-            title = "New Testament Foundations (30 Days)",
-            description = "Explore foundational chapters across the Gospels, Acts, and Epistles.",
-            totalDays = 30,
-            category = "New Testament Foundations",
-            days = listOf(
-                ReadingPlanDay(1, "Beatitudes & Salt", "MAT", 5, "You are the light of the world. A city set on a hill cannot be hidden.", 14),
-                ReadingPlanDay(2, "Lord's Prayer & Trust", "MAT", 6, "Seek first the kingdom of God and His righteousness.", 33),
-                ReadingPlanDay(3, "Ask, Seek, Knock", "MAT", 7, "Ask, and it will be given to you; seek, and you will find.", 7),
-                ReadingPlanDay(4, "Calming the Storm", "MRK", 4, "Peace! Be still! And the wind ceased.", 39),
-                ReadingPlanDay(5, "Parable of Lost Son", "LUK", 15, "My son was dead and is alive again; he was lost and is found.", 24),
-                ReadingPlanDay(6, "The Word Made Flesh", "JHN", 1, "Grace and truth came through Jesus Christ.", 14),
-                ReadingPlanDay(7, "Born Again", "JHN", 3, "God did not send His Son into the world to condemn the world.", 16),
-                ReadingPlanDay(8, "Way, Truth, & Life", "JHN", 14, "Peace I leave with you; my peace I give to you.", 6),
-                ReadingPlanDay(9, "Abide in the Vine", "JHN", 15, "These things I have spoken to you that My joy may be in you.", 5),
-                ReadingPlanDay(10, "Power of the Holy Spirit", "ACT", 1, "You will receive power when the Holy Spirit has come upon you.", 8),
-                ReadingPlanDay(11, "Pentecost", "ACT", 2, "They devoted themselves to the apostles' teaching and fellowship.", 42),
-                ReadingPlanDay(12, "Conversion of Saul", "ACT", 9, "He is a chosen instrument of Mine to carry My name.", 15),
-                ReadingPlanDay(13, "Justified by Faith", "ROM", 3, "Justified by His grace as a gift through the redemption in Christ.", 23),
-                ReadingPlanDay(14, "Everlasting Love", "ROM", 8, "Nothing can separate us from the love of God in Christ Jesus.", 28),
-                ReadingPlanDay(15, "Living Sacrifices", "ROM", 12, "Do not be conformed to this world, but be transformed by renewal.", 2),
-                ReadingPlanDay(16, "One Body, Many Gifts", "1CO", 12, "Now you are the body of Christ and individually members of it.", 12),
-                ReadingPlanDay(17, "Love Chapter", "1CO", 13, "Love is patient and kind; love does not envy or boast.", 13),
-                ReadingPlanDay(18, "Resurrection Victory", "1CO", 15, "Death is swallowed up in victory. O death, where is your sting?", 55),
-                ReadingPlanDay(19, "Ministers of Reconciliation", "2CO", 5, "God was in Christ reconciling the world to Himself.", 17),
-                ReadingPlanDay(20, "Fruit of the Spirit", "GAL", 5, "The fruit of the Spirit is love, joy, peace, patience, kindness...", 22),
-                ReadingPlanDay(21, "Saved by Grace", "EPH", 2, "We are His workmanship, created in Christ Jesus for good works.", 8),
-                ReadingPlanDay(22, "Armor of God", "EPH", 6, "Put on the whole armor of God that you may stand firm.", 11),
-                ReadingPlanDay(23, "Mind of Christ", "PHP", 2, "God highly exalted Him and bestowed on Him the name above every name.", 5),
-                ReadingPlanDay(24, "Rejoice Always", "PHP", 4, "I can do all things through Him who strengthens me.", 13),
-                ReadingPlanDay(25, "Put On the New Self", "COL", 3, "Put on then, as God's chosen ones, compassionate hearts and kindness.", 12),
-                ReadingPlanDay(26, "Faith in Action", "HEB", 11, "By faith Abraham obeyed when he was called.", 1),
-                ReadingPlanDay(27, "Looking to Jesus", "HEB", 12, "Let us run with endurance the race that is set before us.", 2),
-                ReadingPlanDay(28, "Doers of the Word", "JAS", 1, "Be doers of the word, and not hearers only.", 22),
-                ReadingPlanDay(29, "Living Hope", "1PE", 1, "He has caused us to be born again to a living hope.", 3),
-                ReadingPlanDay(30, "Come, Lord Jesus", "REV", 22, "The grace of the Lord Jesus be with all. Amen.", 20)
-            )
+    val allPlans: List<ReadingPlan> by lazy {
+        loadPlansFromAssets(context)
+    }
+
+    private fun mapPlanImage(id: String, title: String): Int {
+        return when {
+            id.contains("scarlet", ignoreCase = true) || title.contains("Scarlet Thread", ignoreCase = true) -> R.drawable.plan_scarlet_thread
+            id.contains("eden", ignoreCase = true) || title.contains("Echoes of Eden", ignoreCase = true) -> R.drawable.plan_echoes_of_eden
+            id.contains("quotes", ignoreCase = true) || title.contains("NT Quotes", ignoreCase = true) -> R.drawable.plan_nt_quotes_ot
+            id.contains("i_am", ignoreCase = true) || title.contains("I AM", ignoreCase = true) -> R.drawable.plan_seven_i_am
+            id.contains("upper_room", ignoreCase = true) || title.contains("Upper Room", ignoreCase = true) -> R.drawable.plan_upper_room
+            id.contains("anxiety", ignoreCase = true) || title.contains("Anxiety", ignoreCase = true) || title.contains("Worry", ignoreCase = true) -> R.drawable.plan_overcoming_anxiety
+            id.contains("grief", ignoreCase = true) || title.contains("Grief", ignoreCase = true) || title.contains("Comfort", ignoreCase = true) -> R.drawable.plan_grief_comfort
+            id.contains("grace", ignoreCase = true) || title.contains("Grace", ignoreCase = true) || title.contains("Rebuilding", ignoreCase = true) -> R.drawable.plan_five_day_grace
+            id.contains("90", ignoreCase = true) || title.contains("90 Days", ignoreCase = true) || title.contains("Chronological", ignoreCase = true) -> R.drawable.plan_nt_90_days
+            id.contains("psalm", ignoreCase = true) || title.contains("Psalms", ignoreCase = true) || title.contains("Mood", ignoreCase = true) -> R.drawable.plan_grief_comfort
+            else -> R.drawable.plan_scarlet_thread
+        }
+    }
+
+    private fun loadPlansFromAssets(context: Context): List<ReadingPlan> {
+        val plans = mutableListOf<ReadingPlan>()
+        try {
+            val jsonString = context.assets.open("reading_plans/plans_catalog.json")
+                .bufferedReader()
+                .use { it.readText() }
+            val jsonArray = JSONArray(jsonString)
+
+            for (i in 0 until jsonArray.length()) {
+                val planObj = jsonArray.getJSONObject(i)
+                val id = planObj.getString("id")
+                val title = planObj.getString("title")
+                val description = planObj.getString("description")
+                val totalDays = planObj.getInt("totalDays")
+                val categoryStr = planObj.getString("category")
+                val category = try {
+                    PlanCategory.valueOf(categoryStr)
+                } catch (e: Exception) {
+                    PlanCategory.THREADS
+                }
+
+                val daysArray = planObj.getJSONArray("days")
+                val daysList = mutableListOf<PlanDay>()
+
+                for (j in 0 until daysArray.length()) {
+                    val dayObj = daysArray.getJSONObject(j)
+                    val dayNumber = dayObj.getInt("dayNumber")
+                    val dayTitle = dayObj.getString("title")
+                    val primaryObj = dayObj.getJSONObject("primaryPassage")
+                    val primaryPassage = parsePassage(primaryObj)
+
+                    val pairedList = mutableListOf<PlanPassage>()
+                    if (dayObj.has("pairedPassages")) {
+                        val pairedArray = dayObj.getJSONArray("pairedPassages")
+                        for (k in 0 until pairedArray.length()) {
+                            pairedList.add(parsePassage(pairedArray.getJSONObject(k)))
+                        }
+                    }
+
+                    val bridgeSummary = dayObj.optString("bridgeSummary", "")
+                    val anchorKey = if (dayObj.has("anchorCanonicalKey") && !dayObj.isNull("anchorCanonicalKey")) {
+                        dayObj.getString("anchorCanonicalKey")
+                    } else null
+
+                    daysList.add(
+                        PlanDay(
+                            dayNumber = dayNumber,
+                            title = dayTitle,
+                            primaryPassage = primaryPassage,
+                            pairedPassages = pairedList,
+                            bridgeSummary = bridgeSummary,
+                            anchorCanonicalKey = anchorKey
+                        )
+                    )
+                }
+
+                val finalDaysList = when {
+                    id == "nt_90_days" && daysList.size < 90 -> generateNT90Days()
+                    id == "grace_bible_plan" && daysList.size < 365 -> generateGrace365Days()
+                    else -> daysList
+                }
+
+                plans.add(
+                    ReadingPlan(
+                        id = id,
+                        title = title,
+                        description = description,
+                        totalDays = totalDays,
+                        category = category,
+                        days = finalDaysList,
+                        imageResId = mapPlanImage(id, title)
+                    )
+                )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return plans
+    }
+
+    private fun generateNT90Days(): List<PlanDay> {
+        val ntBooks = listOf(
+            Pair("MAT", "Matthew" to 28), Pair("MRK", "Mark" to 16), Pair("LUK", "Luke" to 24), Pair("JHN", "John" to 21),
+            Pair("ACT", "Acts" to 28), Pair("ROM", "Romans" to 16), Pair("1CO", "1 Corinthians" to 16), Pair("2CO", "2 Corinthians" to 13),
+            Pair("GAL", "Galatians" to 6), Pair("EPH", "Ephesians" to 6), Pair("PHP", "Philippians" to 4), Pair("COL", "Colossians" to 4),
+            Pair("1TH", "1 Thessalonians" to 5), Pair("2TH", "2 Thessalonians" to 3), Pair("1TI", "1 Timothy" to 6), Pair("2TI", "2 Timothy" to 4),
+            Pair("TIT", "Titus" to 3), Pair("PHM", "Philemon" to 1), Pair("HEB", "Hebrews" to 13), Pair("JAS", "James" to 5),
+            Pair("1PE", "1 Peter" to 5), Pair("2PE", "2 Peter" to 3), Pair("1JH", "1 John" to 5), Pair("2JH", "2 John" to 1),
+            Pair("3JH", "3 John" to 1), Pair("JUD", "Jude" to 1), Pair("REV", "Revelation" to 22)
         )
-    )
+
+        val allChapters = mutableListOf<Triple<String, String, Int>>()
+        for ((id, info) in ntBooks) {
+            val (name, chCount) = info
+            for (ch in 1..chCount) {
+                allChapters.add(Triple(id, name, ch))
+            }
+        }
+
+        val days = mutableListOf<PlanDay>()
+        val totalChapters = allChapters.size
+        var currentChapterIndex = 0
+
+        for (dayNum in 1..90) {
+            val chaptersForToday = if (dayNum == 90) {
+                totalChapters - currentChapterIndex
+            } else {
+                ((totalChapters - currentChapterIndex) / (91 - dayNum)).coerceAtLeast(1)
+            }
+
+            val todayChapters = mutableListOf<Triple<String, String, Int>>()
+            for (k in 0 until chaptersForToday) {
+                if (currentChapterIndex < totalChapters) {
+                    todayChapters.add(allChapters[currentChapterIndex])
+                    currentChapterIndex++
+                }
+            }
+
+            if (todayChapters.isNotEmpty()) {
+                val first = todayChapters.first()
+                val primaryPassage = PlanPassage(first.first, first.second, first.third, 1)
+
+                val pairedPassages = todayChapters.drop(1).map { (bId, bName, ch) ->
+                    PlanPassage(bId, bName, ch, 1)
+                }
+
+                val titleStr = if (todayChapters.size == 1) {
+                    "${first.second} ${first.third}"
+                } else if (todayChapters.all { it.first == first.first }) {
+                    "${first.second} ${first.third}–${todayChapters.last().third}"
+                } else {
+                    "${first.second} ${first.third} – ${todayChapters.last().second} ${todayChapters.last().third}"
+                }
+
+                days.add(
+                    PlanDay(
+                        dayNumber = dayNum,
+                        title = titleStr,
+                        primaryPassage = primaryPassage,
+                        pairedPassages = pairedPassages,
+                        bridgeSummary = "Day $dayNum of 90: Reading $titleStr through the New Testament.",
+                        anchorCanonicalKey = "${primaryPassage.bookId} ${primaryPassage.chapter}:1"
+                    )
+                )
+            }
+        }
+        return days
+    }
+
+    private fun generateGrace365Days(): List<PlanDay> {
+        val otBooks = listOf(
+            Pair("GEN", "Genesis"), Pair("EXO", "Exodus"), Pair("LEV", "Leviticus"), Pair("NUM", "Numbers"), Pair("DEU", "Deuteronomy"),
+            Pair("JOS", "Joshua"), Pair("JDG", "Judges"), Pair("RUT", "Ruth"), Pair("1SA", "1 Samuel"), Pair("2SA", "2 Samuel"),
+            Pair("1KI", "1 Kings"), Pair("2KI", "2 Kings"), Pair("1CH", "1 Chronicles"), Pair("2CH", "2 Chronicles"), Pair("EZR", "Ezra"),
+            Pair("NEH", "Nehemiah"), Pair("EST", "Esther"), Pair("JOB", "Job"), Pair("PSA", "Psalms"), Pair("PRO", "Proverbs"),
+            Pair("ECC", "Ecclesiastes"), Pair("SNG", "Song of Solomon"), Pair("ISA", "Isaiah"), Pair("JER", "Jeremiah"), Pair("LAM", "Lamentations"),
+            Pair("EZE", "Ezekiel"), Pair("DAN", "Daniel"), Pair("HOS", "Hosea"), Pair("JOL", "Joel"), Pair("AMO", "Amos"),
+            Pair("OBA", "Obadiah"), Pair("JNH", "Jonah"), Pair("MIC", "Micah"), Pair("NAM", "Nahum"), Pair("HAB", "Habakkuk"),
+            Pair("ZEP", "Zephaniah"), Pair("HAG", "Haggai"), Pair("ZEC", "Zechariah"), Pair("MAL", "Malachi")
+        )
+
+        val days = mutableListOf<PlanDay>()
+        var otIndex = 0
+        var chNum = 1
+
+        for (dayNum in 1..365) {
+            val isReflectionDay = (dayNum % 7 == 0)
+            if (isReflectionDay) {
+                val psalmCh = ((dayNum / 7) % 150) + 1
+                days.add(
+                    PlanDay(
+                        dayNumber = dayNum,
+                        title = "Grace Reflection & Psalms Prayer",
+                        primaryPassage = PlanPassage("PSA", "Psalms", psalmCh, 1),
+                        pairedPassages = emptyList(),
+                        bridgeSummary = "Day $dayNum: Rest, reflect, and pray through Psalms $psalmCh with zero streak guilt.",
+                        anchorCanonicalKey = "PSA $psalmCh:1"
+                    )
+                )
+            } else {
+                val book = otBooks[otIndex % otBooks.size]
+                val primary = PlanPassage(book.first, book.second, chNum, 1)
+                val nextCh = chNum + 1
+                val paired = listOf(PlanPassage(book.first, book.second, nextCh, 1))
+
+                days.add(
+                    PlanDay(
+                        dayNumber = dayNum,
+                        title = "${book.second} $chNum–$nextCh",
+                        primaryPassage = primary,
+                        pairedPassages = paired,
+                        bridgeSummary = "Day $dayNum of 365: Daily Grace reading in ${book.second}.",
+                        anchorCanonicalKey = "${book.first} $chNum:1"
+                    )
+                )
+
+                chNum += 2
+                if (chNum > 20) {
+                    chNum = 1
+                    otIndex++
+                }
+            }
+        }
+        return days
+    }
+
+    private fun parsePassage(obj: JSONObject): PlanPassage {
+        val bookId = obj.getString("bookId")
+        val bookName = obj.optString("bookName", bookId)
+        val chapter = obj.getInt("chapter")
+        val startVerse = if (obj.has("startVerse") && !obj.isNull("startVerse")) obj.getInt("startVerse") else null
+        val endVerse = if (obj.has("endVerse") && !obj.isNull("endVerse")) obj.getInt("endVerse") else null
+        return PlanPassage(
+            bookId = bookId,
+            bookName = bookName,
+            chapter = chapter,
+            startVerse = startVerse,
+            endVerse = endVerse
+        )
+    }
+
+    var activePlanId: String
+        get() = prefs.getString(KEY_ACTIVE_PLAN_ID, DEFAULT_PLAN_ID) ?: DEFAULT_PLAN_ID
+        set(value) = prefs.edit().putString(KEY_ACTIVE_PLAN_ID, value).apply()
 
     fun getPlanById(id: String): ReadingPlan? {
         return allPlans.firstOrNull { it.id == id } ?: allPlans.firstOrNull()
     }
-
-    var activePlanId: String
-        get() = prefs.getString("active_plan_id", PLAN_JOHN_21) ?: PLAN_JOHN_21
-        set(value) = prefs.edit().putString("active_plan_id", value).apply()
 
     fun getActivePlan(): ReadingPlan {
         return getPlanById(activePlanId) ?: allPlans.first()
@@ -172,12 +283,12 @@ class ReadingPlanRepository(context: Context) {
         val current = getCompletedDayNumbers(planId).toMutableSet()
         if (completed) {
             current.add(dayNumber)
+            updateStreakOnCompletion()
         } else {
             current.remove(dayNumber)
         }
         val rawSet = current.map { it.toString() }.toSet()
         prefs.edit().putStringSet("completed_days_$planId", rawSet).apply()
-        updateStreakOnCompletion()
     }
 
     private fun updateStreakOnCompletion() {
@@ -198,6 +309,77 @@ class ReadingPlanRepository(context: Context) {
 
     fun getCurrentStreak(): Int {
         return prefs.getInt("current_streak", 1)
+    }
+
+    fun getSessionDayNumber(planId: String): Int? {
+        val valNum = prefs.getInt("session_day_$planId", -1)
+        return if (valNum != -1) valNum else null
+    }
+
+    fun setSessionDayNumber(planId: String, dayNumber: Int?) {
+        if (dayNumber == null) {
+            prefs.edit().remove("session_day_$planId").apply()
+        } else {
+            prefs.edit().putInt("session_day_$planId", dayNumber).apply()
+        }
+    }
+
+    fun getActivePlanProgress(): ActivePlanProgress {
+        val plan = getActivePlan()
+        val completed = getCompletedDayNumbers(plan.id)
+        val sessionDay = getSessionDayNumber(plan.id)
+
+        val currentDay = when {
+            sessionDay != null && plan.days.any { it.dayNumber == sessionDay } -> sessionDay
+            else -> plan.days.firstOrNull { !completed.contains(it.dayNumber) }?.dayNumber
+                ?: plan.days.firstOrNull()?.dayNumber ?: 1
+        }
+
+        return ActivePlanProgress(
+            planId = plan.id,
+            completedDayNumbers = completed,
+            currentDayNumber = currentDay
+        )
+    }
+
+    fun getActivePlanDay(): PlanDay? {
+        val plan = getActivePlan()
+        val progress = getActivePlanProgress()
+        return plan.days.firstOrNull { it.dayNumber == progress.currentDayNumber }
+            ?: plan.days.firstOrNull()
+    }
+
+    fun getAllProgressRecords(): List<com.crossthreads.bible.data.model.ReadingPlanProgressRecord> {
+        val result = mutableListOf<com.crossthreads.bible.data.model.ReadingPlanProgressRecord>()
+        val now = System.currentTimeMillis()
+        allPlans.forEach { plan ->
+            val completed = getCompletedDayNumbers(plan.id).toList().sorted()
+            val sessionDay = getSessionDayNumber(plan.id)
+            val currentDay = sessionDay ?: (plan.days.firstOrNull { !completed.contains(it.dayNumber) }?.dayNumber ?: 1)
+            val lastUpdated = prefs.getLong("last_updated_${plan.id}", prefs.getLong("last_completed_timestamp", now))
+
+            if (completed.isNotEmpty() || sessionDay != null || plan.id == activePlanId) {
+                result.add(
+                    com.crossthreads.bible.data.model.ReadingPlanProgressRecord(
+                        planId = plan.id,
+                        currentDay = currentDay,
+                        completedDays = completed,
+                        lastUpdatedEpochMs = lastUpdated
+                    )
+                )
+            }
+        }
+        return result
+    }
+
+    fun restoreProgressRecord(record: com.crossthreads.bible.data.model.ReadingPlanProgressRecord) {
+        val planId = record.planId
+        val rawSet = record.completedDays.map { it.toString() }.toSet()
+        prefs.edit().putStringSet("completed_days_$planId", rawSet).apply()
+        if (record.currentDay > 0) {
+            setSessionDayNumber(planId, record.currentDay)
+        }
+        prefs.edit().putLong("last_updated_$planId", record.lastUpdatedEpochMs).apply()
     }
 
     var isReminderEnabled: Boolean

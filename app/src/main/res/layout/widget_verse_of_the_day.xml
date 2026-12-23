@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:background="@drawable/widget_bg_dark">
+
+    <!-- Luminous Vertical Thread Rail -->
+    <ImageView
+        android:id="@+id/widget_rail"
+        android:layout_width="8dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/widget_thread_rail"
+        android:contentDescription="Thread Rail" />
+
+    <!-- Main Content Container -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Top Header Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="2dp">
+
+            <TextView
+                android:id="@+id/widget_header_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="CROSSTHREADS · DAILY THREAD"
+                android:textColor="#CFB53B"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08" />
+
+            <ImageView
+                android:id="@+id/widget_btn_refresh"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:padding="3dp"
+                android:src="@drawable/ic_refresh"
+                android:contentDescription="Cycle Next Verse"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <!-- Centered Verse Body (Zero Dead Space when Taller) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/widget_verse_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:text="“Look, the Lamb of God, who takes away the sin of the world!”"
+                android:textColor="#E6E8EC"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp"
+                android:ellipsize="end"
+                android:maxLines="4"
+                android:layout_marginBottom="2dp" />
+
+            <TextView
+                android:id="@+id/widget_verse_ref"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="John 1:29 · BSB"
+                android:textColor="#CFB53B"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Tactile Thread Bridge Pill -->
+        <TextView
+            android:id="@+id/widget_thread_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/widget_thread_pill_dark"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="↔ Isaiah 53:7  ·  Explore Threads →"
+            android:textColor="#CFB53B"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -22,7 +22,8 @@ data class SearchVerseResult(
     val verseNumber: Int,
     val text: String,
     val canonicalKey: String,
-    val threadCount: Int = 0
+    val threadCount: Int = 0,
+    val testament: String = "OT"
 )
 
 object BibleRepository {
@@ -245,15 +246,42 @@ object BibleRepository {
             directKeys.addAll(refResult.map { it.canonicalKey })
         }
 
-        // 2. Full-Text Search across verse texts (with prefix/stem matching)
-        val textResults = searchFullText(cleanQuery, limit)
-        for (res in textResults) {
+        // 2. Full-Text Search across verse texts (with tier ranking)
+        val textResults = searchFullText(cleanQuery, limit * 2)
+
+        val rawKeywords = cleanQuery.split(Regex("""\s+"""))
+            .map { it.replace(Regex("""[^\w]"""), "") }
+            .filter { it.length >= 2 }
+
+        val rankedResults = textResults.map { res ->
+            val tier = calculateMatchTier(res.text, cleanQuery, rawKeywords)
+            Pair(tier, res)
+        }.sortedWith(
+            compareBy<Pair<Int, SearchVerseResult>> { it.first }
+        ).map { it.second }
+
+        for (res in rankedResults) {
             if (!directKeys.contains(res.canonicalKey) && results.size < limit) {
                 results.add(res)
             }
         }
 
         results.take(limit)
+    }
+
+    private fun calculateMatchTier(text: String, query: String, keywords: List<String>): Int {
+        val cleanText = text.replace("<wj>", "").replace("</wj>", "").lowercase(Locale.US)
+        val cleanQuery = query.lowercase(Locale.US)
+
+        if (cleanQuery.length >= 3 && cleanText.contains(cleanQuery)) {
+            return 1 // Tier 1: Exact phrase match
+        }
+
+        if (keywords.isNotEmpty() && keywords.all { kw -> cleanText.contains(kw.lowercase(Locale.US)) }) {
+            return 2 // Tier 2: All terms present
+        }
+
+        return 3 // Tier 3: Subset / Stem match
     }
 
     private suspend fun parseDirectReference(query: String): List<SearchVerseResult> {
@@ -276,9 +304,9 @@ object BibleRepository {
         val list = mutableListOf<SearchVerseResult>()
 
         val sql = if (verseNum != null) {
-            "SELECT v.book_id, b.name as book_name, v.chapter, v.verse_number, v.text, v.canonical_key, (SELECT COUNT(*) FROM cross_references cr WHERE cr.from_key = v.canonical_key) as thread_count FROM verses v JOIN books b ON v.book_id = b.id WHERE v.book_id = ? AND v.chapter = ? AND v.verse_number = ? LIMIT 1"
+            "SELECT v.book_id, b.name as book_name, b.testament, v.chapter, v.verse_number, v.text, v.canonical_key, (SELECT COUNT(*) FROM cross_references cr WHERE cr.from_key = v.canonical_key) as thread_count FROM verses v JOIN books b ON v.book_id = b.id WHERE v.book_id = ? AND v.chapter = ? AND v.verse_number = ? LIMIT 1"
         } else {
-            "SELECT v.book_id, b.name as book_name, v.chapter, v.verse_number, v.text, v.canonical_key, (SELECT COUNT(*) FROM cross_references cr WHERE cr.from_key = v.canonical_key) as thread_count FROM verses v JOIN books b ON v.book_id = b.id WHERE v.book_id = ? AND v.chapter = ? ORDER BY v.verse_number"
+            "SELECT v.book_id, b.name as book_name, b.testament, v.chapter, v.verse_number, v.text, v.canonical_key, (SELECT COUNT(*) FROM cross_references cr WHERE cr.from_key = v.canonical_key) as thread_count FROM verses v JOIN books b ON v.book_id = b.id WHERE v.book_id = ? AND v.chapter = ? ORDER BY v.verse_number"
         }
 
         val args = if (verseNum != null) {
@@ -291,6 +319,7 @@ object BibleRepository {
         cursor.use { c ->
             val bIdIdx = c.getColumnIndexOrThrow("book_id")
             val bNameIdx = c.getColumnIndexOrThrow("book_name")
+            val testIdx = c.getColumnIndexOrThrow("testament")
             val chIdx = c.getColumnIndexOrThrow("chapter")
             val vNumIdx = c.getColumnIndexOrThrow("verse_number")
             val textIdx = c.getColumnIndexOrThrow("text")
@@ -306,7 +335,8 @@ object BibleRepository {
                         verseNumber = c.getInt(vNumIdx),
                         text = c.getString(textIdx),
                         canonicalKey = c.getString(keyIdx),
-                        threadCount = c.getInt(threadIdx)
+                        threadCount = c.getInt(threadIdx),
+                        testament = normalizeTestament(c.getString(testIdx))
                     )
                 )
             }
@@ -361,7 +391,7 @@ object BibleRepository {
         }
 
         val whereSql = conditions.joinToString(" AND ")
-        val sql = "SELECT v.book_id, b.name as book_name, v.chapter, v.verse_number, v.text, v.canonical_key, (SELECT COUNT(*) FROM cross_references cr WHERE cr.from_key = v.canonical_key) as thread_count FROM verses v JOIN books b ON v.book_id = b.id WHERE $whereSql ORDER BY b.book_order, v.chapter, v.verse_number LIMIT ?"
+        val sql = "SELECT v.book_id, b.name as book_name, b.testament, v.chapter, v.verse_number, v.text, v.canonical_key, (SELECT COUNT(*) FROM cross_references cr WHERE cr.from_key = v.canonical_key) as thread_count FROM verses v JOIN books b ON v.book_id = b.id WHERE $whereSql ORDER BY b.book_order, v.chapter, v.verse_number LIMIT ?"
 
         queryArgs.add(limit.toString())
 
@@ -370,6 +400,7 @@ object BibleRepository {
         cursor.use { c ->
             val bIdIdx = c.getColumnIndexOrThrow("book_id")
             val bNameIdx = c.getColumnIndexOrThrow("book_name")
+            val testIdx = c.getColumnIndexOrThrow("testament")
             val chIdx = c.getColumnIndexOrThrow("chapter")
             val vNumIdx = c.getColumnIndexOrThrow("verse_number")
             val textIdx = c.getColumnIndexOrThrow("text")
@@ -385,7 +416,8 @@ object BibleRepository {
                         verseNumber = c.getInt(vNumIdx),
                         text = c.getString(textIdx),
                         canonicalKey = c.getString(keyIdx),
-                        threadCount = c.getInt(threadIdx)
+                        threadCount = c.getInt(threadIdx),
+                        testament = normalizeTestament(c.getString(testIdx))
                     )
                 )
             }
@@ -403,14 +435,24 @@ object BibleRepository {
         }
     }
 
+    fun normalizeTestament(raw: String?): String {
+        if (raw == null) return "OT"
+        val u = raw.trim().uppercase(Locale.US)
+        return when {
+            u.contains("OLD") || u == "OT" -> "OT"
+            u.contains("NEW") || u == "NT" -> "NT"
+            else -> "OT"
+        }
+    }
+
     private fun getStem(word: String): String? {
-        if (word.length < 4) return null
+        if (word.length < 5) return null
         return when {
             word.endsWith("ing") && word.length > 5 -> word.dropLast(3)
             word.endsWith("tion") && word.length > 6 -> word.dropLast(4)
-            word.endsWith("ed") && word.length > 4 -> word.dropLast(2)
-            word.endsWith("es") && word.length > 4 -> word.dropLast(2)
-            word.endsWith("s") && !word.endsWith("ss") && word.length > 4 -> word.dropLast(1)
+            word.endsWith("ed") && word.length > 5 -> word.dropLast(2)
+            word.endsWith("es") && word.length > 5 -> word.dropLast(2)
+            word.endsWith("s") && !word.endsWith("ss") && word.length > 5 -> word.dropLast(1)
             else -> null
         }
     }

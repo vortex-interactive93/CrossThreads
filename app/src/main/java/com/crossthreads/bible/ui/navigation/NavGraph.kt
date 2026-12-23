@@ -1,61 +1,97 @@
 package com.crossthreads.bible.ui.navigation
 
+import android.appwidget.AppWidgetManager
+import android.content.Intent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.crossthreads.bible.data.model.TrailStop
-import com.crossthreads.bible.data.repository.ReaderPreferences
 import com.crossthreads.bible.ui.bookmarks.BookmarksScreen
+import com.crossthreads.bible.ui.home.HomeScreen
 import com.crossthreads.bible.ui.plans.PlansScreen
-import com.crossthreads.bible.ui.reader.BibleAudioController
 import com.crossthreads.bible.ui.reader.ReaderScreen
-import com.crossthreads.bible.ui.reader.rememberBibleAudioController
 import com.crossthreads.bible.ui.search.SearchScreen
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsTheme
+import com.crossthreads.bible.widget.WidgetConfigActivity
 
 sealed class Screen(val route: String, val title: String) {
+    object Home : Screen("home", "Home")
     object Reader : Screen("reader", "Reader")
     object Search : Screen("search", "Search")
     object Plans : Screen("plans", "Plans")
     object Bookmarks : Screen("bookmarks", "Bookmarks")
 }
 
+private data class BottomNavTab(
+    val screen: Screen,
+    val label: String,
+    val icon: ImageVector
+)
+
+private val BottomNavTabs = listOf(
+    BottomNavTab(Screen.Home, "Home", Icons.Default.Home),
+    BottomNavTab(Screen.Reader, "Reader", Icons.AutoMirrored.Filled.MenuBook),
+    BottomNavTab(Screen.Search, "Search", Icons.Default.Search),
+    BottomNavTab(Screen.Plans, "Plans", Icons.Default.CalendarMonth),
+    BottomNavTab(Screen.Bookmarks, "Saved", Icons.Default.Bookmark)
+)
+
+private fun NavHostController.navigateToTab(route: String) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
 @Composable
 fun MainScreen(
-    audioController: BibleAudioController = rememberBibleAudioController(LocalContext.current),
-    initialBookId: String? = null,
-    initialChapter: Int? = null,
-    initialVerse: Int? = null
+    viewModel: MainViewModel,
+    startOnReader: Boolean = false
 ) {
     val context = LocalContext.current
-    val readerPrefs = remember { ReaderPreferences(context) }
     val navController = rememberNavController()
 
-    var currentBookId by remember { mutableStateOf(initialBookId ?: readerPrefs.lastBookId) }
-    var currentChapter by remember { mutableIntStateOf(initialChapter ?: readerPrefs.lastChapter) }
-    var targetVerseNumber by remember { mutableStateOf<Int?>(initialVerse) }
-    var currentTheme by remember { mutableStateOf(readerPrefs.themeMode) }
-    var currentFontSizeSp by remember { mutableFloatStateOf(readerPrefs.fontSizeSp) }
-    var wordsOfChristEnabled by remember { mutableStateOf(readerPrefs.wordsOfChristEnabled) }
-    var studyTrail by remember { mutableStateOf<List<TrailStop>>(emptyList()) }
+    LaunchedEffect(viewModel.deepLinkNavigationEvent) {
+        if (viewModel.deepLinkNavigationEvent > 0) {
+            navController.navigateToTab(Screen.Reader.route)
+        }
+    }
 
     CrossThreadsTheme(
-        themeMode = currentTheme,
-        fontSizeSp = currentFontSizeSp
+        themeMode = viewModel.currentTheme,
+        fontSizeSp = viewModel.currentFontSizeSp
     ) {
         Scaffold(
             bottomBar = {
@@ -66,266 +102,206 @@ fun MainScreen(
                     containerColor = MaterialTheme.colorScheme.surface,
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
-                    NavigationBarItem(
-                        selected = currentRoute == Screen.Reader.route,
-                        onClick = {
-                            navController.navigate(Screen.Reader.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.MenuBook,
-                                contentDescription = "Reader"
+                    BottomNavTabs.forEach { tab ->
+                        val isSelected = currentRoute == tab.screen.route
+                        NavigationBarItem(
+                            selected = isSelected,
+                            onClick = { navController.navigateToTab(tab.screen.route) },
+                            icon = {
+                                Icon(
+                                    imageVector = tab.icon,
+                                    contentDescription = tab.label
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = tab.label,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                )
+                            },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = AntiqueGold,
+                                selectedTextColor = AntiqueGold,
+                                indicatorColor = AntiqueGold.copy(alpha = 0.15f)
                             )
-                        },
-                        label = {
-                            Text(
-                                "Reader",
-                                fontWeight = if (currentRoute == Screen.Reader.route) FontWeight.Bold else FontWeight.Normal
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = AntiqueGold,
-                            selectedTextColor = AntiqueGold,
-                            indicatorColor = AntiqueGold.copy(alpha = 0.15f)
                         )
-                    )
-
-                    NavigationBarItem(
-                        selected = currentRoute == Screen.Search.route,
-                        onClick = {
-                            navController.navigate(Screen.Search.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = "Search"
-                            )
-                        },
-                        label = {
-                            Text(
-                                "Search",
-                                fontWeight = if (currentRoute == Screen.Search.route) FontWeight.Bold else FontWeight.Normal
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = AntiqueGold,
-                            selectedTextColor = AntiqueGold,
-                            indicatorColor = AntiqueGold.copy(alpha = 0.15f)
-                        )
-                    )
-
-                    NavigationBarItem(
-                        selected = currentRoute == Screen.Plans.route,
-                        onClick = {
-                            navController.navigate(Screen.Plans.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.Default.CalendarMonth,
-                                contentDescription = "Plans"
-                            )
-                        },
-                        label = {
-                            Text(
-                                "Plans",
-                                fontWeight = if (currentRoute == Screen.Plans.route) FontWeight.Bold else FontWeight.Normal
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = AntiqueGold,
-                            selectedTextColor = AntiqueGold,
-                            indicatorColor = AntiqueGold.copy(alpha = 0.15f)
-                        )
-                    )
-
-                    NavigationBarItem(
-                        selected = currentRoute == Screen.Bookmarks.route,
-                        onClick = {
-                            navController.navigate(Screen.Bookmarks.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.Default.Bookmark,
-                                contentDescription = "Saved"
-                            )
-                        },
-                        label = {
-                            Text(
-                                "Saved",
-                                fontWeight = if (currentRoute == Screen.Bookmarks.route) FontWeight.Bold else FontWeight.Normal
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = AntiqueGold,
-                            selectedTextColor = AntiqueGold,
-                            indicatorColor = AntiqueGold.copy(alpha = 0.15f)
-                        )
-                    )
+                    }
                 }
             }
         ) { innerPadding ->
-            NavHost(
-                navController = navController,
-                startDestination = Screen.Reader.route,
-                modifier = Modifier.padding(innerPadding)
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
             ) {
-                composable(Screen.Reader.route) {
-                    ReaderScreen(
-                        audioController = audioController,
-                        currentBookId = currentBookId,
-                        currentChapter = currentChapter,
-                        targetVerseNumber = targetVerseNumber,
-                        currentTheme = currentTheme,
-                        currentFontSizeSp = currentFontSizeSp,
-                        wordsOfChristEnabled = wordsOfChristEnabled,
-                        studyTrail = studyTrail,
-                        onChapterChanged = { newBookId, newChapter, newVerseNum ->
-                            currentBookId = newBookId
-                            currentChapter = newChapter
-                            targetVerseNumber = newVerseNum
-                            readerPrefs.lastBookId = newBookId
-                            readerPrefs.lastChapter = newChapter
-                        },
-                        onThemeChanged = { newTheme ->
-                            currentTheme = newTheme
-                            readerPrefs.themeMode = newTheme
-                        },
-                        onFontSizeChanged = { newSize ->
-                            currentFontSizeSp = newSize
-                            readerPrefs.fontSizeSp = newSize
-                        },
-                        onWordsOfChristToggle = { enabled ->
-                            wordsOfChristEnabled = enabled
-                            readerPrefs.wordsOfChristEnabled = enabled
-                        },
-                        onClearTargetVerse = {
-                            targetVerseNumber = null
-                        },
-                        onAddTrailIntersection = { originVerse, targetBookId, targetChapter, targetVerseNum, targetBookName ->
-                            val originStop = TrailStop(
-                                originVerse.bookId,
-                                originVerse.bookName,
-                                originVerse.chapter,
-                                originVerse.verseNumber
-                            )
-                            val destStop = TrailStop(
-                                targetBookId,
-                                targetBookName,
-                                targetChapter,
-                                targetVerseNum
-                            )
-
-                            val newTrail = studyTrail.toMutableList()
-                            if (newTrail.isEmpty()) {
-                                newTrail.add(originStop)
-                            }
-                            if (newTrail.lastOrNull() != destStop) {
-                                newTrail.add(destStop)
-                            }
-                            studyTrail = newTrail
-
-                            currentBookId = targetBookId
-                            currentChapter = targetChapter
-                            targetVerseNumber = targetVerseNum
-                            readerPrefs.lastBookId = targetBookId
-                            readerPrefs.lastChapter = targetChapter
-                        },
-                        onSelectTrailStop = { index, stop ->
-                            studyTrail = studyTrail.take(index + 1)
-                            currentBookId = stop.bookId
-                            currentChapter = stop.chapter
-                            targetVerseNumber = stop.verseNumber
-                            readerPrefs.lastBookId = stop.bookId
-                            readerPrefs.lastChapter = stop.chapter
-                        },
-                        onClearTrail = {
-                            studyTrail = emptyList()
-                        }
-                    )
-                }
-
-                composable(Screen.Search.route) {
-                    SearchScreen(
-                        onNavigateToVerse = { bookId, chapter, verseNum ->
-                            currentBookId = bookId
-                            currentChapter = chapter
-                            targetVerseNumber = verseNum
-                            studyTrail = emptyList() // Clear study trail on direct search jump
-                            readerPrefs.lastBookId = bookId
-                            readerPrefs.lastChapter = chapter
-                            navController.navigate(Screen.Reader.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
+                NavHost(
+                    navController = navController,
+                    startDestination = if (startOnReader) Screen.Reader.route else Screen.Home.route,
+                    enterTransition = { EnterTransition.None },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { ExitTransition.None },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .background(MaterialTheme.colorScheme.background)
+                ) {
+                    composable(Screen.Home.route) {
+                        HomeScreen(
+                            onNavigateToReader = { bookId, chapter, verseNum ->
+                                viewModel.navigateToPassage(bookId, chapter, verseNum)
+                                navController.navigateToTab(Screen.Reader.route)
+                            },
+                            onNavigateToThread = { bookId, chapter, verseNum ->
+                                viewModel.navigateToPassage(
+                                    bookId = bookId,
+                                    chapter = chapter,
+                                    verseNumber = verseNum,
+                                    openThreads = true
+                                )
+                                navController.navigateToTab(Screen.Reader.route)
+                            },
+                            onNavigateToTab = { screen ->
+                                navController.navigateToTab(screen.route)
+                            },
+                            onOpenWidgetConfig = {
+                                val intent = Intent(context, WidgetConfigActivity::class.java).apply {
+                                    putExtra(
+                                        AppWidgetManager.EXTRA_APPWIDGET_ID,
+                                        AppWidgetManager.INVALID_APPWIDGET_ID
+                                    )
                                 }
-                                launchSingleTop = true
-                                restoreState = true
+                                context.startActivity(intent)
+                            },
+                            studyTrail = viewModel.studyTrail,
+                            onSelectTrailStop = { index, stop ->
+                                viewModel.selectTrailStop(index, stop)
+                                navController.navigateToTab(Screen.Reader.route)
+                            },
+                            onSaveTrail = { stops ->
+                                viewModel.saveTrail(stops)
                             }
-                        }
-                    )
-                }
+                        )
+                    }
 
-                composable(Screen.Plans.route) {
-                    PlansScreen(
-                        onNavigateToPassage = { bookId, chapter, verseNum ->
-                            currentBookId = bookId
-                            currentChapter = chapter
-                            targetVerseNumber = verseNum
-                            studyTrail = emptyList() // Clear study trail on direct plan jump
-                            readerPrefs.lastBookId = bookId
-                            readerPrefs.lastChapter = chapter
-                            navController.navigate(Screen.Reader.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        }
-                    )
-                }
+                    composable(Screen.Reader.route) {
+                        ReaderScreen(
+                            audioController = viewModel.audioController,
+                            currentBookId = viewModel.currentBookId,
+                            currentChapter = viewModel.currentChapter,
+                            targetVerseNumber = viewModel.targetVerseNumber,
+                            currentTheme = viewModel.currentTheme,
+                            currentFontSizeSp = viewModel.currentFontSizeSp,
+                            wordsOfChristEnabled = viewModel.wordsOfChristEnabled,
+                            cleanReaderMode = viewModel.cleanReaderMode,
+                            lineSpacingMode = viewModel.lineSpacingMode,
+                            useSerifScripture = viewModel.useSerifScripture,
+                            showVerseNumbers = viewModel.showVerseNumbers,
+                            returnToTriviaLabel = viewModel.returnToTriviaLabel,
+                            openBottomSheetOnVerseNumber = viewModel.autoOpenBottomSheetVerseNumber,
+                            studyTrail = viewModel.studyTrail,
+                            onChapterChanged = { newBookId, newChapter, newVerseNum ->
+                                viewModel.navigateToPassage(newBookId, newChapter, newVerseNum)
+                            },
+                            onThemeChanged = { newTheme ->
+                                viewModel.updateTheme(newTheme, context)
+                            },
+                            onFontSizeChanged = viewModel::updateFontSize,
+                            onWordsOfChristToggle = viewModel::updateWordsOfChrist,
+                            onCleanReaderModeToggle = viewModel::updateCleanReaderMode,
+                            onLineSpacingChanged = viewModel::updateLineSpacing,
+                            onUseSerifToggle = viewModel::updateUseSerif,
+                            onShowVerseNumbersToggle = viewModel::updateShowVerseNumbers,
+                            onReturnToTrivia = {
+                                viewModel.consumeReturnToTrivia()
+                                navController.navigateToTab(Screen.Plans.route)
+                            },
+                            onOpenSearch = {
+                                navController.navigateToTab(Screen.Search.route)
+                            },
+                            onClearTargetVerse = viewModel::clearTargetVerse,
+                            onAddTrailIntersection = viewModel::addTrailIntersection,
+                            onSelectTrailStop = viewModel::selectTrailStop,
+                            onClearTrail = viewModel::clearTrail,
+                            onSaveTrail = viewModel::saveTrail
+                        )
+                    }
 
-                composable(Screen.Bookmarks.route) {
-                    BookmarksScreen(
-                        onNavigateToVerse = { bookId, chapter, verseNum ->
-                            currentBookId = bookId
-                            currentChapter = chapter
-                            targetVerseNumber = verseNum
-                            studyTrail = emptyList() // Clear study trail on direct bookmark jump
-                            readerPrefs.lastBookId = bookId
-                            readerPrefs.lastChapter = chapter
-                            navController.navigate(Screen.Reader.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
+                    composable(Screen.Search.route) {
+                        SearchScreen(
+                            onNavigateToVerse = { bookId, chapter, verseNum ->
+                                viewModel.navigateToPassage(
+                                    bookId = bookId,
+                                    chapter = chapter,
+                                    verseNumber = verseNum,
+                                    clearTrail = true
+                                )
+                                navController.navigateToTab(Screen.Reader.route)
+                            },
+                            onOpenThread = { bookId, chapter, verseNum, _ ->
+                                viewModel.navigateToPassage(
+                                    bookId = bookId,
+                                    chapter = chapter,
+                                    verseNumber = verseNum,
+                                    clearTrail = true,
+                                    openThreads = true
+                                )
+                                navController.navigateToTab(Screen.Reader.route)
                             }
-                        }
-                    )
+                        )
+                    }
+
+                    composable(Screen.Plans.route) {
+                        PlansScreen(
+                            exploreHubMode = viewModel.exploreHubMode,
+                            activeInsightsMode = viewModel.activeInsightsMode,
+                            triviaState = viewModel.triviaState,
+                            onExploreHubModeChange = { viewModel.exploreHubMode = it },
+                            onInsightsModeChange = { viewModel.activeInsightsMode = it },
+                            onTriviaStateChange = { viewModel.triviaState = it },
+                            onNavigateToVerseFromTrivia = { bookId, chapter, verseNum, qIndex ->
+                                viewModel.navigateFromTrivia(bookId, chapter, verseNum, qIndex)
+                                navController.navigateToTab(Screen.Reader.route)
+                            },
+                            onNavigateToPassage = { bookId, chapter, verseNum ->
+                                viewModel.navigateToPassage(
+                                    bookId = bookId,
+                                    chapter = chapter,
+                                    verseNumber = verseNum,
+                                    clearTrail = true
+                                )
+                                navController.navigateToTab(Screen.Reader.route)
+                            },
+                            onOpenThread = { bookId, chapter, verseNum, _ ->
+                                viewModel.navigateToPassage(
+                                    bookId = bookId,
+                                    chapter = chapter,
+                                    verseNumber = verseNum,
+                                    clearTrail = true
+                                )
+                                navController.navigateToTab(Screen.Reader.route)
+                            }
+                        )
+                    }
+
+                    composable(Screen.Bookmarks.route) {
+                        BookmarksScreen(
+                            onNavigateToVerse = { bookId, chapter, verseNum ->
+                                viewModel.navigateToPassage(
+                                    bookId = bookId,
+                                    chapter = chapter,
+                                    verseNumber = verseNum,
+                                    clearTrail = true
+                                )
+                                navController.navigateToTab(Screen.Reader.route)
+                            },
+                            onResumeTrail = { trail ->
+                                if (viewModel.resumeTrail(trail)) {
+                                    navController.navigateToTab(Screen.Reader.route)
+                                }
+                            }
+                        )
+                    }
                 }
             }
         }

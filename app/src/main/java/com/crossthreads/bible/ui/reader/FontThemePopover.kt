@@ -1,18 +1,24 @@
 package com.crossthreads.bible.ui.reader
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -20,67 +26,109 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
+import com.crossthreads.bible.data.repository.LineSpacingMode
+import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.theme.*
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FontThemePopover(
     currentTheme: ThemeMode,
     currentFontSizeSp: Float,
     wordsOfChristEnabled: Boolean = true,
+    lineSpacingMode: LineSpacingMode = LineSpacingMode.COMFORTABLE,
+    useSerifScripture: Boolean = true,
+    showVerseNumbers: Boolean = true,
     availableVoices: List<TtsVoiceOption> = emptyList(),
     selectedVoiceName: String? = null,
     onThemeSelected: (ThemeMode) -> Unit,
     onFontSizeChanged: (Float) -> Unit,
+    onLineSpacingSelected: (LineSpacingMode) -> Unit = {},
+    onUseSerifToggle: (Boolean) -> Unit = {},
+    onShowVerseNumbersToggle: (Boolean) -> Unit = {},
     onWordsOfChristToggle: (Boolean) -> Unit = {},
     onVoiceSelected: (String) -> Unit = {},
     onOpenNarratorSettings: () -> Unit = {},
     onDismissRequest: () -> Unit
 ) {
-    Dialog(onDismissRequest = onDismissRequest) {
-        Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-            tonalElevation = 8.dp,
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
+        onDismissRequest = onDismissRequest,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f)
+    ) {
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .wrapContentHeight()
+                .navigationBarsPadding()
+                .imePadding()
+                .padding(horizontal = 20.dp, vertical = 8.dp)
+                .scriptoriumScrollStabilizer(sheetState = sheetState)
         ) {
             Column(
                 modifier = Modifier
-                    .padding(24.dp)
-                    .fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(20.dp)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text(
-                    text = "Reading Customization",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
+                // Header Title + Close Button
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.TextFields,
+                            contentDescription = "Reading Customization",
+                            tint = AntiqueGold
+                        )
+                        Text(
+                            text = "Reading Customization",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
+                    IconButton(onClick = onDismissRequest) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Close",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
 
                 HorizontalDivider()
 
                 // Theme Mode Selection
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         text = "THEME",
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        letterSpacing = 1.sp
                     )
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         ThemeOptionCard(
                             title = "Midnight",
                             bgColor = MidnightBackground,
                             textColor = MidnightOnBackground,
                             isSelected = currentTheme == ThemeMode.DARK,
-                            onClick = { onThemeSelected(ThemeMode.DARK) }
+                            onClick = { onThemeSelected(ThemeMode.DARK) },
+                            modifier = Modifier.weight(1f)
                         )
 
                         ThemeOptionCard(
@@ -88,7 +136,8 @@ fun FontThemePopover(
                             bgColor = LightBackground,
                             textColor = LightOnBackground,
                             isSelected = currentTheme == ThemeMode.LIGHT,
-                            onClick = { onThemeSelected(ThemeMode.LIGHT) }
+                            onClick = { onThemeSelected(ThemeMode.LIGHT) },
+                            modifier = Modifier.weight(1f)
                         )
 
                         ThemeOptionCard(
@@ -96,134 +145,212 @@ fun FontThemePopover(
                             bgColor = SepiaBackground,
                             textColor = SepiaOnBackground,
                             isSelected = currentTheme == ThemeMode.SEPIA,
-                            onClick = { onThemeSelected(ThemeMode.SEPIA) }
+                            onClick = { onThemeSelected(ThemeMode.SEPIA) },
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
 
-                HorizontalDivider()
-
-                // Font Size Scaling
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = "FONT SIZE",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                // Font Size Slider & Stepper
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "FONT SIZE",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            letterSpacing = 1.sp
+                        )
+                        Text(
+                            text = "${currentFontSizeSp.toInt()} sp",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = AntiqueGold
+                        )
+                    }
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         IconButton(
                             onClick = {
-                                if (currentFontSizeSp > 14f) onFontSizeChanged(currentFontSizeSp - 2f)
+                                if (currentFontSizeSp > 14f) onFontSizeChanged(currentFontSizeSp - 1f)
                             },
                             enabled = currentFontSizeSp > 14f
                         ) {
-                            Icon(Icons.Default.Remove, contentDescription = "Decrease Font Size")
+                            Icon(Icons.Default.Remove, contentDescription = "Decrease Font Size", tint = AntiqueGold)
                         }
 
-                        Text(
-                            text = "${currentFontSizeSp.toInt()} sp",
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = currentFontSizeSp.sp,
-                            color = MaterialTheme.colorScheme.onSurface
+                        Slider(
+                            value = currentFontSizeSp,
+                            onValueChange = { onFontSizeChanged(it) },
+                            valueRange = 14f..28f,
+                            steps = 13,
+                            colors = SliderDefaults.colors(
+                                thumbColor = AntiqueGold,
+                                activeTrackColor = AntiqueGold,
+                                inactiveTrackColor = AntiqueGold.copy(alpha = 0.2f)
+                            ),
+                            modifier = Modifier.weight(1f)
                         )
 
                         IconButton(
                             onClick = {
-                                if (currentFontSizeSp < 28f) onFontSizeChanged(currentFontSizeSp + 2f)
+                                if (currentFontSizeSp < 28f) onFontSizeChanged(currentFontSizeSp + 1f)
                             },
                             enabled = currentFontSizeSp < 28f
                         ) {
-                            Icon(Icons.Default.Add, contentDescription = "Increase Font Size")
+                            Icon(Icons.Default.Add, contentDescription = "Increase Font Size", tint = AntiqueGold)
+                        }
+                    }
+                }
+
+                // Typeface Selector (Serif vs. Sans)
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "TYPEFACE",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        letterSpacing = 1.sp
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        PillOptionCard(
+                            title = "Serif (Scripture)",
+                            isSelected = useSerifScripture,
+                            onClick = { onUseSerifToggle(true) },
+                            modifier = Modifier.weight(1f)
+                        )
+                        PillOptionCard(
+                            title = "Sans (Clean)",
+                            isSelected = !useSerifScripture,
+                            onClick = { onUseSerifToggle(false) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+
+                // Line Spacing Pills
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "LINE SPACING",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        letterSpacing = 1.sp
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        LineSpacingMode.entries.forEach { mode ->
+                            val isSelected = lineSpacingMode == mode
+                            PillOptionCard(
+                                title = mode.title,
+                                isSelected = isSelected,
+                                onClick = { onLineSpacingSelected(mode) },
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
                 }
 
                 HorizontalDivider()
 
-                // Words of Christ (Red-Letter) Toggle
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Words of Christ",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = "Highlight the spoken words of Jesus in theme-aware crimson",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                // Toggles: Words of Christ & Verse Numbers
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Words of Christ",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "Highlight spoken words of Jesus in rubric crimson",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Switch(
+                            checked = wordsOfChristEnabled,
+                            onCheckedChange = onWordsOfChristToggle,
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = MaterialTheme.colorScheme.surface,
+                                checkedTrackColor = AntiqueGold
+                            )
                         )
                     }
 
-                    Switch(
-                        checked = wordsOfChristEnabled,
-                        onCheckedChange = onWordsOfChristToggle,
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = MaterialTheme.colorScheme.surface,
-                            checkedTrackColor = AntiqueGold
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Inline Verse Numbers",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "Show numbers for each verse or hide for continuous reading",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Switch(
+                            checked = showVerseNumbers,
+                            onCheckedChange = onShowVerseNumbersToggle,
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = MaterialTheme.colorScheme.surface,
+                                checkedTrackColor = AntiqueGold
+                            )
                         )
-                    )
+                    }
                 }
 
                 HorizontalDivider()
 
-                // Narrator Voice Shortcut & Tuning Button
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "NARRATOR VOICE",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    Text(
-                        text = "Select narrator voices, adjust pitch and reading speed, or open system settings.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    OutlinedButton(
-                        onClick = {
-                            onOpenNarratorSettings()
-                            onDismissRequest()
-                        },
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f)),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = AntiqueGold
-                        ),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Tune,
-                            contentDescription = "Choose Narrator",
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text("Choose Narrator & Tuning", fontWeight = FontWeight.SemiBold)
-                    }
-                }
-
-                Button(
-                    onClick = onDismissRequest,
-                    modifier = Modifier.align(Alignment.End),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary
-                    )
+                // Narrator Voice Shortcut Button
+                OutlinedButton(
+                    onClick = {
+                        onOpenNarratorSettings()
+                        onDismissRequest()
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f)),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = AntiqueGold
+                    ),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Done")
+                    Icon(
+                        imageVector = Icons.Default.Tune,
+                        contentDescription = "Choose Narrator",
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Choose Narrator Voice & Tuning", fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -236,12 +363,12 @@ private fun ThemeOptionCard(
     bgColor: Color,
     textColor: Color,
     isSelected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Box(
-        modifier = Modifier
-            .width(84.dp)
-            .height(54.dp)
+        modifier = modifier
+            .height(48.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(bgColor)
             .border(
@@ -269,6 +396,46 @@ private fun ThemeOptionCard(
                 color = textColor,
                 fontSize = 11.sp,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+            )
+        }
+    }
+}
+
+@Composable
+private fun PillOptionCard(
+    title: String,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val chipBg by animateColorAsState(
+        targetValue = if (isSelected) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
+        label = "PillBg"
+    )
+    val chipBorder by animateColorAsState(
+        targetValue = if (isSelected) AntiqueGold else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+        label = "PillBorder"
+    )
+    val chipText by animateColorAsState(
+        targetValue = if (isSelected) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+        label = "PillText"
+    )
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = chipBg,
+        border = BorderStroke(1.dp, chipBorder),
+        modifier = modifier.clickable(onClick = onClick)
+    ) {
+        Box(
+            modifier = Modifier.padding(vertical = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                color = chipText
             )
         }
     }
