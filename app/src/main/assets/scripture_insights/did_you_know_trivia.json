@@ -3409,6 +3409,2166 @@
       "chapter": 3,
       "verseNumber": 27,
       "anchorCanonicalKey": "PRO 3:27"
+    },
+    {
+      "id": "trivia_161",
+      "category": "GOSPELS",
+      "question": "In which town did Jesus grow up after Joseph and Mary returned from Egypt?",
+      "options": [
+        "Bethlehem",
+        "Nazareth",
+        "Capernaum",
+        "Bethany"
+      ],
+      "correctIndex": 1,
+      "explanation": "Matthew 2:23 notes that Joseph settled in Nazareth so Jesus would be called a Nazarene.",
+      "scriptureReference": "Matthew 2:23",
+      "bookId": "MAT",
+      "chapter": 2,
+      "verseNumber": 23,
+      "anchorCanonicalKey": "MAT 2:23"
+    },
+    {
+      "id": "trivia_162",
+      "category": "GOSPELS",
+      "question": "What were the three gifts the Magi presented to the young Jesus?",
+      "options": [
+        "Silver, linen, and cedar",
+        "Gold, frankincense, and myrrh",
+        "Honey, oil, and wheat",
+        "Rubies, pearls, and balm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each gift carried royal, priestly, and sacrificial symbolism pointing to who Jesus is.",
+      "scriptureReference": "Matthew 2:11",
+      "bookId": "MAT",
+      "chapter": 2,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "MAT 2:11"
+    },
+    {
+      "id": "trivia_163",
+      "category": "GOSPELS",
+      "question": "Which angel appeared to Mary in Nazareth to announce she would bear Jesus?",
+      "options": [
+        "Michael",
+        "Gabriel",
+        "Raphael",
+        "Uriel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gabriel had appeared six months earlier to Zechariah and now greeted Mary with God's favor.",
+      "scriptureReference": "Luke 1:26–28",
+      "bookId": "LUK",
+      "chapter": 1,
+      "verseNumber": 26,
+      "anchorCanonicalKey": "LUK 1:26"
+    },
+    {
+      "id": "trivia_164",
+      "category": "GOSPELS",
+      "question": "Who was the elderly prophetess who gave thanks when baby Jesus was presented in the temple?",
+      "options": [
+        "Elizabeth",
+        "Anna",
+        "Joanna",
+        "Salome"
+      ],
+      "correctIndex": 1,
+      "explanation": "Anna, an eighty-four-year-old widow devoted to fasting and prayer, spoke about Jesus to all awaiting redemption.",
+      "scriptureReference": "Luke 2:36–38",
+      "bookId": "LUK",
+      "chapter": 2,
+      "verseNumber": 36,
+      "anchorCanonicalKey": "LUK 2:36"
+    },
+    {
+      "id": "trivia_165",
+      "category": "GOSPELS",
+      "question": "How old was Jesus when Mary and Joseph found Him discussing Scripture with teachers in the temple?",
+      "options": [
+        "Eight",
+        "Ten",
+        "Twelve",
+        "Fifteen"
+      ],
+      "correctIndex": 2,
+      "explanation": "At twelve years old during Passover, Jesus amazed the temple teachers with His understanding.",
+      "scriptureReference": "Luke 2:42–47",
+      "bookId": "LUK",
+      "chapter": 2,
+      "verseNumber": 42,
+      "anchorCanonicalKey": "LUK 2:42"
+    },
+    {
+      "id": "trivia_166",
+      "category": "GOSPELS",
+      "question": "Which disciple brought his brother Simon Peter to meet Jesus?",
+      "options": [
+        "Philip",
+        "Andrew",
+        "James",
+        "Nathanael"
+      ],
+      "correctIndex": 1,
+      "explanation": "Andrew immediately found Simon and declared, 'We have found the Messiah!'",
+      "scriptureReference": "John 1:40–42",
+      "bookId": "JHN",
+      "chapter": 1,
+      "verseNumber": 41,
+      "anchorCanonicalKey": "JHN 1:41"
+    },
+    {
+      "id": "trivia_167",
+      "category": "GOSPELS",
+      "question": "Under what kind of tree did Jesus say He saw Nathanael before Philip called him?",
+      "options": [
+        "An olive tree",
+        "A fig tree",
+        "A cedar tree",
+        "A sycamore tree"
+      ],
+      "correctIndex": 1,
+      "explanation": "Amazed that Jesus knew him from afar, Nathanael confessed Him as Son of God and King of Israel.",
+      "scriptureReference": "John 1:48–49",
+      "bookId": "JHN",
+      "chapter": 1,
+      "verseNumber": 48,
+      "anchorCanonicalKey": "JHN 1:48"
+    },
+    {
+      "id": "trivia_168",
+      "category": "GOSPELS",
+      "question": "How did four friends bring a paralyzed man to Jesus when the house in Capernaum was packed?",
+      "options": [
+        "Through a back cellar",
+        "By lowering him through the roof",
+        "By waiting until midnight",
+        "By carrying him in a boat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seeing their bold faith, Jesus first forgave the man's sins and then healed his legs.",
+      "scriptureReference": "Mark 2:3–5",
+      "bookId": "MRK",
+      "chapter": 2,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "MRK 2:4"
+    },
+    {
+      "id": "trivia_169",
+      "category": "GOSPELS",
+      "question": "What was Matthew's other name in Mark and Luke's Gospels?",
+      "options": [
+        "Cephas",
+        "Levi",
+        "Silas",
+        "Justus"
+      ],
+      "correctIndex": 1,
+      "explanation": "Levi, son of Alphaeus, left his tax booth immediately when Jesus said, 'Follow Me.'",
+      "scriptureReference": "Luke 5:27",
+      "bookId": "LUK",
+      "chapter": 5,
+      "verseNumber": 27,
+      "anchorCanonicalKey": "LUK 5:27"
+    },
+    {
+      "id": "trivia_170",
+      "category": "GOSPELS",
+      "question": "Whose mother-in-law did Jesus heal of a high fever in Capernaum?",
+      "options": [
+        "Andrew's",
+        "Peter's",
+        "John's",
+        "Philip's"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jesus took her by the hand, the fever left instantly, and she rose to serve them.",
+      "scriptureReference": "Mark 1:30–31",
+      "bookId": "MRK",
+      "chapter": 1,
+      "verseNumber": 30,
+      "anchorCanonicalKey": "MRK 1:30"
+    },
+    {
+      "id": "trivia_171",
+      "category": "GOSPELS",
+      "question": "Which synagogue leader fell at Jesus' feet begging Him to heal his dying twelve-year-old daughter?",
+      "options": [
+        "Nicodemus",
+        "Jairus",
+        "Caiaphas",
+        "Gamaliel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Even after messengers said she had died, Jesus told Jairus, 'Do not be afraid; only believe,' and raised her.",
+      "scriptureReference": "Mark 5:22–23",
+      "bookId": "MRK",
+      "chapter": 5,
+      "verseNumber": 22,
+      "anchorCanonicalKey": "MRK 5:22"
+    },
+    {
+      "id": "trivia_172",
+      "category": "GOSPELS",
+      "question": "How many years had the bleeding woman suffered before touching the fringe of Jesus' cloak?",
+      "options": [
+        "Three years",
+        "Seven years",
+        "Twelve years",
+        "Twenty years"
+      ],
+      "correctIndex": 2,
+      "explanation": "After twelve years of suffering, she touched His garment in faith and heard Jesus call her 'Daughter.'",
+      "scriptureReference": "Mark 5:25–34",
+      "bookId": "MRK",
+      "chapter": 5,
+      "verseNumber": 25,
+      "anchorCanonicalKey": "MRK 5:25"
+    },
+    {
+      "id": "trivia_173",
+      "category": "GOSPELS",
+      "question": "What did Jesus say to calm the raging storm on the Sea of Galilee?",
+      "options": [
+        "'Rise up, O sea!'",
+        "'Peace! Be still!'",
+        "'Let the wind pass!'",
+        "'Fear not the waves!'"
+      ],
+      "correctIndex": 1,
+      "explanation": "Instantly the wind died down and the sea became completely calm, leaving the disciples in awe.",
+      "scriptureReference": "Mark 4:39",
+      "bookId": "MRK",
+      "chapter": 4,
+      "verseNumber": 39,
+      "anchorCanonicalKey": "MRK 4:39"
+    },
+    {
+      "id": "trivia_174",
+      "category": "GOSPELS",
+      "question": "Which disciple stepped out of the boat to walk toward Jesus on the water?",
+      "options": [
+        "John",
+        "Peter",
+        "James",
+        "Thomas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Peter walked on water while watching Jesus, and when he began to sink, Jesus immediately reached out and caught him.",
+      "scriptureReference": "Matthew 14:28–31",
+      "bookId": "MAT",
+      "chapter": 14,
+      "verseNumber": 29,
+      "anchorCanonicalKey": "MAT 14:29"
+    },
+    {
+      "id": "trivia_175",
+      "category": "GOSPELS",
+      "question": "Which three disciples witnessed Jesus' Transfiguration on the high mountain?",
+      "options": [
+        "Peter, Andrew, and Philip",
+        "Peter, James, and John",
+        "Matthew, Mark, and Luke",
+        "Thomas, Judas, and Simon"
+      ],
+      "correctIndex": 1,
+      "explanation": "Peter, James, and John saw Jesus shining dazzling white alongside Moses and Elijah.",
+      "scriptureReference": "Matthew 17:1–3",
+      "bookId": "MAT",
+      "chapter": 17,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "MAT 17:1"
+    },
+    {
+      "id": "trivia_176",
+      "category": "GOSPELS",
+      "question": "What coin did Peter find inside a fish's mouth to pay the temple tax for himself and Jesus?",
+      "options": [
+        "Two copper lepta",
+        "A four-drachma silver coin",
+        "A Roman denarius",
+        "A golden shekel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jesus instructed Peter to cast a line, and the first fish held the exact coin needed for both of them.",
+      "scriptureReference": "Matthew 17:27",
+      "bookId": "MAT",
+      "chapter": 17,
+      "verseNumber": 27,
+      "anchorCanonicalKey": "MAT 17:27"
+    },
+    {
+      "id": "trivia_177",
+      "category": "GOSPELS",
+      "question": "How long had the paralyzed man at the Pool of Bethesda been an invalid before Jesus healed him?",
+      "options": [
+        "Twelve years",
+        "Eighteen years",
+        "Thirty-eight years",
+        "Forty years"
+      ],
+      "correctIndex": 2,
+      "explanation": "Jesus asked, 'Do you want to get well?' and told him to pick up his mat and walk.",
+      "scriptureReference": "John 5:5–8",
+      "bookId": "JHN",
+      "chapter": 5,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "JHN 5:5"
+    },
+    {
+      "id": "trivia_178",
+      "category": "GOSPELS",
+      "question": "In which village did Jesus raise a widow's only son during his funeral procession?",
+      "options": [
+        "Cana",
+        "Nain",
+        "Bethsaida",
+        "Emmaus"
+      ],
+      "correctIndex": 1,
+      "explanation": "Moved with deep compassion for the weeping mother, Jesus touched the bier and restored her son to life.",
+      "scriptureReference": "Luke 7:11–15",
+      "bookId": "LUK",
+      "chapter": 7,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "LUK 7:11"
+    },
+    {
+      "id": "trivia_179",
+      "category": "GOSPELS",
+      "question": "Who anointed Jesus' feet with expensive nard perfume in Bethany before His burial?",
+      "options": [
+        "Martha",
+        "Mary of Bethany",
+        "Joanna",
+        "Susanna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mary poured out a pound of pure nard and wiped His feet with her hair, filling the whole house with fragrance.",
+      "scriptureReference": "John 12:3",
+      "bookId": "JHN",
+      "chapter": 12,
+      "verseNumber": 3,
+      "anchorCanonicalKey": "JHN 12:3"
+    },
+    {
+      "id": "trivia_180",
+      "category": "GOSPELS",
+      "question": "For how many pieces of silver did Judas Iscariot agree to betray Jesus?",
+      "options": [
+        "Ten",
+        "Twenty",
+        "Thirty",
+        "Fifty"
+      ],
+      "correctIndex": 2,
+      "explanation": "Thirty pieces of silver fulfilled Zechariah's prophecy of the shepherd's wage.",
+      "scriptureReference": "Matthew 26:15",
+      "bookId": "MAT",
+      "chapter": 26,
+      "verseNumber": 15,
+      "anchorCanonicalKey": "MAT 26:15"
+    },
+    {
+      "id": "trivia_181",
+      "category": "GOSPELS",
+      "question": "In which garden on the Mount of Olives did Jesus pray on the night He was arrested?",
+      "options": [
+        "Eden",
+        "Gethsemane",
+        "Kidron",
+        "Siloam"
+      ],
+      "correctIndex": 1,
+      "explanation": "In Gethsemane—meaning 'oil press'—Jesus prayed, 'Not My will, but Yours be done.'",
+      "scriptureReference": "Matthew 26:36",
+      "bookId": "MAT",
+      "chapter": 26,
+      "verseNumber": 36,
+      "anchorCanonicalKey": "MAT 26:36"
+    },
+    {
+      "id": "trivia_182",
+      "category": "GOSPELS",
+      "question": "Whose right ear did Peter cut off in Gethsemane before Jesus immediately healed it?",
+      "options": [
+        "Caiaphas",
+        "Malchus",
+        "Barabbas",
+        "Longinus"
+      ],
+      "correctIndex": 1,
+      "explanation": "John names the high priest's servant Malchus, and Luke records Jesus gently touching and healing his ear.",
+      "scriptureReference": "John 18:10",
+      "bookId": "JHN",
+      "chapter": 18,
+      "verseNumber": 10,
+      "anchorCanonicalKey": "JHN 18:10"
+    },
+    {
+      "id": "trivia_183",
+      "category": "GOSPELS",
+      "question": "Which prisoner did the crowd demand Pontius Pilate release instead of Jesus?",
+      "options": [
+        "Simon",
+        "Barabbas",
+        "Herod",
+        "Demas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Barabbas—literally 'son of the father'—went free while the true Son of the Father went to the cross.",
+      "scriptureReference": "Matthew 27:21",
+      "bookId": "MAT",
+      "chapter": 27,
+      "verseNumber": 21,
+      "anchorCanonicalKey": "MAT 27:21"
+    },
+    {
+      "id": "trivia_184",
+      "category": "GOSPELS",
+      "question": "What does the Aramaic name 'Golgotha' mean?",
+      "options": [
+        "Hill of Olives",
+        "Place of the Skull",
+        "Valley of Peace",
+        "Gate of Mercy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Outside Jerusalem's wall at Golgotha (Calvary), Jesus was crucified between two criminals.",
+      "scriptureReference": "John 19:17",
+      "bookId": "JHN",
+      "chapter": 19,
+      "verseNumber": 17,
+      "anchorCanonicalKey": "JHN 19:17"
+    },
+    {
+      "id": "trivia_185",
+      "category": "GOSPELS",
+      "question": "What did Jesus promise the repentant criminal hanging beside Him on the cross?",
+      "options": [
+        "'You will walk free tomorrow'",
+        "'Today you will be with Me in Paradise'",
+        "'Your family will be blessed'",
+        "'Wait seven days for deliverance'"
+      ],
+      "correctIndex": 1,
+      "explanation": "Even in His final agony, Jesus poured out immediate assurance of salvation to a humble cry for mercy.",
+      "scriptureReference": "Luke 23:43",
+      "bookId": "LUK",
+      "chapter": 23,
+      "verseNumber": 43,
+      "anchorCanonicalKey": "LUK 23:43"
+    },
+    {
+      "id": "trivia_186",
+      "category": "GOSPELS",
+      "question": "Which wealthy council member donated his own unused rock-cut tomb for Jesus' burial?",
+      "options": [
+        "Nicodemus",
+        "Joseph of Arimathea",
+        "Zacchaeus",
+        "Gamaliel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Joseph of Arimathea boldly asked Pilate for Jesus' body and laid Him in a new tomb alongside Nicodemus.",
+      "scriptureReference": "Matthew 27:57–60",
+      "bookId": "MAT",
+      "chapter": 27,
+      "verseNumber": 57,
+      "anchorCanonicalKey": "MAT 27:57"
+    },
+    {
+      "id": "trivia_187",
+      "category": "GOSPELS",
+      "question": "What did the Roman centurion exclaim when he saw how Jesus died on the cross?",
+      "options": [
+        "'We have made a mistake'",
+        "'Surely this man was the Son of God!'",
+        "'Bring down the sign!'",
+        "'Call the governor!'"
+      ],
+      "correctIndex": 1,
+      "explanation": "Watching the darkness, earthquake, and Christ's final cry, a Gentile soldier became the first witness to confess Him.",
+      "scriptureReference": "Mark 15:39",
+      "bookId": "MRK",
+      "chapter": 15,
+      "verseNumber": 39,
+      "anchorCanonicalKey": "MRK 15:39"
+    },
+    {
+      "id": "trivia_188",
+      "category": "GOSPELS",
+      "question": "Which two disciples raced to the empty tomb after Mary Magdalene brought the news?",
+      "options": [
+        "James and Andrew",
+        "Peter and John",
+        "Thomas and Philip",
+        "Matthew and Jude"
+      ],
+      "correctIndex": 1,
+      "explanation": "John outran Peter to the entrance, while Peter stepped straight inside to see the neatly folded burial cloths.",
+      "scriptureReference": "John 20:3–6",
+      "bookId": "JHN",
+      "chapter": 20,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "JHN 20:4"
+    },
+    {
+      "id": "trivia_189",
+      "category": "GOSPELS",
+      "question": "How did the two Emmaus disciples finally recognize the risen Jesus at their table?",
+      "options": [
+        "By His robe",
+        "When He broke the bread",
+        "When He sang a psalm",
+        "By a flash of lightning"
+      ],
+      "correctIndex": 1,
+      "explanation": "As Jesus blessed and broke the bread, their eyes opened—and they rushed seven miles back to Jerusalem.",
+      "scriptureReference": "Luke 24:30–31",
+      "bookId": "LUK",
+      "chapter": 24,
+      "verseNumber": 30,
+      "anchorCanonicalKey": "LUK 24:30"
+    },
+    {
+      "id": "trivia_190",
+      "category": "GOSPELS",
+      "question": "How many large fish did the disciples catch on the right side of the boat in John 21?",
+      "options": [
+        "72",
+        "100",
+        "153",
+        "200"
+      ],
+      "correctIndex": 2,
+      "explanation": "Even with 153 large fish hauled ashore at Jesus' command, the net was not torn.",
+      "scriptureReference": "John 21:11",
+      "bookId": "JHN",
+      "chapter": 21,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "JHN 21:11"
+    },
+    {
+      "id": "trivia_191",
+      "category": "OLD_TESTAMENT",
+      "question": "On which day of Creation did God create the sun, moon, and stars?",
+      "options": [
+        "Day One",
+        "Day Two",
+        "Day Four",
+        "Day Six"
+      ],
+      "correctIndex": 2,
+      "explanation": "Light appeared on Day One, and the celestial lights governing day, night, and seasons were set on Day Four.",
+      "scriptureReference": "Genesis 1:14–19",
+      "bookId": "GEN",
+      "chapter": 1,
+      "verseNumber": 16,
+      "anchorCanonicalKey": "GEN 1:16"
+    },
+    {
+      "id": "trivia_192",
+      "category": "OLD_TESTAMENT",
+      "question": "What were the names of Noah's three sons who entered the ark with him?",
+      "options": [
+        "Cain, Abel, and Seth",
+        "Shem, Ham, and Japheth",
+        "Reuben, Judah, and Levi",
+        "Abraham, Nahor, and Haran"
+      ],
+      "correctIndex": 1,
+      "explanation": "From Shem, Ham, and Japheth, the earth was repopulated after the floodwaters receded.",
+      "scriptureReference": "Genesis 6:10",
+      "bookId": "GEN",
+      "chapter": 6,
+      "verseNumber": 10,
+      "anchorCanonicalKey": "GEN 6:10"
+    },
+    {
+      "id": "trivia_193",
+      "category": "OLD_TESTAMENT",
+      "question": "What bird returned to Noah's ark carrying a freshly plucked olive leaf?",
+      "options": [
+        "A raven",
+        "A dove",
+        "An eagle",
+        "A sparrow"
+      ],
+      "correctIndex": 1,
+      "explanation": "The dove's olive leaf signaled that the floodwaters had subsided and new life was sprouting.",
+      "scriptureReference": "Genesis 8:11",
+      "bookId": "GEN",
+      "chapter": 8,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "GEN 8:11"
+    },
+    {
+      "id": "trivia_194",
+      "category": "OLD_TESTAMENT",
+      "question": "Where did God confuse human languages when people tried to build a tower to the heavens?",
+      "options": [
+        "Ur",
+        "Babel",
+        "Nineveh",
+        "Sodom"
+      ],
+      "correctIndex": 1,
+      "explanation": "At Babel, the Lord scattered humanity across the earth, later reversed in grace at Pentecost.",
+      "scriptureReference": "Genesis 11:9",
+      "bookId": "GEN",
+      "chapter": 11,
+      "verseNumber": 9,
+      "anchorCanonicalKey": "GEN 11:9"
+    },
+    {
+      "id": "trivia_195",
+      "category": "OLD_TESTAMENT",
+      "question": "What does Abraham's son Isaac's name mean in Hebrew?",
+      "options": [
+        "'God hears'",
+        "'He laughs'",
+        "'Prince with God'",
+        "'Beloved'"
+      ],
+      "correctIndex": 1,
+      "explanation": "Both Abraham and Sarah laughed in astonishment at God's promise of a son in their old age.",
+      "scriptureReference": "Genesis 21:6",
+      "bookId": "GEN",
+      "chapter": 21,
+      "verseNumber": 6,
+      "anchorCanonicalKey": "GEN 21:6"
+    },
+    {
+      "id": "trivia_196",
+      "category": "OLD_TESTAMENT",
+      "question": "For what did Esau trade away his birthright to his twin brother Jacob?",
+      "options": [
+        "A flock of sheep",
+        "A bowl of red lentil stew",
+        "A golden ring",
+        "A cedar tent"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hungry from the field, Esau despised his long-term inheritance for one immediate meal.",
+      "scriptureReference": "Genesis 25:34",
+      "bookId": "GEN",
+      "chapter": 25,
+      "verseNumber": 34,
+      "anchorCanonicalKey": "GEN 25:34"
+    },
+    {
+      "id": "trivia_197",
+      "category": "OLD_TESTAMENT",
+      "question": "How many years in total did Jacob work for Laban to marry both Leah and Rachel?",
+      "options": [
+        "Seven years",
+        "Ten years",
+        "Fourteen years",
+        "Twenty years"
+      ],
+      "correctIndex": 2,
+      "explanation": "Jacob served seven years—which seemed like a few days because of his love for Rachel—and seven more after Laban's deception.",
+      "scriptureReference": "Genesis 29:27–30",
+      "bookId": "GEN",
+      "chapter": 29,
+      "verseNumber": 27,
+      "anchorCanonicalKey": "GEN 29:27"
+    },
+    {
+      "id": "trivia_198",
+      "category": "OLD_TESTAMENT",
+      "question": "Whose dream of seven fat cows and seven thin cows did Joseph interpret in Egypt?",
+      "options": [
+        "Potiphar's",
+        "Pharaoh's",
+        "The cupbearer's",
+        "The baker's"
+      ],
+      "correctIndex": 1,
+      "explanation": "Joseph revealed seven years of abundance followed by seven years of severe famine, saving countless lives.",
+      "scriptureReference": "Genesis 41:25–27",
+      "bookId": "GEN",
+      "chapter": 41,
+      "verseNumber": 25,
+      "anchorCanonicalKey": "GEN 41:25"
+    },
+    {
+      "id": "trivia_199",
+      "category": "OLD_TESTAMENT",
+      "question": "Who watched over baby Moses from the riverbank as his basket floated among the reeds?",
+      "options": [
+        "Zipporah",
+        "Miriam",
+        "Deborah",
+        "Rachel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Moses' quick-thinking sister Miriam offered Pharaoh's daughter a Hebrew nurse—Moses' own mother!",
+      "scriptureReference": "Exodus 2:4–8",
+      "bookId": "EXO",
+      "chapter": 2,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "EXO 2:4"
+    },
+    {
+      "id": "trivia_200",
+      "category": "OLD_TESTAMENT",
+      "question": "Who held up Moses' tired arms on the hilltop while Israel battled the Amalekites?",
+      "options": [
+        "Joshua and Caleb",
+        "Aaron and Hur",
+        "Eleazar and Phinehas",
+        "Nadab and Abihu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seated on a stone with Aaron on one side and Hur on the other, Moses' uplifted hands modeled supportive community.",
+      "scriptureReference": "Exodus 17:12",
+      "bookId": "EXO",
+      "chapter": 17,
+      "verseNumber": 12,
+      "anchorCanonicalKey": "EXO 17:12"
+    },
+    {
+      "id": "trivia_201",
+      "category": "OLD_TESTAMENT",
+      "question": "Which two spies brought back a courageous, faith-filled report after exploring Canaan?",
+      "options": [
+        "Aaron and Miriam",
+        "Joshua and Caleb",
+        "Gideon and Barak",
+        "Othniel and Ehud"
+      ],
+      "correctIndex": 1,
+      "explanation": "While ten spies feared the giants, Joshua and Caleb trusted the Lord to bring Israel safely into the land.",
+      "scriptureReference": "Numbers 14:6–9",
+      "bookId": "NUM",
+      "chapter": 14,
+      "verseNumber": 6,
+      "anchorCanonicalKey": "NUM 14:6"
+    },
+    {
+      "id": "trivia_202",
+      "category": "OLD_TESTAMENT",
+      "question": "Whose donkey spoke aloud after seeing the Angel of the Lord blocking the narrow road?",
+      "options": [
+        "Ahab's",
+        "Balaam's",
+        "Saul's",
+        "Gehazi's"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Lord opened the donkey's mouth to spare Balaam from the angel's drawn sword.",
+      "scriptureReference": "Numbers 22:28",
+      "bookId": "NUM",
+      "chapter": 22,
+      "verseNumber": 28,
+      "anchorCanonicalKey": "NUM 22:28"
+    },
+    {
+      "id": "trivia_203",
+      "category": "OLD_TESTAMENT",
+      "question": "On which mountain did Moses view the Promised Land from afar before his death?",
+      "options": [
+        "Mount Sinai",
+        "Mount Nebo",
+        "Mount Carmel",
+        "Mount Hermon"
+      ],
+      "correctIndex": 1,
+      "explanation": "From Mount Nebo in Moab, the Lord showed Moses the entire Promised Land before burying him.",
+      "scriptureReference": "Deuteronomy 34:1",
+      "bookId": "DEU",
+      "chapter": 34,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "DEU 34:1"
+    },
+    {
+      "id": "trivia_204",
+      "category": "OLD_TESTAMENT",
+      "question": "Which river parted its waters so Israel could cross on dry ground into the Promised Land?",
+      "options": [
+        "The Nile",
+        "The Jordan",
+        "The Euphrates",
+        "The Kishon"
+      ],
+      "correctIndex": 1,
+      "explanation": "As the priests carrying the Ark stepped into the flooded Jordan, the waters stood still upstream.",
+      "scriptureReference": "Joshua 3:15–17",
+      "bookId": "JOS",
+      "chapter": 3,
+      "verseNumber": 17,
+      "anchorCanonicalKey": "JOS 3:17"
+    },
+    {
+      "id": "trivia_205",
+      "category": "OLD_TESTAMENT",
+      "question": "Who was the left-handed judge who delivered Israel from Moabite oppression?",
+      "options": [
+        "Gideon",
+        "Ehud",
+        "Samson",
+        "Jephthah"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ehud brought eighty years of peace to the land of Israel.",
+      "scriptureReference": "Judges 3:15",
+      "bookId": "JDG",
+      "chapter": 3,
+      "verseNumber": 15,
+      "anchorCanonicalKey": "JDG 3:15"
+    },
+    {
+      "id": "trivia_206",
+      "category": "OLD_TESTAMENT",
+      "question": "Whose devoted mother prayed silently at Shiloh and dedicated her son to serve the Lord?",
+      "options": [
+        "Ruth",
+        "Hannah",
+        "Abigail",
+        "Bathsheba"
+      ],
+      "correctIndex": 1,
+      "explanation": "God answered Hannah's tearful prayer with Samuel, one of Israel's greatest prophets.",
+      "scriptureReference": "1 Samuel 1:27–28",
+      "bookId": "1SA",
+      "chapter": 1,
+      "verseNumber": 27,
+      "anchorCanonicalKey": "1SA 1:27"
+    },
+    {
+      "id": "trivia_207",
+      "category": "OLD_TESTAMENT",
+      "question": "Who was King Saul's son who formed a deeply loyal covenant friendship with David?",
+      "options": [
+        "Ish-bosheth",
+        "Jonathan",
+        "Absalom",
+        "Abner"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jonathan loved David as his own soul, protecting him and strengthening his faith in God.",
+      "scriptureReference": "1 Samuel 18:1–3",
+      "bookId": "1SA",
+      "chapter": 18,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "1SA 18:1"
+    },
+    {
+      "id": "trivia_208",
+      "category": "OLD_TESTAMENT",
+      "question": "Which wise woman prevented David from shedding blood by bringing food and calm counsel?",
+      "options": [
+        "Michal",
+        "Abigail",
+        "Tamar",
+        "Huldah"
+      ],
+      "correctIndex": 1,
+      "explanation": "Abigail's humility and foresight kept David from avenging himself against her foolish husband Nabal.",
+      "scriptureReference": "1 Samuel 25:32–33",
+      "bookId": "1SA",
+      "chapter": 25,
+      "verseNumber": 32,
+      "anchorCanonicalKey": "1SA 25:32"
+    },
+    {
+      "id": "trivia_209",
+      "category": "OLD_TESTAMENT",
+      "question": "Which prophet was fed bread and meat by ravens beside the Brook Kerith during a drought?",
+      "options": [
+        "Isaiah",
+        "Elijah",
+        "Jeremiah",
+        "Ezekiel"
+      ],
+      "correctIndex": 1,
+      "explanation": "God miraculously sustained Elijah morning and evening before sending him to the widow of Zarephath.",
+      "scriptureReference": "1 Kings 17:4–6",
+      "bookId": "1KI",
+      "chapter": 17,
+      "verseNumber": 6,
+      "anchorCanonicalKey": "1KI 17:6"
+    },
+    {
+      "id": "trivia_210",
+      "category": "OLD_TESTAMENT",
+      "question": "What did Elisha ask to inherit from Elijah right before Elijah was taken up in a whirlwind?",
+      "options": [
+        "His silver staff",
+        "A double portion of his spirit",
+        "His royal scroll",
+        "His sandals"
+      ],
+      "correctIndex": 1,
+      "explanation": "Asking for the firstborn's double portion, Elisha picked up Elijah's cloak and carried on his prophetic ministry.",
+      "scriptureReference": "2 Kings 2:9",
+      "bookId": "2KI",
+      "chapter": 2,
+      "verseNumber": 9,
+      "anchorCanonicalKey": "2KI 2:9"
+    },
+    {
+      "id": "trivia_211",
+      "category": "OLD_TESTAMENT",
+      "question": "Which young king of Judah began reigning at just eight years old and rediscovered God's Law?",
+      "options": [
+        "Hezekiah",
+        "Josiah",
+        "Uzziah",
+        "Jehoshaphat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Josiah humbled himself when the lost scroll was read and led a sweeping return to the Lord.",
+      "scriptureReference": "2 Kings 22:1–2",
+      "bookId": "2KI",
+      "chapter": 22,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "2KI 22:1"
+    },
+    {
+      "id": "trivia_212",
+      "category": "OLD_TESTAMENT",
+      "question": "Which scribe devoted himself to studying, obeying, and teaching the Law of the Lord in Jerusalem?",
+      "options": [
+        "Nehemiah",
+        "Ezra",
+        "Haggai",
+        "Malachi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ezra 7:10 gives a timeless model for every Bible student: study, practice, and teach.",
+      "scriptureReference": "Ezra 7:10",
+      "bookId": "EZR",
+      "chapter": 7,
+      "verseNumber": 10,
+      "anchorCanonicalKey": "EZR 7:10"
+    },
+    {
+      "id": "trivia_213",
+      "category": "OLD_TESTAMENT",
+      "question": "Who was Esther's faithful cousin who uncovered a plot against the king and urged her to speak up?",
+      "options": [
+        "Haman",
+        "Mordecai",
+        "Daniel",
+        "Baruch"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mordecai's courage and Esther's bravery saved the Jewish people across the entire Persian empire.",
+      "scriptureReference": "Esther 4:13–14",
+      "bookId": "EST",
+      "chapter": 4,
+      "verseNumber": 13,
+      "anchorCanonicalKey": "EST 4:13"
+    },
+    {
+      "id": "trivia_214",
+      "category": "OLD_TESTAMENT",
+      "question": "In Isaiah 6, what did the seraphim cry out continuously around God's heavenly throne?",
+      "options": [
+        "'Glory to the Highest'",
+        "'Holy, holy, holy is the Lord of Hosts'",
+        "'Great is Your faithfulness'",
+        "'Praise the Creator'"
+      ],
+      "correctIndex": 1,
+      "explanation": "Overwhelmed by God's holiness and cleansed by a burning coal, Isaiah answered, 'Here am I. Send me!'",
+      "scriptureReference": "Isaiah 6:3",
+      "bookId": "ISA",
+      "chapter": 6,
+      "verseNumber": 3,
+      "anchorCanonicalKey": "ISA 6:3"
+    },
+    {
+      "id": "trivia_215",
+      "category": "OLD_TESTAMENT",
+      "question": "Which prophet is often called the 'Weeping Prophet' for mourning over Jerusalem's fall?",
+      "options": [
+        "Isaiah",
+        "Jeremiah",
+        "Amos",
+        "Zechariah"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jeremiah's deep tears for his people also produced Lamentations' immortal promise of morning mercies.",
+      "scriptureReference": "Jeremiah 9:1",
+      "bookId": "JER",
+      "chapter": 9,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "JER 9:1"
+    },
+    {
+      "id": "trivia_216",
+      "category": "OLD_TESTAMENT",
+      "question": "Whose mysterious handwriting appeared on the palace wall during King Belshazzar's feast?",
+      "options": [
+        "A golden dove",
+        "Fingers of a human hand",
+        "A blazing pillar",
+        "A silver trumpet"
+      ],
+      "correctIndex": 1,
+      "explanation": "Daniel courageously translated 'Mene, Mene, Tekel, Parsin,' announcing Babylon's fall that very night.",
+      "scriptureReference": "Daniel 5:5",
+      "bookId": "DAN",
+      "chapter": 5,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "DAN 5:5"
+    },
+    {
+      "id": "trivia_217",
+      "category": "OLD_TESTAMENT",
+      "question": "Which prophet married Gomer as a living portrait of God's relentless covenant love for unfaithful Israel?",
+      "options": [
+        "Joel",
+        "Hosea",
+        "Obadiah",
+        "Micah"
+      ],
+      "correctIndex": 1,
+      "explanation": "Through heartbreak and redemption, Hosea revealed a God who never gives up on pursuing His people.",
+      "scriptureReference": "Hosea 3:1",
+      "bookId": "HOS",
+      "chapter": 3,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "HOS 3:1"
+    },
+    {
+      "id": "trivia_218",
+      "category": "OLD_TESTAMENT",
+      "question": "Which shepherd and sycamore-fig farmer from Tekoa preached 'Let justice roll on like a river'?",
+      "options": [
+        "Amos",
+        "Micah",
+        "Nahum",
+        "Habakkuk"
+      ],
+      "correctIndex": 0,
+      "explanation": "God called Amos straight from tending flocks to confront empty worship paired with injustice.",
+      "scriptureReference": "Amos 5:24",
+      "bookId": "AMO",
+      "chapter": 5,
+      "verseNumber": 24,
+      "anchorCanonicalKey": "AMO 5:24"
+    },
+    {
+      "id": "trivia_219",
+      "category": "OLD_TESTAMENT",
+      "question": "Which prophet asked, 'What does the Lord require of you? To act justly, love mercy, and walk humbly'?",
+      "options": [
+        "Isaiah",
+        "Micah",
+        "Zephaniah",
+        "Haggai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Micah 6:8 distills true covenant faithfulness into three clear, timeless postures.",
+      "scriptureReference": "Micah 6:8",
+      "bookId": "MIC",
+      "chapter": 6,
+      "verseNumber": 8,
+      "anchorCanonicalKey": "MIC 6:8"
+    },
+    {
+      "id": "trivia_220",
+      "category": "OLD_TESTAMENT",
+      "question": "Which prophet declared that the Mighty Warrior delights over His people and rejoices over them with singing?",
+      "options": [
+        "Habakkuk",
+        "Zephaniah",
+        "Malachi",
+        "Nahum"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zephaniah 3:17 offers one of Scripture's tenderest pictures of God's singing love.",
+      "scriptureReference": "Zephaniah 3:17",
+      "bookId": "ZEP",
+      "chapter": 3,
+      "verseNumber": 17,
+      "anchorCanonicalKey": "ZEP 3:17"
+    },
+    {
+      "id": "trivia_221",
+      "category": "THREADS",
+      "question": "In Genesis 22, what substituted for Isaac on Mount Moriah, foreshadowing Christ?",
+      "options": [
+        "A white dove",
+        "A ram caught by its horns in a thicket",
+        "A young bull",
+        "Two turtledoves"
+      ],
+      "correctIndex": 1,
+      "explanation": "Abraham named the place 'The Lord Will Provide,' pointing centuries ahead to God providing His own Lamb.",
+      "scriptureReference": "Genesis 22:13–14",
+      "bookId": "GEN",
+      "chapter": 22,
+      "verseNumber": 13,
+      "anchorCanonicalKey": "GEN 22:13"
+    },
+    {
+      "id": "trivia_222",
+      "category": "THREADS",
+      "question": "Which Old Testament prophet foretold a voice crying in the wilderness to prepare the way of the Lord?",
+      "options": [
+        "Isaiah",
+        "Jeremiah",
+        "Ezekiel",
+        "Daniel"
+      ],
+      "correctIndex": 0,
+      "explanation": "All four Gospels quote Isaiah 40:3 to introduce John the Baptist announcing Jesus' arrival.",
+      "scriptureReference": "Isaiah 40:3",
+      "bookId": "ISA",
+      "chapter": 40,
+      "verseNumber": 3,
+      "anchorCanonicalKey": "ISA 40:3"
+    },
+    {
+      "id": "trivia_223",
+      "category": "THREADS",
+      "question": "Which book of the Bible did Jesus quote all three times when resisting Satan in the wilderness?",
+      "options": [
+        "Genesis",
+        "Leviticus",
+        "Deuteronomy",
+        "Proverbs"
+      ],
+      "correctIndex": 2,
+      "explanation": "Jesus answered every temptation from Deuteronomy 8 and 6, succeeding where Israel stumbled in the desert.",
+      "scriptureReference": "Matthew 4:4",
+      "bookId": "MAT",
+      "chapter": 4,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "MAT 4:4"
+    },
+    {
+      "id": "trivia_224",
+      "category": "THREADS",
+      "question": "What Old Testament feast was being celebrated when the Holy Spirit descended in Acts 2?",
+      "options": [
+        "Passover",
+        "Pentecost (Feast of Weeks)",
+        "Day of Atonement",
+        "Purim"
+      ],
+      "correctIndex": 1,
+      "explanation": "At Pentecost—fifty days after Passover—the harvest of firstfruits became the birth of the Spirit-filled church.",
+      "scriptureReference": "Acts 2:1–4",
+      "bookId": "ACT",
+      "chapter": 2,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "ACT 2:1"
+    },
+    {
+      "id": "trivia_225",
+      "category": "THREADS",
+      "question": "Which Old Testament king's eternal throne promise in 2 Samuel 7 is fulfilled in Jesus?",
+      "options": [
+        "Saul",
+        "David",
+        "Solomon",
+        "Hezekiah"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gabriel echoed 2 Samuel 7 directly to Mary, announcing Jesus would reign on David's throne forever.",
+      "scriptureReference": "Luke 1:32–33",
+      "bookId": "LUK",
+      "chapter": 1,
+      "verseNumber": 32,
+      "anchorCanonicalKey": "LUK 1:32"
+    },
+    {
+      "id": "trivia_226",
+      "category": "THREADS",
+      "question": "Which Old Testament prophet's 'Valley of Dry Bones' foreshadows God's Spirit bringing spiritual life?",
+      "options": [
+        "Isaiah",
+        "Ezekiel",
+        "Daniel",
+        "Joel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ezekiel 37 reveals God's breath reviving lifeless bones—fulfilled as Christ's Spirit makes dead hearts alive.",
+      "scriptureReference": "Ezekiel 37:14",
+      "bookId": "EZK",
+      "chapter": 37,
+      "verseNumber": 14,
+      "anchorCanonicalKey": "EZK 37:14"
+    },
+    {
+      "id": "trivia_227",
+      "category": "THREADS",
+      "question": "In Daniel 7, what title is given to the heavenly figure approaching the Ancient of Days on clouds?",
+      "options": [
+        "The Shepherd King",
+        "One like a Son of Man",
+        "The Angel of Peace",
+        "The Scribe of Heaven"
+      ],
+      "correctIndex": 1,
+      "explanation": "'Son of Man' became Jesus' favorite self-designation, uniting humble humanity with eternal heavenly authority.",
+      "scriptureReference": "Daniel 7:13–14",
+      "bookId": "DAN",
+      "chapter": 7,
+      "verseNumber": 13,
+      "anchorCanonicalKey": "DAN 7:13"
+    },
+    {
+      "id": "trivia_228",
+      "category": "THREADS",
+      "question": "Which Old Testament event does 1 Peter 3 compare to Christian baptism saving us through Christ?",
+      "options": [
+        "Crossing the Jordan",
+        "Noah's ark passing safely through water",
+        "Elijah on Mount Carmel",
+        "Naaman in the river"
+      ],
+      "correctIndex": 1,
+      "explanation": "Just as the ark carried Noah's family safely through judgment waters, union with the risen Christ brings us safely home.",
+      "scriptureReference": "1 Peter 3:20–21",
+      "bookId": "1PE",
+      "chapter": 3,
+      "verseNumber": 20,
+      "anchorCanonicalKey": "1PE 3:20"
+    },
+    {
+      "id": "trivia_229",
+      "category": "THREADS",
+      "question": "What Old Testament day of annual sacrifice does Hebrews 9 show Christ fulfilled 'once for all'?",
+      "options": [
+        "Feast of Trumpets",
+        "The Day of Atonement (Yom Kippur)",
+        "Feast of Tabernacles",
+        "New Moon"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unlike earthly high priests entering yearly with animal blood, Jesus entered heaven once with His own sacrifice.",
+      "scriptureReference": "Hebrews 9:12",
+      "bookId": "HEB",
+      "chapter": 9,
+      "verseNumber": 12,
+      "anchorCanonicalKey": "HEB 9:12"
+    },
+    {
+      "id": "trivia_230",
+      "category": "THREADS",
+      "question": "Which prophet foretold that God would write His law directly on human hearts in a New Covenant?",
+      "options": [
+        "Jeremiah",
+        "Amos",
+        "Jonah",
+        "Haggai"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jesus held up the Last Supper cup and declared it the New Covenant in His blood, fulfilling Jeremiah 31.",
+      "scriptureReference": "Jeremiah 31:33",
+      "bookId": "JER",
+      "chapter": 31,
+      "verseNumber": 33,
+      "anchorCanonicalKey": "JER 31:33"
+    },
+    {
+      "id": "trivia_231",
+      "category": "THREADS",
+      "question": "Which Gospel applies Isaiah 42 ('A bruised reed He will not break') directly to Jesus' gentle ministry?",
+      "options": [
+        "Matthew",
+        "Mark",
+        "Luke",
+        "John"
+      ],
+      "correctIndex": 0,
+      "explanation": "Matthew quotes Isaiah's Servant Song to highlight Christ's tender patience with weak and weary hearts.",
+      "scriptureReference": "Matthew 12:20",
+      "bookId": "MAT",
+      "chapter": 12,
+      "verseNumber": 20,
+      "anchorCanonicalKey": "MAT 12:20"
+    },
+    {
+      "id": "trivia_232",
+      "category": "THREADS",
+      "question": "Which Old Testament city's fall echoes in Revelation 18 as a symbol of proud human empires?",
+      "options": [
+        "Jericho",
+        "Babylon",
+        "Samaria",
+        "Hebron"
+      ],
+      "correctIndex": 1,
+      "explanation": "From Babel in Genesis to Babylon in Revelation, Scripture contrasts proud human empires with God's eternal city.",
+      "scriptureReference": "Revelation 18:2",
+      "bookId": "REV",
+      "chapter": 18,
+      "verseNumber": 2,
+      "anchorCanonicalKey": "REV 18:2"
+    },
+    {
+      "id": "trivia_233",
+      "category": "THREADS",
+      "question": "Which Old Testament verse does James 2 quote to show Abraham's faith and actions worked together?",
+      "options": [
+        "Genesis 1:1",
+        "Genesis 15:6",
+        "Exodus 20:3",
+        "Deuteronomy 6:4"
+      ],
+      "correctIndex": 1,
+      "explanation": "Both Paul and James point to Genesis 15:6—Abraham believed God, and living faith naturally produces obedient love.",
+      "scriptureReference": "James 2:23",
+      "bookId": "JAS",
+      "chapter": 2,
+      "verseNumber": 23,
+      "anchorCanonicalKey": "JAS 2:23"
+    },
+    {
+      "id": "trivia_234",
+      "category": "THREADS",
+      "question": "What miraculous wilderness food did Jesus contrast with Himself as the true bread from heaven?",
+      "options": [
+        "Quail",
+        "Manna",
+        "Honey from the rock",
+        "Unleavened barley"
+      ],
+      "correctIndex": 1,
+      "explanation": "Manna kept Israel alive for a day; Jesus gives eternal life that never runs dry.",
+      "scriptureReference": "John 6:31–35",
+      "bookId": "JHN",
+      "chapter": 6,
+      "verseNumber": 32,
+      "anchorCanonicalKey": "JHN 6:32"
+    },
+    {
+      "id": "trivia_235",
+      "category": "THREADS",
+      "question": "Which Old Testament title from Isaiah 7:14 means 'God with us'?",
+      "options": [
+        "Jehovah Rapha",
+        "Immanuel",
+        "Shiloh",
+        "El Shaddai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Matthew opens with 'Immanuel—God with us' and closes with Jesus promising, 'I am with you always.'",
+      "scriptureReference": "Matthew 1:23",
+      "bookId": "MAT",
+      "chapter": 1,
+      "verseNumber": 23,
+      "anchorCanonicalKey": "MAT 1:23"
+    },
+    {
+      "id": "trivia_236",
+      "category": "THREADS",
+      "question": "Which Psalm does Hebrews 1 quote to show the Son is greater than the angels?",
+      "options": [
+        "Psalm 2",
+        "Psalm 23",
+        "Psalm 51",
+        "Psalm 121"
+      ],
+      "correctIndex": 0,
+      "explanation": "Quoting Psalm 2:7 ('You are My Son'), Hebrews unveils Jesus as the radiant heir of all creation.",
+      "scriptureReference": "Hebrews 1:5",
+      "bookId": "HEB",
+      "chapter": 1,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "HEB 1:5"
+    },
+    {
+      "id": "trivia_237",
+      "category": "THREADS",
+      "question": "Which prophet foretold the Messiah would be born in Bethlehem Ephrathah?",
+      "options": [
+        "Isaiah",
+        "Micah",
+        "Malachi",
+        "Hosea"
+      ],
+      "correctIndex": 1,
+      "explanation": "When Herod asked where the Christ was to be born, the scribes immediately turned to Micah 5:2.",
+      "scriptureReference": "Micah 5:2",
+      "bookId": "MIC",
+      "chapter": 5,
+      "verseNumber": 2,
+      "anchorCanonicalKey": "MIC 5:2"
+    },
+    {
+      "id": "trivia_238",
+      "category": "THREADS",
+      "question": "Which Old Testament command did Jesus pair with Deuteronomy 6:5 as the second greatest commandment?",
+      "options": [
+        "Leviticus 19:18 ('Love your neighbor as yourself')",
+        "Exodus 20:8 ('Keep the Sabbath')",
+        "Numbers 6:24 ('The Lord bless you')",
+        "Proverbs 3:5 ('Trust in the Lord')"
+      ],
+      "correctIndex": 0,
+      "explanation": "Loving God wholeheartedly and loving neighbor deeply summarize the entire Law and the Prophets.",
+      "scriptureReference": "Matthew 22:39",
+      "bookId": "MAT",
+      "chapter": 22,
+      "verseNumber": 39,
+      "anchorCanonicalKey": "MAT 22:39"
+    },
+    {
+      "id": "trivia_239",
+      "category": "THREADS",
+      "question": "In Revelation 5, which two Old Testament titles are united in one breathtaking vision of Jesus?",
+      "options": [
+        "Prophet and Scribe",
+        "Lion of Judah and Slain Lamb",
+        "Shepherd and Builder",
+        "Judge and Watchman"
+      ],
+      "correctIndex": 1,
+      "explanation": "John hears of the conquering Lion of Judah—and turns to see the victorious Lamb who conquered through sacrifice.",
+      "scriptureReference": "Revelation 5:5–6",
+      "bookId": "REV",
+      "chapter": 5,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "REV 5:5"
+    },
+    {
+      "id": "trivia_240",
+      "category": "THREADS",
+      "question": "Which Old Testament prophet wrote 'I desire mercy, not sacrifice,' quoted twice by Jesus in Matthew?",
+      "options": [
+        "Hosea",
+        "Ezekiel",
+        "Daniel",
+        "Obadiah"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jesus cited Hosea 6:6 to remind critics that God treasures compassionate hearts above cold ritualism.",
+      "scriptureReference": "Matthew 9:13",
+      "bookId": "MAT",
+      "chapter": 9,
+      "verseNumber": 13,
+      "anchorCanonicalKey": "MAT 9:13"
+    },
+    {
+      "id": "trivia_241",
+      "category": "THREADS",
+      "question": "Which Old Testament garment detail of the Passover lamb was fulfilled at Jesus' crucifixion?",
+      "options": [
+        "Woven in purple",
+        "Not one of His bones was broken",
+        "Salted with myrrh",
+        "Offered at midnight"
+      ],
+      "correctIndex": 1,
+      "explanation": "John 19:36 notes Roman soldiers didn't break Jesus' legs, fulfilling Exodus 12:46 and Psalm 34:20.",
+      "scriptureReference": "John 19:36",
+      "bookId": "JHN",
+      "chapter": 19,
+      "verseNumber": 36,
+      "anchorCanonicalKey": "JHN 19:36"
+    },
+    {
+      "id": "trivia_242",
+      "category": "THREADS",
+      "question": "Which Old Testament river vision in Ezekiel 47 flows again in Revelation 22?",
+      "options": [
+        "The River of the Water of Life",
+        "The Brook Kidron",
+        "The Waters of Meribah",
+        "The Jordan Flood"
+      ],
+      "correctIndex": 0,
+      "explanation": "Flowing straight from God's throne, the living river brings perpetual healing and fruitfulness.",
+      "scriptureReference": "Revelation 22:1–2",
+      "bookId": "REV",
+      "chapter": 22,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "REV 22:1"
+    },
+    {
+      "id": "trivia_243",
+      "category": "THREADS",
+      "question": "Which apostle quotes Psalm 16 in Acts 2 to prove David foresaw the Messiah's resurrection?",
+      "options": [
+        "Paul",
+        "Peter",
+        "John",
+        "James"
+      ],
+      "correctIndex": 1,
+      "explanation": "Peter pointed out David's tomb was still in Jerusalem—so 'You will not let Your Holy One see decay' spoke of Jesus.",
+      "scriptureReference": "Acts 2:27–31",
+      "bookId": "ACT",
+      "chapter": 2,
+      "verseNumber": 27,
+      "anchorCanonicalKey": "ACT 2:27"
+    },
+    {
+      "id": "trivia_244",
+      "category": "THREADS",
+      "question": "Which Old Testament symbol of God's presence led Israel by night and foreshadows Jesus as Light?",
+      "options": [
+        "The pillar of fire",
+        "The brass laver",
+        "The silver trumpets",
+        "The golden table"
+      ],
+      "correctIndex": 0,
+      "explanation": "Just as the pillar of fire lit Israel's path in the dark desert, Jesus lights the way for everyone who follows Him.",
+      "scriptureReference": "Exodus 13:21",
+      "bookId": "EXO",
+      "chapter": 13,
+      "verseNumber": 21,
+      "anchorCanonicalKey": "EXO 13:21"
+    },
+    {
+      "id": "trivia_245",
+      "category": "THREADS",
+      "question": "In Ephesians 5, Paul quotes Genesis 2:24 ('the two will become one flesh') as a profound mystery pointing to what?",
+      "options": [
+        "Israel and Judah",
+        "Christ and the Church",
+        "Law and Prophets",
+        "Heaven and Earth"
+      ],
+      "correctIndex": 1,
+      "explanation": "Marriage itself reflects the faithful, sacrificial love of Jesus for His bride, the Church.",
+      "scriptureReference": "Ephesians 5:31–32",
+      "bookId": "EPH",
+      "chapter": 5,
+      "verseNumber": 32,
+      "anchorCanonicalKey": "EPH 5:32"
+    },
+    {
+      "id": "trivia_246",
+      "category": "THREADS",
+      "question": "Which Old Testament prophet's words ('They will look on the One they have pierced') appear in John 19?",
+      "options": [
+        "Zechariah",
+        "Amos",
+        "Jonah",
+        "Haggai"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zechariah 12:10 anticipated the pierced side of Christ and the outpouring of grace and repentance.",
+      "scriptureReference": "John 19:37",
+      "bookId": "JHN",
+      "chapter": 19,
+      "verseNumber": 37,
+      "anchorCanonicalKey": "JHN 19:37"
+    },
+    {
+      "id": "trivia_247",
+      "category": "THREADS",
+      "question": "Which Old Testament promise in Isaiah 25:8 is echoed in Revelation 21:4?",
+      "options": [
+        "'He will swallow up death forever and wipe away tears'",
+        "'Mountains will melt like wax'",
+        "'Swords into plowshares'",
+        "'Rivers in the desert'"
+      ],
+      "correctIndex": 0,
+      "explanation": "From Isaiah's feast to Revelation's New Jerusalem, God's promise stays constant: every tear will be wiped away.",
+      "scriptureReference": "Isaiah 25:8",
+      "bookId": "ISA",
+      "chapter": 25,
+      "verseNumber": 8,
+      "anchorCanonicalKey": "ISA 25:8"
+    },
+    {
+      "id": "trivia_248",
+      "category": "THREADS",
+      "question": "Which Old Testament covenant sign did Jesus transform into the Lord's Supper?",
+      "options": [
+        "The Passover meal",
+        "The Feast of Purim",
+        "The Sabbatical year",
+        "The wave offering"
+      ],
+      "correctIndex": 0,
+      "explanation": "Taking the Passover bread and cup, Jesus revealed Himself as the greater Exodus delivering us from sin.",
+      "scriptureReference": "Luke 22:19–20",
+      "bookId": "LUK",
+      "chapter": 22,
+      "verseNumber": 19,
+      "anchorCanonicalKey": "LUK 22:19"
+    },
+    {
+      "id": "trivia_249",
+      "category": "THREADS",
+      "question": "What Old Testament sanctuary object does Revelation 1 portray Jesus walking among?",
+      "options": [
+        "Seven golden lampstands",
+        "Twelve bronze oxen",
+        "Two stone tablets",
+        "Four silver horns"
+      ],
+      "correctIndex": 0,
+      "explanation": "Recalling the temple menorah, the seven lampstands represent the churches—with the risen Christ walking right in their midst.",
+      "scriptureReference": "Revelation 1:12–13",
+      "bookId": "REV",
+      "chapter": 1,
+      "verseNumber": 13,
+      "anchorCanonicalKey": "REV 1:13"
+    },
+    {
+      "id": "trivia_250",
+      "category": "THREADS",
+      "question": "Which Old Testament book opens with 'In the beginning' while Revelation closes with 'Make all things new'?",
+      "options": [
+        "Exodus",
+        "Genesis",
+        "Psalms",
+        "Isaiah"
+      ],
+      "correctIndex": 1,
+      "explanation": "Scripture forms one unified grand arc—from Creation in Genesis to New Creation in Revelation.",
+      "scriptureReference": "Revelation 21:5",
+      "bookId": "REV",
+      "chapter": 21,
+      "verseNumber": 5,
+      "anchorCanonicalKey": "REV 21:5"
+    },
+    {
+      "id": "trivia_251",
+      "category": "WISDOM",
+      "question": "According to Psalm 19:1, what declares the glory of God day after day?",
+      "options": [
+        "The kings of earth",
+        "The heavens and the skies",
+        "The temple bells",
+        "The desert winds"
+      ],
+      "correctIndex": 1,
+      "explanation": "Without a single spoken word, sunrise and starlight proclaim the Creator's artistry to every nation.",
+      "scriptureReference": "Psalm 19:1",
+      "bookId": "PSA",
+      "chapter": 19,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "PSA 19:1"
+    },
+    {
+      "id": "trivia_252",
+      "category": "WISDOM",
+      "question": "What does Psalm 34:8 invite every reader to do to discover the Lord's goodness?",
+      "options": [
+        "'Wait and wonder'",
+        "'Taste and see'",
+        "'Climb and shout'",
+        "'Build and measure'"
+      ],
+      "correctIndex": 1,
+      "explanation": "David invites firsthand experience—those who take refuge in the Lord discover how deeply good He is.",
+      "scriptureReference": "Psalm 34:8",
+      "bookId": "PSA",
+      "chapter": 34,
+      "verseNumber": 8,
+      "anchorCanonicalKey": "PSA 34:8"
+    },
+    {
+      "id": "trivia_253",
+      "category": "WISDOM",
+      "question": "In Psalm 37:4, what happens when you delight yourself in the Lord?",
+      "options": [
+        "Every problem vanishes",
+        "He will give you the desires of your heart",
+        "You receive silver crowns",
+        "You never grow old"
+      ],
+      "correctIndex": 1,
+      "explanation": "As we delight in God, He shapes our deepest desires and faithfully fulfills what truly satisfies.",
+      "scriptureReference": "Psalm 37:4",
+      "bookId": "PSA",
+      "chapter": 37,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "PSA 37:4"
+    },
+    {
+      "id": "trivia_254",
+      "category": "WISDOM",
+      "question": "Which psalm promises, 'Cast your burden on the Lord, and He will sustain you'?",
+      "options": [
+        "Psalm 23",
+        "Psalm 55",
+        "Psalm 100",
+        "Psalm 150"
+      ],
+      "correctIndex": 1,
+      "explanation": "Written during painful betrayal, Psalm 55 urges hurling heavy loads straight onto God's strong shoulders.",
+      "scriptureReference": "Psalm 55:22",
+      "bookId": "PSA",
+      "chapter": 55,
+      "verseNumber": 22,
+      "anchorCanonicalKey": "PSA 55:22"
+    },
+    {
+      "id": "trivia_255",
+      "category": "WISDOM",
+      "question": "What does Psalm 56:8 say God keeps track of in His bottle and scroll?",
+      "options": [
+        "Our earthly wealth",
+        "Our wanderings and every tear",
+        "Our travel miles",
+        "Our loud victories"
+      ],
+      "correctIndex": 1,
+      "explanation": "Not a single hidden tear ever slips past your Father's tender memory.",
+      "scriptureReference": "Psalm 56:8",
+      "bookId": "PSA",
+      "chapter": 56,
+      "verseNumber": 8,
+      "anchorCanonicalKey": "PSA 56:8"
+    },
+    {
+      "id": "trivia_256",
+      "category": "WISDOM",
+      "question": "According to Psalm 84:11, what does the Lord never withhold from those who walk uprightly?",
+      "options": [
+        "Easy weather",
+        "Any good thing",
+        "Gold mines",
+        "Long speeches"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Lord is both sun and shield, generously bestowing favor, honor, and every true good.",
+      "scriptureReference": "Psalm 84:11",
+      "bookId": "PSA",
+      "chapter": 84,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "PSA 84:11"
+    },
+    {
+      "id": "trivia_257",
+      "category": "WISDOM",
+      "question": "Which psalm begins with 'He who dwells in the shelter of the Most High will rest in the shadow of the Almighty'?",
+      "options": [
+        "Psalm 46",
+        "Psalm 91",
+        "Psalm 118",
+        "Psalm 139"
+      ],
+      "correctIndex": 1,
+      "explanation": "Psalm 91 is one of Scripture's richest songs of refuge, peace, and protection.",
+      "scriptureReference": "Psalm 91:1",
+      "bookId": "PSA",
+      "chapter": 91,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "PSA 91:1"
+    },
+    {
+      "id": "trivia_258",
+      "category": "WISDOM",
+      "question": "In Psalm 100:4, how are worshipers invited to enter the Lord's gates and courts?",
+      "options": [
+        "With solemn silence",
+        "With thanksgiving and praise",
+        "With silver offerings",
+        "With trumpets alone"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gratitude and joyful praise open the doorway into God's presence.",
+      "scriptureReference": "Psalm 100:4",
+      "bookId": "PSA",
+      "chapter": 100,
+      "verseNumber": 4,
+      "anchorCanonicalKey": "PSA 100:4"
+    },
+    {
+      "id": "trivia_259",
+      "category": "WISDOM",
+      "question": "Which psalm verse declares, 'This is the day that the Lord has made; let us rejoice and be glad in it'?",
+      "options": [
+        "Psalm 118:24",
+        "Psalm 1:1",
+        "Psalm 23:6",
+        "Psalm 150:1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Originally celebrating deliverance—and echoed at Easter—Psalm 118 greets each morning as God's gift.",
+      "scriptureReference": "Psalm 118:24",
+      "bookId": "PSA",
+      "chapter": 118,
+      "verseNumber": 24,
+      "anchorCanonicalKey": "PSA 118:24"
+    },
+    {
+      "id": "trivia_260",
+      "category": "WISDOM",
+      "question": "Why did the psalmist say he hid God's Word in his heart in Psalm 119:11?",
+      "options": [
+        "To win debates",
+        "So he might not sin against God",
+        "To impress kings",
+        "To memorize history"
+      ],
+      "correctIndex": 1,
+      "explanation": "Treasuring Scripture inside prepares the heart long before temptation arrives.",
+      "scriptureReference": "Psalm 119:11",
+      "bookId": "PSA",
+      "chapter": 119,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "PSA 119:11"
+    },
+    {
+      "id": "trivia_261",
+      "category": "WISDOM",
+      "question": "According to Psalm 127:1, unless the Lord builds the house, what happens to the builders?",
+      "options": [
+        "They build too slowly",
+        "They labor in vain",
+        "They run out of timber",
+        "They lose their tools"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lasting homes, churches, and lives depend on God's blessing—not anxious hustle alone.",
+      "scriptureReference": "Psalm 127:1",
+      "bookId": "PSA",
+      "chapter": 127,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "PSA 127:1"
+    },
+    {
+      "id": "trivia_262",
+      "category": "WISDOM",
+      "question": "In Psalm 147:3, what two astonishing works of God sit side by side?",
+      "options": [
+        "Parting seas and growing grain",
+        "Healing the brokenhearted and naming every star",
+        "Making snow and raising kings",
+        "Shaping hills and calming lions"
+      ],
+      "correctIndex": 1,
+      "explanation": "The infinite Creator who numbers the stars stoops gently to bandage wounded human hearts.",
+      "scriptureReference": "Psalm 147:3–4",
+      "bookId": "PSA",
+      "chapter": 147,
+      "verseNumber": 3,
+      "anchorCanonicalKey": "PSA 147:3"
+    },
+    {
+      "id": "trivia_263",
+      "category": "WISDOM",
+      "question": "What does Proverbs 10:19 warn happens when words are many?",
+      "options": [
+        "Wisdom doubles",
+        "Sin is not absent, so holding one's tongue is wise",
+        "Friends multiply",
+        "Peace arrives quickly"
+      ],
+      "correctIndex": 1,
+      "explanation": "Proverbs consistently praises thoughtful restraint over rushing to speak every passing thought.",
+      "scriptureReference": "Proverbs 10:19",
+      "bookId": "PRO",
+      "chapter": 10,
+      "verseNumber": 19,
+      "anchorCanonicalKey": "PRO 10:19"
+    },
+    {
+      "id": "trivia_264",
+      "category": "WISDOM",
+      "question": "According to Proverbs 13:20, what happens to the person who walks with the wise?",
+      "options": [
+        "They grow proud",
+        "They become wise",
+        "They stay silent",
+        "They never work"
+      ],
+      "correctIndex": 1,
+      "explanation": "Our closest companions quietly shape our wisdom, habits, and direction.",
+      "scriptureReference": "Proverbs 13:20",
+      "bookId": "PRO",
+      "chapter": 13,
+      "verseNumber": 20,
+      "anchorCanonicalKey": "PRO 13:20"
+    },
+    {
+      "id": "trivia_265",
+      "category": "WISDOM",
+      "question": "What does Proverbs 14:30 say a tranquil heart gives to the body?",
+      "options": [
+        "Speed",
+        "Life, while envy rots the bones",
+        "Riches",
+        "Fame"
+      ],
+      "correctIndex": 1,
+      "explanation": "Inner peace nourishes health, whereas chronic jealousy quietly drains joy.",
+      "scriptureReference": "Proverbs 14:30",
+      "bookId": "PRO",
+      "chapter": 14,
+      "verseNumber": 30,
+      "anchorCanonicalKey": "PRO 14:30"
+    },
+    {
+      "id": "trivia_266",
+      "category": "WISDOM",
+      "question": "According to Proverbs 16:3, what happens when you commit your works to the Lord?",
+      "options": [
+        "Your plans will be established",
+        "You never face effort",
+        "Every door stays open",
+        "You avoid advice"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rolling our plans onto God aligns daily labor with His steady wisdom.",
+      "scriptureReference": "Proverbs 16:3",
+      "bookId": "PRO",
+      "chapter": 16,
+      "verseNumber": 3,
+      "anchorCanonicalKey": "PRO 16:3"
+    },
+    {
+      "id": "trivia_267",
+      "category": "WISDOM",
+      "question": "What does Proverbs 16:24 compare gracious words to?",
+      "options": [
+        "Pure silver",
+        "A honeycomb—sweet to the soul and healing to the bones",
+        "Cool snow",
+        "Fine cedar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Encouraging, honest words carry real healing power into weary lives.",
+      "scriptureReference": "Proverbs 16:24",
+      "bookId": "PRO",
+      "chapter": 16,
+      "verseNumber": 24,
+      "anchorCanonicalKey": "PRO 16:24"
+    },
+    {
+      "id": "trivia_268",
+      "category": "WISDOM",
+      "question": "According to Proverbs 16:32, a person slow to anger is better than whom?",
+      "options": [
+        "A wealthy merchant",
+        "A mighty warrior capturing a city",
+        "A swift runner",
+        "A royal poet"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mastering one's own temper requires greater courage than conquering a fortress.",
+      "scriptureReference": "Proverbs 16:32",
+      "bookId": "PRO",
+      "chapter": 16,
+      "verseNumber": 32,
+      "anchorCanonicalKey": "PRO 16:32"
+    },
+    {
+      "id": "trivia_269",
+      "category": "WISDOM",
+      "question": "In Proverbs 22:1, what is more desirable than great riches?",
+      "options": [
+        "A fast chariot",
+        "A good name and loving favor",
+        "A marble palace",
+        "A long voyage"
+      ],
+      "correctIndex": 1,
+      "explanation": "Steadfast integrity outlasts every earthly bank account.",
+      "scriptureReference": "Proverbs 22:1",
+      "bookId": "PRO",
+      "chapter": 22,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "PRO 22:1"
+    },
+    {
+      "id": "trivia_270",
+      "category": "WISDOM",
+      "question": "What does Proverbs 24:16 say the righteous person does even if they fall seven times?",
+      "options": [
+        "Gives up quietly",
+        "Rises again",
+        "Blames others",
+        "Hides in shame"
+      ],
+      "correctIndex": 1,
+      "explanation": "Resilience in grace—getting back up in repentance and trust—marks a faithful walk.",
+      "scriptureReference": "Proverbs 24:16",
+      "bookId": "PRO",
+      "chapter": 24,
+      "verseNumber": 16,
+      "anchorCanonicalKey": "PRO 24:16"
+    },
+    {
+      "id": "trivia_271",
+      "category": "WISDOM",
+      "question": "According to Proverbs 27:6, why can the wounds of a true friend be trusted?",
+      "options": [
+        "Because friends never disagree",
+        "Because honest correction comes from love",
+        "Because wounds fade fast",
+        "Because silence is unkind"
+      ],
+      "correctIndex": 1,
+      "explanation": "Flattery can deceive, whereas a loyal friend tells the truth tenderly for your good.",
+      "scriptureReference": "Proverbs 27:6",
+      "bookId": "PRO",
+      "chapter": 27,
+      "verseNumber": 6,
+      "anchorCanonicalKey": "PRO 27:6"
+    },
+    {
+      "id": "trivia_272",
+      "category": "WISDOM",
+      "question": "What does Proverbs 29:25 warn that the fear of man brings?",
+      "options": [
+        "Quick promotion",
+        "A snare, while trusting the Lord keeps you safe",
+        "Deep wisdom",
+        "Lasting honor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Living for human applause traps the soul; trusting God sets you free.",
+      "scriptureReference": "Proverbs 29:25",
+      "bookId": "PRO",
+      "chapter": 29,
+      "verseNumber": 25,
+      "anchorCanonicalKey": "PRO 29:25"
+    },
+    {
+      "id": "trivia_273",
+      "category": "WISDOM",
+      "question": "In Ecclesiastes 3:11, what has God set inside every human heart?",
+      "options": [
+        "Restless pride",
+        "Eternity",
+        "Fear of winter",
+        "Love of gold"
+      ],
+      "correctIndex": 1,
+      "explanation": "Our deep longing for something beyond temporary things is a compass pointing home to God.",
+      "scriptureReference": "Ecclesiastes 3:11",
+      "bookId": "ECC",
+      "chapter": 3,
+      "verseNumber": 11,
+      "anchorCanonicalKey": "ECC 3:11"
+    },
+    {
+      "id": "trivia_274",
+      "category": "WISDOM",
+      "question": "According to Ecclesiastes 4:9–10, why are two better than one?",
+      "options": [
+        "They talk louder",
+        "If either falls, one can help the other up",
+        "They travel slower",
+        "They need less bread"
+      ],
+      "correctIndex": 1,
+      "explanation": "God designed believers for mutual encouragement—never lonely isolation.",
+      "scriptureReference": "Ecclesiastes 4:9–10",
+      "bookId": "ECC",
+      "chapter": 4,
+      "verseNumber": 9,
+      "anchorCanonicalKey": "ECC 4:9"
+    },
+    {
+      "id": "trivia_275",
+      "category": "WISDOM",
+      "question": "What did Job declare in Job 1:21 right after receiving devastating news of his losses?",
+      "options": [
+        "'Why was I born?'",
+        "'The Lord gave and the Lord has taken away; blessed be the name of the Lord'",
+        "'I will never speak again'",
+        "'My friends will save me'"
+      ],
+      "correctIndex": 1,
+      "explanation": "Even in unbearable grief, Job worshiped God with astonishing integrity.",
+      "scriptureReference": "Job 1:21",
+      "bookId": "JOB",
+      "chapter": 1,
+      "verseNumber": 21,
+      "anchorCanonicalKey": "JOB 1:21"
+    },
+    {
+      "id": "trivia_276",
+      "category": "WISDOM",
+      "question": "In Job 23:10, what did Job trust he would emerge like after God tested him?",
+      "options": [
+        "Polished iron",
+        "Pure gold",
+        "Spring rain",
+        "Tall cedar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trials refine authentic faith like gold in a crucible rather than destroying it.",
+      "scriptureReference": "Job 23:10",
+      "bookId": "JOB",
+      "chapter": 23,
+      "verseNumber": 10,
+      "anchorCanonicalKey": "JOB 23:10"
+    },
+    {
+      "id": "trivia_277",
+      "category": "WISDOM",
+      "question": "How did God finally answer Job in Job 38?",
+      "options": [
+        "With a written scroll",
+        "Out of a whirlwind, pointing to the wonders of creation",
+        "Through a dream at noon",
+        "By sending an army"
+      ],
+      "correctIndex": 1,
+      "explanation": "God's majestic tour of galaxies, oceans, and wildlife invited Job to trust His boundless wisdom.",
+      "scriptureReference": "Job 38:1–4",
+      "bookId": "JOB",
+      "chapter": 38,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "JOB 38:1"
+    },
+    {
+      "id": "trivia_278",
+      "category": "WISDOM",
+      "question": "In Psalm 73:26, when flesh and heart fail, what does Asaph declare God remains forever?",
+      "options": [
+        "A distant judge",
+        "The strength of my heart and my portion forever",
+        "A silent observer",
+        "A strict teacher"
+      ],
+      "correctIndex": 1,
+      "explanation": "Even when every earthly prop gives way, God Himself is enough.",
+      "scriptureReference": "Psalm 73:26",
+      "bookId": "PSA",
+      "chapter": 73,
+      "verseNumber": 26,
+      "anchorCanonicalKey": "PSA 73:26"
+    },
+    {
+      "id": "trivia_279",
+      "category": "WISDOM",
+      "question": "According to Psalm 32:8, how does the Lord promise to guide His people?",
+      "options": [
+        "With His eye upon you, instructing and teaching the way you should go",
+        "Only through grand miracles",
+        "By erasing every choice",
+        "Only once a year"
+      ],
+      "correctIndex": 0,
+      "explanation": "God offers attentive, personal guidance to humble and teachable hearts.",
+      "scriptureReference": "Psalm 32:8",
+      "bookId": "PSA",
+      "chapter": 32,
+      "verseNumber": 8,
+      "anchorCanonicalKey": "PSA 32:8"
+    },
+    {
+      "id": "trivia_280",
+      "category": "WISDOM",
+      "question": "In Psalm 62:1, where does David say his soul finds true rest?",
+      "options": [
+        "In a royal palace",
+        "In God alone",
+        "In quiet hills",
+        "In great victories"
+      ],
+      "correctIndex": 1,
+      "explanation": "True stillness comes not from perfect circumstances, but from resting in God alone.",
+      "scriptureReference": "Psalm 62:1",
+      "bookId": "PSA",
+      "chapter": 62,
+      "verseNumber": 1,
+      "anchorCanonicalKey": "PSA 62:1"
     }
   ]
 }

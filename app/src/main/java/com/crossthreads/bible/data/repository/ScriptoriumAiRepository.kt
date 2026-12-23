@@ -37,6 +37,11 @@ enum class ScriptoriumQuickPrompt(
         modeId = "apply",
         label = "Life Application",
         prompt = "What is a grounded, practical way to live out this passage today?"
+    ),
+    QUESTIONS(
+        modeId = "questions",
+        label = "Study Questions",
+        prompt = "Write 3 thoughtful personal or small-group study questions rooted directly in this passage."
     )
 }
 
@@ -108,6 +113,21 @@ class ScriptoriumAiRepository(context: Context) {
     private fun saveCachedAnswer(reference: String, translation: String, modeOrQuestion: String, answer: String) {
         val key = buildCacheKey(reference, translation, modeOrQuestion)
         prefs.edit().putString(key, answer).apply()
+    }
+
+    suspend fun getChapterSummary(
+        bookName: String,
+        chapter: Int,
+        chapterSnippet: String,
+        translation: String
+    ): Result<ScriptoriumAiResult> {
+        return askPassage(
+            reference = "$bookName $chapter",
+            verseText = chapterSnippet.take(900),
+            translation = translation,
+            question = "Give a concise Scriptorium chapter outline with 3 short parts: 1) Main Theme, 2) Key Movements in this chapter, and 3) How it points to Christ and faithful living today.",
+            mode = "chapter_summary"
+        )
     }
 
     suspend fun askPassage(

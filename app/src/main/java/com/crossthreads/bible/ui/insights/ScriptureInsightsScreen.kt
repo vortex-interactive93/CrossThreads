@@ -58,6 +58,7 @@ fun ScriptureInsightsScreen(
     val repo = rememberAppContainer().scriptureInsightsRepository
 
     var selectedCategory by remember { mutableStateOf(triviaState.category) }
+    var activeGameMode by remember { mutableIntStateOf(0) } // 0 = Trivia, 1 = Connect Thread, 2 = Who Said It?
     var refreshTrigger by remember { mutableIntStateOf(0) }
     var selectedSceneForDetail by remember { mutableStateOf<ScriptureScene?>(null) }
 
@@ -81,26 +82,63 @@ fun ScriptureInsightsScreen(
             )
         }
 
-        InsightsCategoryChips(
-            selectedCategory = selectedCategory,
-            onSelectCategory = { category ->
-                if (selectedCategory != category) {
-                    selectedCategory = category
-                    val newQuestions = repo.generateTriviaRound(category, 5)
-                    onTriviaStateChange(
-                        TriviaSessionState(
-                            category = category,
-                            roundQuestions = newQuestions,
-                            currentQuestionIndex = 0,
-                            selectedOptionIndex = null,
-                            isAnswerSubmitted = false,
-                            roundCorrectCount = 0,
-                            isRoundComplete = false
+        if (activeInsightsMode == 1) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                val gameModes = listOf(
+                    Triple(0, "Trivia (${repo.allTrivia.size})", "gm_trivia"),
+                    Triple(1, "Connect Thread", "gm_thread"),
+                    Triple(2, "Who Said It?", "gm_who")
+                )
+                gameModes.forEach { (idx, label, _) ->
+                    val isSelected = activeGameMode == idx
+                    Surface(
+                        onClick = { activeGameMode = idx },
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (isSelected) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
+                        border = BorderStroke(1.dp, if (isSelected) AntiqueGold else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (isSelected) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            modifier = Modifier
+                                .padding(horizontal = 6.dp, vertical = 8.dp)
+                                .fillMaxWidth(),
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
                         )
-                    )
+                    }
                 }
             }
-        )
+        }
+
+        if (activeInsightsMode == 0 || activeGameMode == 0) {
+            InsightsCategoryChips(
+                selectedCategory = selectedCategory,
+                onSelectCategory = { category ->
+                    if (selectedCategory != category) {
+                        selectedCategory = category
+                        val newQuestions = repo.generateTriviaRound(category, 5)
+                        onTriviaStateChange(
+                            TriviaSessionState(
+                                category = category,
+                                roundQuestions = newQuestions,
+                                currentQuestionIndex = 0,
+                                selectedOptionIndex = null,
+                                isAnswerSubmitted = false,
+                                roundCorrectCount = 0,
+                                isRoundComplete = false
+                            )
+                        )
+                    }
+                }
+            )
+        }
 
         if (activeInsightsMode == 0) {
             if (selectedCategory == InsightCategory.VISUAL_SCENES) {
@@ -134,16 +172,20 @@ fun ScriptureInsightsScreen(
                 )
             }
         } else {
-            TriviaRoundView(
-                category = selectedCategory,
-                repo = repo,
-                triviaState = triviaState,
-                completedCount = completedTriviaCount,
-                correctCount = correctTriviaCount,
-                onTriviaStateChange = onTriviaStateChange,
-                onNavigateToVerseFromTrivia = onNavigateToVerseFromTrivia,
-                onRefreshStats = { refreshTrigger++ }
-            )
+            when (activeGameMode) {
+                1 -> ConnectTheThreadGameView(onNavigateToVerse = onNavigateToVerse)
+                2 -> WhoSaidItGameView(onNavigateToVerse = onNavigateToVerse)
+                else -> TriviaRoundView(
+                    category = selectedCategory,
+                    repo = repo,
+                    triviaState = triviaState,
+                    completedCount = completedTriviaCount,
+                    correctCount = correctTriviaCount,
+                    onTriviaStateChange = onTriviaStateChange,
+                    onNavigateToVerseFromTrivia = onNavigateToVerseFromTrivia,
+                    onRefreshStats = { refreshTrigger++ }
+                )
+            }
         }
 
         if (selectedSceneForDetail != null) {

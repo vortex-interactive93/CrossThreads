@@ -20,12 +20,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -35,9 +39,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -51,6 +57,7 @@ import com.crossthreads.bible.data.model.VerseAnnotation
 import com.crossthreads.bible.data.repository.ChapterBookArc
 import com.crossthreads.bible.data.repository.ChapterReference
 import com.crossthreads.bible.data.repository.LineSpacingMode
+import com.crossthreads.bible.data.repository.ScriptoriumAiRepository
 import com.crossthreads.bible.ui.common.SceneDetailDialog
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.theme.AntiqueGold
@@ -58,6 +65,7 @@ import com.crossthreads.bible.ui.theme.ChapterFiligreeDivider
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.UiFontFamily
+import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.math.ceil
 
@@ -214,6 +222,17 @@ internal fun ScriptureContent(
                             onChapterChanged(bId, ch, vNum)
                         },
                         onOpenSideBySide = onOpenSideBySide
+                    )
+                }
+            }
+
+            // 1-Tap Collapsible AI Chapter Outline & Key Themes (Study Mode, Edge + Local Cached)
+            if (!cleanReaderMode && verses.isNotEmpty()) {
+                item(key = "chapter_ai_outline_${currentBookId}_${currentChapter}") {
+                    ChapterAiSummaryCard(
+                        bookName = currentBook?.name ?: currentBookId,
+                        chapter = currentChapter,
+                        verses = verses
                     )
                 }
             }
@@ -389,6 +408,151 @@ internal fun ScriptureContent(
                 },
                 onDismissRequest = { showChapterSceneDetail = false }
             )
+        }
+    }
+}
+
+@Composable
+private fun ChapterAiSummaryCard(
+    bookName: String,
+    chapter: Int,
+    verses: List<BibleVerse>
+) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val aiRepo = remember(context) { ScriptoriumAiRepository(context) }
+
+    var isExpanded by remember(bookName, chapter) { mutableStateOf(false) }
+    var isLoading by remember(bookName, chapter) { mutableStateOf(false) }
+    var summaryText by remember(bookName, chapter) {
+        mutableStateOf(aiRepo.getCachedAnswer("$bookName $chapter", "BSB", "chapter_summary"))
+    }
+    var errorText by remember(bookName, chapter) { mutableStateOf<String?>(null) }
+
+    fun loadSummaryIfNeeded() {
+        if (summaryText != null || isLoading) return
+        isLoading = true
+        errorText = null
+        val snippet = verses.take(8).joinToString(" ") { "${it.verseNumber}. ${it.plainText}" }
+        coroutineScope.launch {
+            val res = aiRepo.getChapterSummary(
+                bookName = bookName,
+                chapter = chapter,
+                chapterSnippet = snippet,
+                translation = verses.firstOrNull()?.translation ?: "BSB"
+            )
+            isLoading = false
+            res.onSuccess { result ->
+                summaryText = result.answer
+            }.onFailure { err ->
+                errorText = err.message ?: "Unable to load chapter outline right now."
+            }
+        }
+    }
+
+    Surface(
+        onClick = {
+            isExpanded = !isExpanded
+            if (isExpanded) loadSummaryIfNeeded()
+        },
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.AutoAwesome,
+                        contentDescription = null,
+                        tint = AntiqueGold,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Column {
+                        Text(
+                            text = "$bookName $chapter · Chapter Outline",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = AntiqueGold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = if (summaryText != null) "Cached outline · Theme & Christ-connection" else "Tap to explore main theme & key movements",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontSize = 10.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+                Icon(
+                    imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                    contentDescription = if (isExpanded) "Collapse" else "Expand",
+                    tint = AntiqueGold,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+
+            if (isExpanded) {
+                HorizontalDivider(color = AntiqueGold.copy(alpha = 0.2f))
+                when {
+                    isLoading -> {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.padding(vertical = 6.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                color = AntiqueGold,
+                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = "Preparing outline for $bookName $chapter...",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    errorText != null -> {
+                        Text(
+                            text = errorText.orEmpty(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    summaryText != null -> {
+                        Text(
+                            text = summaryText.orEmpty(),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = ScriptureFontFamily,
+                                lineHeight = 20.sp
+                            ),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "AI Study Aid · Saved offline · Always verify with Scripture",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontSize = 10.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+                        )
+                    }
+                }
+            }
         }
     }
 }
