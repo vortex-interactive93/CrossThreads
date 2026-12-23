@@ -527,6 +527,8 @@ fun IntersectionsPaneContent(
         TranslationCompareSheet(
             verse = verse,
             activeTranslation = activeTranslation,
+            currentTheme = currentTheme,
+            wordsOfChristEnabled = wordsOfChristEnabled,
             onSelectTranslation = onSelectTranslation,
             onDismissRequest = { showCompareDialog = false }
         )

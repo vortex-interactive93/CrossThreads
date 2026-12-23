@@ -52,6 +52,7 @@ import com.crossthreads.bible.data.repository.StudyLibraryRepository
 import com.crossthreads.bible.ui.common.rememberIsWideStudySpread
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
+import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
 
 /**
@@ -62,16 +63,19 @@ import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
 fun TranslationCompareSheet(
     verse: BibleVerse,
     activeTranslation: BibleTranslation,
+    currentTheme: ThemeMode = ThemeMode.DARK,
+    wordsOfChristEnabled: Boolean = true,
     onSelectTranslation: (BibleTranslation) -> Unit,
     onDismissRequest: () -> Unit
 ) {
     val isWideSpread = rememberIsWideStudySpread()
+    val wordsOfChristColor = getWordsOfChristColor(currentTheme)
     var comparisons by remember { mutableStateOf<List<Pair<BibleTranslation, String>>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
 
-    LaunchedEffect(verse.canonicalKey) {
+    LaunchedEffect(verse.canonicalKey, verse.text) {
         isLoading = true
-        comparisons = StudyLibraryRepository.getComparisonsForVerse(verse.canonicalKey, verse.plainText)
+        comparisons = StudyLibraryRepository.getComparisonsForVerse(verse.canonicalKey, verse.text)
         isLoading = false
     }
 
@@ -248,7 +252,12 @@ fun TranslationCompareSheet(
                                         }
 
                                         Text(
-                                            text = "“$text”",
+                                            text = buildWordsOfChristAnnotatedText(
+                                                rawText = text,
+                                                wordsOfChristEnabled = wordsOfChristEnabled,
+                                                wordsOfChristColor = wordsOfChristColor,
+                                                normalColor = MaterialTheme.colorScheme.onSurface
+                                            ),
                                             style = MaterialTheme.typography.bodyMedium.copy(fontFamily = ScriptureFontFamily),
                                             fontStyle = FontStyle.Italic,
                                             color = MaterialTheme.colorScheme.onSurface,

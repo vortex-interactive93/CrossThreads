@@ -49,8 +49,10 @@ import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.Book
 import com.crossthreads.bible.data.repository.BibleRepository
+import com.crossthreads.bible.data.repository.BibleTranslation
 import com.crossthreads.bible.data.repository.ChapterReference
 import com.crossthreads.bible.data.repository.LineSpacingMode
+import com.crossthreads.bible.data.repository.StudyLibraryRepository
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ChapterFiligreeDivider
@@ -74,6 +76,7 @@ internal fun SplitPassagePane(
     lineSpacingMode: LineSpacingMode,
     useSerifScripture: Boolean,
     showVerseNumbers: Boolean,
+    activeTranslation: BibleTranslation = BibleTranslation.BSB,
     onChangePassage: (String, Int, Int?) -> Unit,
     onSwapWithPrimary: () -> Unit,
     onClose: () -> Unit,
@@ -87,10 +90,23 @@ internal fun SplitPassagePane(
     var isLoading by remember { mutableStateOf(true) }
     var showPicker by remember { mutableStateOf(false) }
 
-    LaunchedEffect(bookId, chapter) {
+    LaunchedEffect(bookId, chapter, activeTranslation) {
         isLoading = true
         book = BibleRepository.getBookById(bookId)
-        verses = BibleRepository.getVerses(bookId, chapter)
+        val bsbVerses = BibleRepository.getVerses(bookId, chapter)
+        verses = if (activeTranslation == BibleTranslation.BSB) {
+            bsbVerses
+        } else {
+            val altMap = StudyLibraryRepository.getChapterTexts(activeTranslation, bookId, chapter)
+            bsbVerses.map { v ->
+                val altText = altMap[v.verseNumber]
+                if (!altText.isNullOrBlank()) {
+                    v.copy(text = altText, translation = activeTranslation.code)
+                } else {
+                    v
+                }
+            }
+        }
         prevRef = BibleRepository.getPreviousChapter(bookId, chapter)
         nextRef = BibleRepository.getNextChapter(bookId, chapter)
         isLoading = false

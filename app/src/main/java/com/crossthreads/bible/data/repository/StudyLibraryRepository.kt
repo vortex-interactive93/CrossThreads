@@ -130,7 +130,7 @@ object StrongsMatcher {
         val cleaned = verseText
             .replace("<wj>", " ")
             .replace("</wj>", " ")
-            .replace(Regex("""[^A-Za-z'\s-]"""), " ")
+            .replace(Regex("""[^A-Za-z'\s]"""), " ")
         val words = cleaned.split(Regex("""\s+"""))
             .map { it.trim('\'', '-').lowercase(Locale.US) }
             .filter { it.length >= 3 && !STOP_WORDS.contains(it) }
@@ -152,7 +152,7 @@ private class StudyLibraryDatabaseHelper private constructor(private val context
 
     companion object {
         private const val DB_NAME = "study_library.db"
-        private const val DB_VERSION = 1
+        private const val DB_VERSION = 2
         private const val PREFS_NAME = "crossthreads_study_lib_prefs"
         private const val KEY_VERSION = "pref_study_lib_version"
 
@@ -264,7 +264,7 @@ object StudyLibraryRepository {
             }
         }
         buildList {
-            add(BibleTranslation.BSB to bsbText.replace("<wj>", "").replace("</wj>", ""))
+            add(BibleTranslation.BSB to bsbText)
             for (t in listOf(BibleTranslation.KJV, BibleTranslation.ASV, BibleTranslation.YLT)) {
                 altMap[t.code]?.let { add(t to it) }
             }

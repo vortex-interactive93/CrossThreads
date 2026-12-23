@@ -825,6 +825,7 @@ fun ReaderScreen(
                         lineSpacingMode = lineSpacingMode,
                         useSerifScripture = useSerifScripture,
                         showVerseNumbers = showVerseNumbers,
+                        activeTranslation = activeTranslation,
                         onChangePassage = { newBookId, newCh, newV ->
                             pinnedSplitPassage = Triple(newBookId, newCh, newV)
                         },

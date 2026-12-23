@@ -32,6 +32,12 @@ class StrongsAndTopicFinderTest {
         assertTrue(StrongsMatcher.isStrongsCode("h2617"))
         assertFalse(StrongsMatcher.isStrongsCode("grace"))
         assertEquals("H2617", StrongsMatcher.normalizeCode(" h2617 "))
+
+        val yltTokens = StrongsMatcher.extractStudyTokens("may not thirst--to the age; springing up to life age-during.")
+        assertTrue(yltTokens.contains("thirst"))
+        assertTrue(yltTokens.contains("age"))
+        assertTrue(yltTokens.contains("life"))
+        assertFalse(yltTokens.any { it.contains("--") || it.contains("-") })
     }
 
     @Test
