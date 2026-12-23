@@ -42,6 +42,38 @@ class ScriptureInsightsRepository(private val context: Context) {
             id == "insight_14" || title.contains("Sign of Jonah", ignoreCase = true) -> R.drawable.insight_sign_of_jonah
             id == "insight_15" || title.contains("New Heart", ignoreCase = true) -> R.drawable.insight_new_heart
             id == "insight_16" || title.contains("Fear of the Lord", ignoreCase = true) -> R.drawable.insight_fear_of_the_lord
+            id == "insight_17" -> R.drawable.insight_rock_horeb
+            id == "insight_18" -> R.drawable.insight_torn_curtain
+            id == "insight_19" -> R.drawable.insight_joseph_coat
+            id == "insight_20" -> R.drawable.insight_true_tabernacle
+            id == "insight_21" -> R.drawable.insight_jacob_ladder
+            id == "insight_22" -> R.drawable.insight_ruth_redeemer
+            id == "insight_23" -> R.drawable.insight_jesse_branch
+            id == "insight_24" -> R.drawable.insight_tree_river_life
+            id == "insight_25" -> R.drawable.insight_bethany_tears
+            id == "insight_26" -> R.drawable.insight_suffering_servant
+            id == "insight_27" -> R.drawable.plan_sermon_mount
+            id == "insight_28" -> R.drawable.insight_bethany_tears
+            id == "insight_29" -> R.drawable.plan_gospel_of_john
+            id == "insight_30" -> R.drawable.plan_parables_kingdom
+            id == "insight_31" -> R.drawable.insight_water_into_wine
+            id == "insight_32" -> R.drawable.plan_upper_room
+            id == "insight_33" -> R.drawable.insight_rock_horeb
+            id == "insight_34" -> R.drawable.plan_armor_of_god
+            id == "insight_35" -> R.drawable.plan_heroes_faith
+            id == "insight_36" -> R.drawable.insight_melchizedek
+            id == "insight_37" -> R.drawable.insight_ruth_redeemer
+            id == "insight_38" -> R.drawable.insight_new_covenant
+            id == "insight_39" -> R.drawable.plan_nt_quotes_ot
+            id == "insight_40" -> R.drawable.plan_nt_90_days
+            id == "insight_41" -> R.drawable.insight_fear_of_the_lord
+            id == "insight_42" -> R.drawable.insight_good_shepherd
+            id == "insight_43" -> R.drawable.insight_heavens_declare
+            id == "insight_44" -> R.drawable.insight_suffering_servant
+            id == "insight_45" -> R.drawable.insight_heavens_declare
+            id == "insight_46" -> R.drawable.plan_psalms_seasons
+            id == "insight_47" -> R.drawable.insight_scarlet_cord
+            id == "insight_48" -> R.drawable.plan_heroes_faith
             else -> null
         }
     }
