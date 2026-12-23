@@ -120,9 +120,7 @@ class CloudSyncRepository(context: Context) {
     }
 
     fun getAllReflectionsForVerse(canonicalKey: String): List<CommunityTrailReflection> {
-        val sample = getSampleCommunityReflections(canonicalKey)
-        val local = getLocalReflections(canonicalKey)
-        return (local + sample).distinctBy { it.reflectionId }
+        return getLocalReflections(canonicalKey).distinctBy { it.reflectionId }
     }
 
     fun publishTrailToCommunity(trail: SavedStudyTrail, authorName: String = "You"): String {

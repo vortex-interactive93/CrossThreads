@@ -47,6 +47,7 @@ import com.crossthreads.bible.ui.theme.AntiqueGold
 fun ScriptureInsightsScreen(
     triviaState: TriviaSessionState = TriviaSessionState(),
     activeInsightsMode: Int = 0,
+    showModeToggle: Boolean = true,
     onInsightsModeChange: (Int) -> Unit = {},
     onTriviaStateChange: (TriviaSessionState) -> Unit = {},
     onNavigateToVerseFromTrivia: (String, Int, Int, Int) -> Unit = { _, _, _, _ -> },
@@ -73,10 +74,12 @@ fun ScriptureInsightsScreen(
             .padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        InsightsModeToggle(
-            activeInsightsMode = activeInsightsMode,
-            onInsightsModeChange = onInsightsModeChange
-        )
+        if (showModeToggle) {
+            InsightsModeToggle(
+                activeInsightsMode = activeInsightsMode,
+                onInsightsModeChange = onInsightsModeChange
+            )
+        }
 
         InsightsCategoryChips(
             selectedCategory = selectedCategory,

@@ -176,6 +176,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             targetVerseNum
         )
 
+        if (originStop == destStop) {
+            navigateToPassage(targetBookId, targetChapter, targetVerseNum)
+            return
+        }
+
         val newTrail = studyTrail.toMutableList()
         if (newTrail.isEmpty()) {
             newTrail.add(originStop)
@@ -199,6 +204,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun saveTrail(stops: List<TrailStop>) {
         if (stops.isNotEmpty()) {
             studyTrailRepo.createAndSaveTrail("", stops)
+            container.notifyStudyDataChanged()
         }
     }
 

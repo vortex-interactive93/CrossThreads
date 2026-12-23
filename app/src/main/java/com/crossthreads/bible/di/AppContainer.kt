@@ -21,6 +21,9 @@ import com.crossthreads.bible.data.repository.ReadingPlanRepository
 import com.crossthreads.bible.data.repository.ScriptureInsightsRepository
 import com.crossthreads.bible.data.repository.StudyNoteRepository
 import com.crossthreads.bible.data.repository.StudyTrailRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Application-scoped dependency container holding shared singleton repository instances.
@@ -47,6 +50,13 @@ class AppContainer(context: Context) {
     val contentPackRepository: ContentPackRepository by lazy { ContentPackRepository(appContext) }
     val guidedPerspectivesRepository: GuidedPerspectivesRepository by lazy {
         GuidedPerspectivesRepository(appContext, studyNoteRepository)
+    }
+
+    private val _studyDataVersion = MutableStateFlow(0L)
+    val studyDataVersion: StateFlow<Long> = _studyDataVersion.asStateFlow()
+
+    fun notifyStudyDataChanged() {
+        _studyDataVersion.value = _studyDataVersion.value + 1L
     }
 }
 

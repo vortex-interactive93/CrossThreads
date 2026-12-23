@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -147,7 +148,16 @@ fun PlansScreen(
         ) {
             ExploreHubModeToggle(
                 exploreHubMode = exploreHubMode,
-                onExploreHubModeChange = onExploreHubModeChange
+                activeInsightsMode = activeInsightsMode,
+                onSelectPlans = { onExploreHubModeChange(0) },
+                onSelectInsights = {
+                    onExploreHubModeChange(1)
+                    onInsightsModeChange(0)
+                },
+                onSelectTrivia = {
+                    onExploreHubModeChange(1)
+                    onInsightsModeChange(1)
+                }
             )
 
             if (exploreHubMode == 0) {
@@ -265,6 +275,7 @@ fun PlansScreen(
                     ScriptureInsightsScreen(
                         triviaState = triviaState,
                         activeInsightsMode = activeInsightsMode,
+                        showModeToggle = false,
                         onInsightsModeChange = onInsightsModeChange,
                         onTriviaStateChange = onTriviaStateChange,
                         onNavigateToVerseFromTrivia = onNavigateToVerseFromTrivia,
@@ -300,7 +311,10 @@ fun PlansScreen(
 @Composable
 private fun ExploreHubModeToggle(
     exploreHubMode: Int,
-    onExploreHubModeChange: (Int) -> Unit
+    activeInsightsMode: Int,
+    onSelectPlans: () -> Unit,
+    onSelectInsights: () -> Unit,
+    onSelectTrivia: () -> Unit
 ) {
     Surface(
         shape = RoundedCornerShape(14.dp),
@@ -316,83 +330,76 @@ private fun ExploreHubModeToggle(
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            val isPlansMode = exploreHubMode == 0
-            val plansBg by animateColorAsState(
-                targetValue = if (isPlansMode) AntiqueGold.copy(alpha = 0.22f) else Color.Transparent,
-                label = "PlansBg"
-            )
-            val plansText by animateColorAsState(
-                targetValue = if (isPlansMode) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
-                label = "PlansText"
-            )
+            val isPlans = exploreHubMode == 0
+            val isInsights = exploreHubMode == 1 && activeInsightsMode == 0
+            val isTrivia = exploreHubMode == 1 && activeInsightsMode == 1
 
-            Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = plansBg,
-                border = BorderStroke(1.dp, if (isPlansMode) AntiqueGold else Color.Transparent),
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable { onExploreHubModeChange(0) }
+            @Composable
+            fun SegmentItem(
+                label: String,
+                icon: androidx.compose.ui.graphics.vector.ImageVector,
+                selected: Boolean,
+                onClick: () -> Unit,
+                modifier: Modifier = Modifier
             ) {
-                Row(
-                    modifier = Modifier.padding(vertical = 8.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
+                val bg by animateColorAsState(
+                    targetValue = if (selected) AntiqueGold.copy(alpha = 0.22f) else Color.Transparent,
+                    label = "SegBg_$label"
+                )
+                val fg by animateColorAsState(
+                    targetValue = if (selected) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                    label = "SegFg_$label"
+                )
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = bg,
+                    border = BorderStroke(1.dp, if (selected) AntiqueGold else Color.Transparent),
+                    modifier = modifier.clickable(onClick = onClick)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.CalendarMonth,
-                        contentDescription = null,
-                        tint = plansText,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "Reading Plans",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = plansText
-                    )
+                    Row(
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = fg,
+                            modifier = Modifier.size(15.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = fg,
+                            maxLines = 1
+                        )
+                    }
                 }
             }
 
-            val isInsightsMode = exploreHubMode == 1
-            val insightsBg by animateColorAsState(
-                targetValue = if (isInsightsMode) AntiqueGold.copy(alpha = 0.22f) else Color.Transparent,
-                label = "InsightsBg"
+            SegmentItem(
+                label = "Plans",
+                icon = Icons.Default.CalendarMonth,
+                selected = isPlans,
+                onClick = onSelectPlans,
+                modifier = Modifier.weight(1f)
             )
-            val insightsText by animateColorAsState(
-                targetValue = if (isInsightsMode) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant,
-                label = "InsightsText"
+            SegmentItem(
+                label = "Insights",
+                icon = Icons.Default.Lightbulb,
+                selected = isInsights,
+                onClick = onSelectInsights,
+                modifier = Modifier.weight(1f)
             )
-
-            Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = insightsBg,
-                border = BorderStroke(1.dp, if (isInsightsMode) AntiqueGold else Color.Transparent),
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable { onExploreHubModeChange(1) }
-            ) {
-                Row(
-                    modifier = Modifier.padding(vertical = 8.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Lightbulb,
-                        contentDescription = null,
-                        tint = insightsText,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "Insights & Trivia",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = insightsText
-                    )
-                }
-            }
+            SegmentItem(
+                label = "Trivia",
+                icon = Icons.Default.Psychology,
+                selected = isTrivia,
+                onClick = onSelectTrivia,
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }

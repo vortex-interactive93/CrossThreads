@@ -135,6 +135,7 @@ object StudyBackupManager {
             }
 
             payload.audioPrefs?.let { container.audioPreferences.restoreSnapshot(it) }
+            container.notifyStudyDataChanged()
 
             val summary = BackupSummary(
                 bookmarkCount = restoredBookmarks,

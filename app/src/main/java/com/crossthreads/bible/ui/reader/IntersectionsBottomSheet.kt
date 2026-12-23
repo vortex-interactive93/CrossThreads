@@ -289,11 +289,13 @@ fun IntersectionsPaneContent(
                 onSelectHighlight = { newColor ->
                     annotationRepo.setHighlight(verse.canonicalKey, newColor)
                     annotationRefreshTrigger++
+                    appContainer.notifyStudyDataChanged()
                     onAnnotationChanged()
                 },
                 onSaveNote = {
                     annotationRepo.saveNote(verse.canonicalKey, noteInputText)
                     annotationRefreshTrigger++
+                    appContainer.notifyStudyDataChanged()
                     onAnnotationChanged()
                 },
                 onDeleteNote = {
@@ -301,6 +303,7 @@ fun IntersectionsPaneContent(
                     noteInputText = ""
                     isNoteExpanded = false
                     annotationRefreshTrigger++
+                    appContainer.notifyStudyDataChanged()
                     onAnnotationChanged()
                 },
                 onOpenJournalDialog = { showJournalDialog = true },
@@ -436,6 +439,7 @@ fun IntersectionsPaneContent(
             anchorVerse = verse,
             onSaveEntry = { entry ->
                 journalRepo.saveEntry(entry)
+                appContainer.notifyStudyDataChanged()
                 Toast.makeText(context, "Journal entry saved to Saved Hub!", Toast.LENGTH_SHORT).show()
             },
             onDismissRequest = { showJournalDialog = false }

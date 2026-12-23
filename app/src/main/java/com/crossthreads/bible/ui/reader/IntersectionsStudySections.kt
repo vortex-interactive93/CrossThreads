@@ -163,7 +163,7 @@ internal fun CommunityReflectionsCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
-                        text = "COMMUNITY REFLECTIONS (${reflections.size})",
+                        text = "PERSONAL REFLECTIONS (${reflections.size})",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = AntiqueGold,
@@ -176,7 +176,7 @@ internal fun CommunityReflectionsCard(
                     color = AntiqueGold.copy(alpha = 0.18f)
                 ) {
                     Text(
-                        text = if (isCloudSyncEnabled) "ONLINE SYNC" else "OFFLINE HYBRID",
+                        text = if (isCloudSyncEnabled) "SYNCED" else "LOCAL",
                         style = MaterialTheme.typography.labelSmall,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold,
@@ -184,6 +184,15 @@ internal fun CommunityReflectionsCard(
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                     )
                 }
+            }
+
+            if (reflections.isEmpty()) {
+                Text(
+                    text = "Jot a personal reflection on this verse or thread — stored 100% offline.",
+                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = ScriptureFontFamily),
+                    fontStyle = FontStyle.Italic,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
 
             reflections.forEach { refl ->

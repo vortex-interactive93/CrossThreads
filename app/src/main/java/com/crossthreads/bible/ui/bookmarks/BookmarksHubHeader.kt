@@ -139,7 +139,7 @@ internal fun BookmarksSearchBar(
     OutlinedTextField(
         value = searchQuery,
         onValueChange = onSearchQueryChange,
-        placeholder = { Text("Search verse ref, text, note, journal, or history...", fontSize = 13.sp) },
+        placeholder = { Text("Search verses, notes, journal...", fontSize = 13.sp, maxLines = 1) },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Search,

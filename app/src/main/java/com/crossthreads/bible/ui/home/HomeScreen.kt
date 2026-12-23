@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -68,6 +69,7 @@ fun HomeScreen(
     onNavigateToReader: (String, Int, Int?) -> Unit,
     onNavigateToThread: (String, Int, Int) -> Unit,
     onNavigateToTab: (Screen) -> Unit,
+    onOpenTrivia: () -> Unit = { onNavigateToTab(Screen.Plans) },
     onOpenWidgetConfig: () -> Unit = {},
     studyTrail: List<TrailStop> = emptyList(),
     onSelectTrailStop: (Int, TrailStop) -> Unit = { _, _ -> },
@@ -325,7 +327,7 @@ fun HomeScreen(
             ) {
                 QuickTile(
                     title = "Search",
-                    icon = Icons.Default.Hub,
+                    icon = Icons.Default.Search,
                     onClick = { onNavigateToTab(Screen.Search) },
                     modifier = Modifier.weight(1f)
                 )
@@ -340,7 +342,7 @@ fun HomeScreen(
                 QuickTile(
                     title = "Trivia",
                     icon = Icons.Default.Psychology,
-                    onClick = { onNavigateToTab(Screen.Plans) },
+                    onClick = onOpenTrivia,
                     modifier = Modifier.weight(1f)
                 )
 
@@ -353,7 +355,7 @@ fun HomeScreen(
             }
 
             // "What's on Your Heart?" Guided Perspectives Row
-            val guidedRepo = remember { GuidedPerspectivesRepository(context) }
+            val guidedRepo = appContainer.guidedPerspectivesRepository
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),

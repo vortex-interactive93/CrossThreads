@@ -267,6 +267,7 @@ fun ReaderScreen(
                     visitedAtEpochMs = System.currentTimeMillis()
                 )
             )
+            appContainer.notifyStudyDataChanged()
         }
     }
 
@@ -614,6 +615,7 @@ fun ReaderScreen(
                                 onToggleBookmark = {
                                     bookmarkRepo.toggleBookmark(verse.canonicalKey)
                                     bookmarkRefreshTrigger++
+                                    appContainer.notifyStudyDataChanged()
                                 },
                                 onJumpToVerse = { targetBookId, ch, verseNum, targetBookName ->
                                     onAddTrailIntersection(verse, targetBookId, ch, verseNum, targetBookName)
@@ -626,6 +628,7 @@ fun ReaderScreen(
                                 },
                                 onAnnotationChanged = {
                                     annotationRefreshTrigger++
+                                    appContainer.notifyStudyDataChanged()
                                 },
                                 onClose = {
                                     activeVerseForBottomSheet = null
@@ -659,6 +662,7 @@ fun ReaderScreen(
                             onToggleBookmark = {
                                 bookmarkRepo.toggleBookmark(verse.canonicalKey)
                                 bookmarkRefreshTrigger++
+                                appContainer.notifyStudyDataChanged()
                             },
                             onJumpToVerse = { targetBookId, ch, verseNum, targetBookName ->
                                 onAddTrailIntersection(verse, targetBookId, ch, verseNum, targetBookName)
@@ -672,6 +676,7 @@ fun ReaderScreen(
                             },
                             onAnnotationChanged = {
                                 annotationRefreshTrigger++
+                                appContainer.notifyStudyDataChanged()
                             },
                             onDismissRequest = { activeVerseForBottomSheet = null }
                         )

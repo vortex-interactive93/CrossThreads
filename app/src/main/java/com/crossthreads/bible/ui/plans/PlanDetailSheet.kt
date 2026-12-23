@@ -184,132 +184,143 @@ internal fun PlanDetailBottomSheet(
                             color = MaterialTheme.colorScheme.onSurface
                         )
 
-                        Text(
-                            text = plan.description,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        val detailImageRes = plan.imageResId ?: R.drawable.plan_scarlet_thread
-                        Image(
-                            painter = painterResource(detailImageRes),
-                            contentDescription = plan.title,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .aspectRatio(4f / 3f)
-                                .clip(RoundedCornerShape(14.dp))
-                        )
-
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(
-                                    text = "PROGRESS",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = AntiqueGold,
-                                    letterSpacing = 1.sp
-                                )
-                                Text(
-                                    text = "${completedDays.size} of ${plan.totalDays} Days (${(progressFraction * 100).toInt()}%)",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-
-                            LinearProgressIndicator(
-                                progress = { progressFraction },
-                                color = AntiqueGold,
-                                trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(8.dp)
-                                    .clip(CircleShape)
-                            )
-                        }
-
-                        if (!isActive) {
-                            Button(
-                                onClick = {
-                                    onStartPlan()
-                                    val nextDay = repo.getActivePlanDay() ?: plan.days.first()
-                                    repo.setSessionDayNumber(plan.id, nextDay.dayNumber)
-                                    onNavigateToPassage(
-                                        nextDay.primaryPassage.bookId,
-                                        nextDay.primaryPassage.chapter,
-                                        nextDay.primaryPassage.startVerse
-                                    )
-                                    onDismissRequest()
-                                },
-                                shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.PlayArrow,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = "Start This Plan",
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 14.sp
-                                )
-                            }
-                        } else {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                OutlinedButton(
-                                    onClick = onDismissRequest,
-                                    shape = RoundedCornerShape(10.dp),
-                                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.6f)),
-                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold),
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    Text("Browse Plans", fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                                }
-
-                                Button(
-                                    onClick = {
-                                        plan.days.forEach { day ->
-                                            repo.markDayCompleted(plan.id, day.dayNumber, false)
-                                        }
-                                        repo.setSessionDayNumber(plan.id, 1)
-                                        onRefresh()
-                                    },
-                                    shape = RoundedCornerShape(10.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    Text("Restart Plan", fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                                }
-                            }
-                        }
-
-                        HorizontalDivider()
-
-                        Text(
-                            text = "ALL PLAN DAYS (${plan.days.size})",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
                         LazyColumn(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
                             contentPadding = PaddingValues(bottom = 24.dp)
                         ) {
+                            item(key = "plan_detail_desc_${plan.id}") {
+                                Text(
+                                    text = plan.description,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+
+                            item(key = "plan_detail_image_${plan.id}") {
+                                val detailImageRes = plan.imageResId ?: R.drawable.plan_scarlet_thread
+                                Image(
+                                    painter = painterResource(detailImageRes),
+                                    contentDescription = plan.title,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .aspectRatio(4f / 3f)
+                                        .clip(RoundedCornerShape(14.dp))
+                                )
+                            }
+
+                            item(key = "plan_detail_progress_${plan.id}") {
+                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(
+                                            text = "PROGRESS",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = AntiqueGold,
+                                            letterSpacing = 1.sp
+                                        )
+                                        Text(
+                                            text = "${completedDays.size} of ${plan.totalDays} Days (${(progressFraction * 100).toInt()}%)",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+
+                                    LinearProgressIndicator(
+                                        progress = { progressFraction },
+                                        color = AntiqueGold,
+                                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(8.dp)
+                                            .clip(CircleShape)
+                                    )
+                                }
+                            }
+
+                            item(key = "plan_detail_actions_${plan.id}") {
+                                if (!isActive) {
+                                    Button(
+                                        onClick = {
+                                            onStartPlan()
+                                            val nextDay = repo.getActivePlanDay() ?: plan.days.first()
+                                            repo.setSessionDayNumber(plan.id, nextDay.dayNumber)
+                                            onNavigateToPassage(
+                                                nextDay.primaryPassage.bookId,
+                                                nextDay.primaryPassage.chapter,
+                                                nextDay.primaryPassage.startVerse
+                                            )
+                                            onDismissRequest()
+                                        },
+                                        shape = RoundedCornerShape(12.dp),
+                                        colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.PlayArrow,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(
+                                            text = "Start This Plan",
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 14.sp
+                                        )
+                                    }
+                                } else {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        OutlinedButton(
+                                            onClick = onDismissRequest,
+                                            shape = RoundedCornerShape(10.dp),
+                                            border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.6f)),
+                                            colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold),
+                                            modifier = Modifier.weight(1f)
+                                        ) {
+                                            Text("Browse Plans", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                        }
+
+                                        Button(
+                                            onClick = {
+                                                plan.days.forEach { day ->
+                                                    repo.markDayCompleted(plan.id, day.dayNumber, false)
+                                                }
+                                                repo.setSessionDayNumber(plan.id, 1)
+                                                onRefresh()
+                                            },
+                                            shape = RoundedCornerShape(10.dp),
+                                            colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
+                                            modifier = Modifier.weight(1f)
+                                        ) {
+                                            Text("Restart Plan", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                        }
+                                    }
+                                }
+                            }
+
+                            item(key = "plan_detail_days_header_${plan.id}") {
+                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    HorizontalDivider()
+                                    Text(
+                                        text = "ALL PLAN DAYS (${plan.days.size})",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 1.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+
                             items(plan.days, key = { "plan_${plan.id}_day_${it.dayNumber}" }) { day ->
                                 val isCompleted = completedDays.contains(day.dayNumber)
 

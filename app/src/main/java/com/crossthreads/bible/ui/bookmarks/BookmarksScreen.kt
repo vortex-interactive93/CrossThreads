@@ -42,6 +42,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -108,6 +109,7 @@ fun BookmarksScreen(
     var journalEntries by remember { mutableStateOf<List<JournalEntry>>(emptyList()) }
     var savedTrails by remember { mutableStateOf<List<SavedStudyTrail>>(emptyList()) }
     var refreshTrigger by remember { mutableIntStateOf(0) }
+    val studyDataVersion by appContainer.studyDataVersion.collectAsState()
     var isLoading by remember { mutableStateOf(true) }
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -163,7 +165,7 @@ fun BookmarksScreen(
         }
     }
 
-    LaunchedEffect(refreshTrigger) {
+    LaunchedEffect(refreshTrigger, studyDataVersion) {
         isLoading = true
         val bookmarked = bookmarkRepo.getBookmarkedVerses()
         val annotated = annotationRepo.getAllAnnotatedVerses()
@@ -263,6 +265,7 @@ fun BookmarksScreen(
         if (item.annotation?.highlightColor != null) annotationRepo.setHighlight(item.verse.canonicalKey, null)
         if (!item.annotation?.noteText.isNullOrEmpty()) annotationRepo.deleteNote(item.verse.canonicalKey)
         refreshTrigger++
+        appContainer.notifyStudyDataChanged()
     }
 
     fun shareTrail(trail: SavedStudyTrail) {
@@ -390,11 +393,13 @@ fun BookmarksScreen(
                                         onToggleAnswered = {
                                             journalRepo.toggleAnswered(entry.id)
                                             refreshTrigger++
+                                            appContainer.notifyStudyDataChanged()
                                         },
                                         onEdit = { editingJournalEntry = entry },
                                         onDelete = {
                                             journalRepo.deleteEntry(entry.id)
                                             refreshTrigger++
+                                            appContainer.notifyStudyDataChanged()
                                         },
                                         onNavigateToVerse = onNavigateToVerse
                                     )
@@ -435,6 +440,7 @@ fun BookmarksScreen(
                                     TextButton(onClick = {
                                         historyRepo.clearHistory()
                                         refreshTrigger++
+                                        appContainer.notifyStudyDataChanged()
                                     }) {
                                         Icon(
                                             imageVector = Icons.Default.DeleteSweep,
@@ -522,6 +528,7 @@ fun BookmarksScreen(
                                         onDelete = {
                                             studyTrailRepo.deleteTrail(trail.id)
                                             refreshTrigger++
+                                            appContainer.notifyStudyDataChanged()
                                         },
                                         onNavigateToVerse = onNavigateToVerse
                                     )
@@ -565,6 +572,7 @@ fun BookmarksScreen(
                                         onDelete = {
                                             studyTrailRepo.deleteTrail(trail.id)
                                             refreshTrigger++
+                                            appContainer.notifyStudyDataChanged()
                                         },
                                         onNavigateToVerse = onNavigateToVerse
                                     )
@@ -635,6 +643,7 @@ fun BookmarksScreen(
             onSaveEntry = { entry ->
                 journalRepo.saveEntry(entry)
                 refreshTrigger++
+                appContainer.notifyStudyDataChanged()
             },
             onDismissRequest = { showNewJournalDialog = false }
         )
@@ -646,6 +655,7 @@ fun BookmarksScreen(
             onSaveEntry = { entry ->
                 journalRepo.saveEntry(entry)
                 refreshTrigger++
+                appContainer.notifyStudyDataChanged()
                 editingJournalEntry = null
             },
             onDismissRequest = { editingJournalEntry = null }
@@ -662,6 +672,7 @@ fun BookmarksScreen(
                 shareCodeInput = ""
                 if (imported != null) {
                     refreshTrigger++
+                    appContainer.notifyStudyDataChanged()
                     scope.launch { snackbarHostState.showSnackbar("Imported: ${imported.titleLabel}!") }
                 } else {
                     scope.launch { snackbarHostState.showSnackbar("No community trail found for that code.") }

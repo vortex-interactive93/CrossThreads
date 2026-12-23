@@ -164,6 +164,11 @@ fun MainScreen(
                             onNavigateToTab = { screen ->
                                 navController.navigateToTab(screen.route)
                             },
+                            onOpenTrivia = {
+                                viewModel.exploreHubMode = 1
+                                viewModel.activeInsightsMode = 1
+                                navController.navigateToTab(Screen.Plans.route)
+                            },
                             onOpenWidgetConfig = {
                                 val intent = Intent(context, WidgetConfigActivity::class.java).apply {
                                     putExtra(

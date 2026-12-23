@@ -402,7 +402,10 @@ fun JournalEntryDialog(
                             onCheckedChange = { isAnswered = it },
                             colors = SwitchDefaults.colors(
                                 checkedThumbColor = MaterialTheme.colorScheme.surface,
-                                checkedTrackColor = AntiqueGold
+                                checkedTrackColor = AntiqueGold,
+                                uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                uncheckedBorderColor = AntiqueGold.copy(alpha = 0.55f)
                             )
                         )
                     }
@@ -446,7 +449,11 @@ fun JournalEntryDialog(
                         },
                         enabled = bodyText.trim().isNotEmpty(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = AntiqueGold,
+                            disabledContainerColor = AntiqueGold.copy(alpha = 0.25f),
+                            disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                        ),
                         modifier = Modifier.weight(1f)
                     ) {
                         Text("Save Entry", fontWeight = FontWeight.Bold)
