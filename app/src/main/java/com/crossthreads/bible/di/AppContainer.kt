@@ -17,7 +17,6 @@ import com.crossthreads.bible.data.repository.GuidedPerspectivesRepository
 import com.crossthreads.bible.data.repository.JournalRepository
 import com.crossthreads.bible.data.repository.ReaderPreferences
 import com.crossthreads.bible.data.repository.ReadingHistoryRepository
-import com.crossthreads.bible.data.repository.ReadingPlanAssetRepository
 import com.crossthreads.bible.data.repository.ReadingPlanRepository
 import com.crossthreads.bible.data.repository.ScriptureInsightsRepository
 import com.crossthreads.bible.data.repository.StudyNoteRepository
@@ -37,7 +36,6 @@ class AppContainer(context: Context) {
     val readerPreferences: ReaderPreferences by lazy { ReaderPreferences(appContext) }
     val audioPreferences: AudioPreferences by lazy { AudioPreferences(appContext) }
     val readingPlanRepository: ReadingPlanRepository by lazy { ReadingPlanRepository(appContext) }
-    val readingPlanAssetRepository: ReadingPlanAssetRepository by lazy { ReadingPlanAssetRepository(appContext) }
     val studyNoteRepository: StudyNoteRepository by lazy { StudyNoteRepository(appContext) }
     val scriptureInsightsRepository: ScriptureInsightsRepository by lazy { ScriptureInsightsRepository(appContext) }
     val bookmarkRepository: BookmarkRepository by lazy { BookmarkRepository(appContext) }

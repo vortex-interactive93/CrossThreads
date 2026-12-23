@@ -224,10 +224,11 @@ internal fun ScriptureContent(
             }
 
             // Interactive Thread Bridge Banner
-            if (!cleanReaderMode && isDayActiveForCurrentChapter && !isBridgeBannerDismissed && currentBridgeDay != null) {
-                item(key = "thread_bridge_banner_${currentBridgeDay.dayNumber}_${isBridgeDayCompleted}") {
+            if (!cleanReaderMode && isDayActiveForCurrentChapter && !isBridgeBannerDismissed) {
+                val bridgeDay = currentBridgeDay!!
+                item(key = "thread_bridge_banner_${bridgeDay.dayNumber}_${isBridgeDayCompleted}") {
                     ThreadBridgeBanner(
-                        day = currentBridgeDay,
+                        day = bridgeDay,
                         isDayCompleted = isBridgeDayCompleted,
                         currentBookId = currentBookId,
                         currentChapter = currentChapter,
@@ -235,7 +236,7 @@ internal fun ScriptureContent(
                         verses = verses,
                         onExploreAnchorVerse = onExploreAnchorVerse,
                         onAddTrailIntersection = onAddTrailIntersection,
-                        onMarkDayCompleted = { onMarkDayCompleted(currentBridgeDay.dayNumber) },
+                        onMarkDayCompleted = { onMarkDayCompleted(bridgeDay.dayNumber) },
                         onDismiss = onDismissBridgeBanner
                     )
                 }
