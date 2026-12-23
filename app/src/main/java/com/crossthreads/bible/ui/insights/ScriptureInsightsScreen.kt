@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -61,6 +62,24 @@ fun ScriptureInsightsScreen(
     var activeGameMode by remember { mutableIntStateOf(0) } // 0 = Trivia, 1 = Connect Thread, 2 = Who Said It?
     var refreshTrigger by remember { mutableIntStateOf(0) }
     var selectedSceneForDetail by remember { mutableStateOf<ScriptureScene?>(null) }
+
+    LaunchedEffect(activeInsightsMode) {
+        if (activeInsightsMode == 1 && selectedCategory == InsightCategory.VISUAL_SCENES) {
+            selectedCategory = InsightCategory.ALL
+            val newQuestions = repo.generateTriviaRound(InsightCategory.ALL, 5)
+            onTriviaStateChange(
+                TriviaSessionState(
+                    category = InsightCategory.ALL,
+                    roundQuestions = newQuestions,
+                    currentQuestionIndex = 0,
+                    selectedOptionIndex = null,
+                    isAnswerSubmitted = false,
+                    roundCorrectCount = 0,
+                    isRoundComplete = false
+                )
+            )
+        }
+    }
 
     val filteredInsights = remember(selectedCategory, refreshTrigger) {
         repo.getDidYouKnowCards(selectedCategory)
@@ -118,7 +137,15 @@ fun ScriptureInsightsScreen(
         }
 
         if (activeInsightsMode == 0 || activeGameMode == 0) {
+            val visibleCategories = remember(activeInsightsMode) {
+                if (activeInsightsMode == 1) {
+                    InsightCategory.entries.filter { it != InsightCategory.VISUAL_SCENES }
+                } else {
+                    InsightCategory.entries.toList()
+                }
+            }
             InsightsCategoryChips(
+                categories = visibleCategories,
                 selectedCategory = selectedCategory,
                 onSelectCategory = { category ->
                     if (selectedCategory != category) {
@@ -298,6 +325,7 @@ private fun InsightsModeToggle(
 
 @Composable
 private fun InsightsCategoryChips(
+    categories: List<InsightCategory>,
     selectedCategory: InsightCategory,
     onSelectCategory: (InsightCategory) -> Unit
 ) {
@@ -306,7 +334,7 @@ private fun InsightsCategoryChips(
         contentPadding = PaddingValues(end = 16.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
-        items(InsightCategory.entries.toTypedArray(), key = { "insight_cat_${it.name}" }) { category ->
+        items(categories, key = { "insight_cat_${it.name}" }) { category ->
             val isSelected = selectedCategory == category
             val chipBg by animateColorAsState(
                 targetValue = if (isSelected) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
