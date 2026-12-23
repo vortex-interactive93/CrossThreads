@@ -14,7 +14,7 @@ import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.Build
 import android.os.IBinder
-import androidx.core.content.ContextCompat
+import android.util.Log
 import com.crossthreads.bible.MainActivity
 import com.crossthreads.bible.R
 
@@ -49,22 +49,20 @@ object BibleAudioMediaBridge {
             putExtra(BibleAudioPlaybackService.EXTRA_SPEED, playbackSpeed)
         }
         try {
-            if (isPlaying) {
-                ContextCompat.startForegroundService(context.applicationContext, intent)
-            } else {
-                context.applicationContext.startService(intent)
-            }
-        } catch (_: Exception) {
-            // Gracefully ignore if background start is restricted by OEM/OS
+            // App is already active in foreground when playback starts; using startService()
+            // lets onStartCommand promote to foreground safely without Android 14+
+            // ForegroundServiceDidNotStartInTimeException races when stop() runs rapidly.
+            context.applicationContext.startService(intent)
+        } catch (e: Exception) {
+            Log.w("BibleAudioService", "Unable to sync audio service: ${e.message}")
         }
     }
 
     fun stopService(context: Context) {
         try {
-            val intent = Intent(context.applicationContext, BibleAudioPlaybackService::class.java).apply {
-                action = BibleAudioPlaybackService.ACTION_STOP_SERVICE
-            }
-            context.applicationContext.startService(intent)
+            context.applicationContext.stopService(
+                Intent(context.applicationContext, BibleAudioPlaybackService::class.java)
+            )
         } catch (_: Exception) {}
     }
 }
@@ -100,6 +98,7 @@ class BibleAudioPlaybackService : Service() {
     private var lastPositionMs: Long = 0L
     private var lastDurationMs: Long = 0L
     private var lastSpeed: Float = 1.0f
+    private var isForegroundActive: Boolean = false
 
     override fun onCreate() {
         super.onCreate()
@@ -162,18 +161,30 @@ class BibleAudioPlaybackService : Service() {
 
                 updateMediaSessionState()
                 val notification = buildNotification()
-                try {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        startForeground(
-                            NOTIFICATION_ID,
-                            notification,
-                            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
-                        )
-                    } else {
-                        startForeground(NOTIFICATION_ID, notification)
+                val nm = getSystemService(NotificationManager::class.java)
+                if (lastIsPlaying) {
+                    try {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                            startForeground(
+                                NOTIFICATION_ID,
+                                notification,
+                                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+                            )
+                        } else {
+                            startForeground(NOTIFICATION_ID, notification)
+                        }
+                        isForegroundActive = true
+                    } catch (e: Exception) {
+                        Log.w("BibleAudioService", "startForeground fallback: ${e.message}")
+                        nm?.notify(NOTIFICATION_ID, notification)
                     }
-                } catch (_: Exception) {
-                    val nm = getSystemService(NotificationManager::class.java)
+                } else {
+                    if (isForegroundActive) {
+                        try {
+                            stopForeground(STOP_FOREGROUND_DETACH)
+                        } catch (_: Exception) {}
+                        isForegroundActive = false
+                    }
                     nm?.notify(NOTIFICATION_ID, notification)
                 }
             }
@@ -284,6 +295,10 @@ class BibleAudioPlaybackService : Service() {
     private fun stopForegroundCompat() {
         try {
             stopForeground(STOP_FOREGROUND_REMOVE)
+        } catch (_: Exception) {}
+        isForegroundActive = false
+        try {
+            getSystemService(NotificationManager::class.java)?.cancel(NOTIFICATION_ID)
         } catch (_: Exception) {}
     }
 
