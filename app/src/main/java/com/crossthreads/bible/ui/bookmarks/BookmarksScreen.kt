@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkRemove
 import androidx.compose.material.icons.filled.DeleteSweep
@@ -31,6 +32,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -69,6 +71,7 @@ import com.crossthreads.bible.data.model.SavedStudyTrail
 import com.crossthreads.bible.data.model.VerseAnnotation
 import com.crossthreads.bible.data.repository.StudyBackupManager
 import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.ui.atlas.BibleAtlasDialog
 import com.crossthreads.bible.ui.common.JournalEntryDialog
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.memory.MemoryStudioDialog
@@ -130,6 +133,7 @@ fun BookmarksScreen(
     var showNewJournalDialog by remember { mutableStateOf(false) }
     var editingJournalEntry by remember { mutableStateOf<JournalEntry?>(null) }
     var showImportTrailDialog by remember { mutableStateOf(false) }
+    var showBibleAtlas by remember { mutableStateOf(false) }
     var shareCodeInput by remember { mutableStateOf("") }
     var memorizeVerseTarget by remember { mutableStateOf<BibleVerse?>(null) }
     val memoryProgressMap = remember(refreshTrigger, studyDataVersion) { memoryRepo.getAllProgress() }
@@ -294,6 +298,15 @@ fun BookmarksScreen(
                             text = "Saved Hub",
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { showBibleAtlas = true }) {
+                        Icon(
+                            imageVector = Icons.Default.AutoStories,
+                            contentDescription = "Bible Atlas & Chronicle",
+                            tint = AntiqueGold
                         )
                     }
                 },
@@ -695,6 +708,15 @@ fun BookmarksScreen(
             verse = targetVerse,
             onPracticeSaved = { refreshTrigger++ },
             onDismissRequest = { memorizeVerseTarget = null }
+        )
+    }
+
+    if (showBibleAtlas) {
+        BibleAtlasDialog(
+            onOpenBookChapter = { bookId, chapter ->
+                onNavigateToVerse(bookId, chapter, 1)
+            },
+            onDismissRequest = { showBibleAtlas = false }
         )
     }
 }

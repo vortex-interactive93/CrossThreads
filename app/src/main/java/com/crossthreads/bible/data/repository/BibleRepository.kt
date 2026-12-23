@@ -26,6 +26,63 @@ data class SearchVerseResult(
     val testament: String = "OT"
 )
 
+data class ChapterBookArc(
+    val targetBookId: String,
+    val targetBookName: String,
+    val targetBookOrder: Int,
+    val isOldTestament: Boolean,
+    val connectionCount: Int,
+    val topSourceVerseNumber: Int,
+    val topTargetChapter: Int,
+    val topTargetVerseNumber: Int,
+    val topTargetKey: String,
+    val topVotes: Int
+)
+
+internal data class RawChapterCrossRefRow(
+    val sourceVerseNumber: Int,
+    val targetBookId: String,
+    val targetBookName: String,
+    val targetBookOrder: Int,
+    val targetTestament: String,
+    val targetChapter: Int,
+    val targetVerseNumber: Int,
+    val targetCanonicalKey: String,
+    val votes: Int
+)
+
+internal fun aggregateChapterBookArcs(
+    rows: List<RawChapterCrossRefRow>,
+    maxBooks: Int = 18
+): List<ChapterBookArc> {
+    if (rows.isEmpty() || maxBooks <= 0) return emptyList()
+    return rows
+        .groupBy { it.targetBookId }
+        .values
+        .map { group ->
+            val top = group.maxWith(
+                compareBy<RawChapterCrossRefRow> { it.votes }
+                    .thenBy { -it.sourceVerseNumber }
+            )
+            ChapterBookArc(
+                targetBookId = top.targetBookId,
+                targetBookName = top.targetBookName,
+                targetBookOrder = top.targetBookOrder,
+                isOldTestament = top.targetTestament.equals("OLD", ignoreCase = true) ||
+                    top.targetTestament.equals("OT", ignoreCase = true),
+                connectionCount = group.size,
+                topSourceVerseNumber = top.sourceVerseNumber,
+                topTargetChapter = top.targetChapter,
+                topTargetVerseNumber = top.targetVerseNumber,
+                topTargetKey = top.targetCanonicalKey,
+                topVotes = top.votes
+            )
+        }
+        .sortedWith(compareByDescending<ChapterBookArc> { it.connectionCount }.thenByDescending { it.topVotes })
+        .take(maxBooks)
+        .sortedBy { it.targetBookOrder }
+}
+
 object BibleRepository {
 
     private var dbHelper: BibleDatabaseHelper? = null
@@ -199,6 +256,57 @@ object BibleRepository {
             } else null
         }
     }
+
+    /**
+     * Returns `(sourceBookOrder, arcs)` summarizing how the given chapter connects to other books
+     * across Genesis -> Revelation for the full-chapter Golden Arc ribbon.
+     */
+    suspend fun getChapterBookConnections(bookId: String, chapter: Int): Pair<Int, List<ChapterBookArc>> =
+        withContext(Dispatchers.IO) {
+            val db = helper().getReadableDatabase()
+            var sourceBookOrder = 1
+            db.rawQuery(
+                "SELECT book_order FROM books WHERE id = ? LIMIT 1",
+                arrayOf(bookId)
+            ).use { c ->
+                if (c.moveToFirst()) {
+                    sourceBookOrder = c.getInt(0)
+                }
+            }
+
+            val rows = mutableListOf<RawChapterCrossRefRow>()
+            val query = """
+                SELECT v1.verse_number, v2.book_id, b2.name, b2.book_order, b2.testament,
+                       v2.chapter, v2.verse_number, v2.canonical_key, cr.votes
+                FROM verses v1
+                JOIN cross_references cr ON cr.from_key = v1.canonical_key
+                JOIN verses v2 ON v2.canonical_key = cr.to_key
+                JOIN books b2 ON b2.id = v2.book_id
+                WHERE v1.book_id = ? AND v1.chapter = ? AND v2.book_id != ?
+                ORDER BY cr.votes DESC
+                LIMIT 400
+            """.trimIndent()
+
+            db.rawQuery(query, arrayOf(bookId, chapter.toString(), bookId)).use { c ->
+                while (c.moveToNext()) {
+                    rows.add(
+                        RawChapterCrossRefRow(
+                            sourceVerseNumber = c.getInt(0),
+                            targetBookId = c.getString(1),
+                            targetBookName = c.getString(2),
+                            targetBookOrder = c.getInt(3),
+                            targetTestament = c.getString(4),
+                            targetChapter = c.getInt(5),
+                            targetVerseNumber = c.getInt(6),
+                            targetCanonicalKey = c.getString(7),
+                            votes = c.getInt(8)
+                        )
+                    )
+                }
+            }
+
+            Pair(sourceBookOrder, aggregateChapterBookArcs(rows))
+        }
 
     suspend fun getPreviousChapter(currentBookId: String, currentChapter: Int): ChapterReference? = withContext(Dispatchers.IO) {
         val books = getBooks()

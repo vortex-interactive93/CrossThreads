@@ -48,6 +48,7 @@ import com.crossthreads.bible.data.model.BookOverview
 import com.crossthreads.bible.data.model.PlanDay
 import com.crossthreads.bible.data.model.ScriptureScenesCatalog
 import com.crossthreads.bible.data.model.VerseAnnotation
+import com.crossthreads.bible.data.repository.ChapterBookArc
 import com.crossthreads.bible.data.repository.ChapterReference
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.ui.common.SceneDetailDialog
@@ -96,6 +97,8 @@ internal fun ScriptureContent(
     versesWithThreads: Set<String>,
     studyNoteVerseNumbers: Set<Int> = emptySet(),
     bookOverview: BookOverview? = null,
+    currentBookOrder: Int = 1,
+    chapterArcs: List<ChapterBookArc> = emptyList(),
     chapterAnnotations: Map<String, VerseAnnotation>,
     activeVerseForBottomSheet: BibleVerse?,
     pulseVerseNumber: Int?,
@@ -195,6 +198,21 @@ internal fun ScriptureContent(
             if (!cleanReaderMode && bookOverview != null) {
                 item(key = "book_overview_${currentBookId}") {
                     BookOverviewCard(overview = bookOverview)
+                }
+            }
+
+            // Full-Chapter Golden Arc Cross-Reference Ribbon (Study Mode)
+            if (!cleanReaderMode && chapterArcs.isNotEmpty()) {
+                item(key = "chapter_golden_arc_${currentBookId}_${currentChapter}") {
+                    ChapterGoldenArcCard(
+                        currentBookName = currentBook?.name ?: currentBookId,
+                        currentChapter = currentChapter,
+                        sourceBookOrder = currentBookOrder,
+                        arcs = chapterArcs,
+                        onJumpToVerse = { bId, ch, vNum ->
+                            onChapterChanged(bId, ch, vNum)
+                        }
+                    )
                 }
             }
 

@@ -20,6 +20,7 @@ import com.crossthreads.bible.data.repository.ReaderPreferences
 import com.crossthreads.bible.data.repository.ReadingHistoryRepository
 import com.crossthreads.bible.data.repository.ReadingPlanRepository
 import com.crossthreads.bible.data.repository.ScriptureInsightsRepository
+import com.crossthreads.bible.data.repository.StudyChronicleRepository
 import com.crossthreads.bible.data.repository.StudyNoteRepository
 import com.crossthreads.bible.data.repository.StudyTrailRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,6 +47,7 @@ class AppContainer(context: Context) {
     val annotationRepository: AnnotationRepository by lazy { AnnotationRepository(appContext) }
     val journalRepository: JournalRepository by lazy { JournalRepository(appContext) }
     val memoryPracticeRepository: MemoryPracticeRepository by lazy { MemoryPracticeRepository(appContext) }
+    val studyChronicleRepository: StudyChronicleRepository by lazy { StudyChronicleRepository(appContext) }
     val readingHistoryRepository: ReadingHistoryRepository by lazy { ReadingHistoryRepository(appContext) }
     val studyTrailRepository: StudyTrailRepository by lazy { StudyTrailRepository(appContext) }
     val cloudSyncRepository: CloudSyncRepository by lazy { CloudSyncRepository(appContext) }

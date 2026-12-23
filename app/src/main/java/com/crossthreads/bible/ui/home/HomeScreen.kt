@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Explore
@@ -55,9 +56,11 @@ import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.data.repository.GuidedPerspectivesRepository
 import com.crossthreads.bible.data.repository.ReaderPreferences
 import com.crossthreads.bible.data.repository.ReadingPlanRepository
+import com.crossthreads.bible.data.repository.StudyChronicleLogic
 import com.crossthreads.bible.data.repository.StudyNoteRepository
 import com.crossthreads.bible.data.repository.StudyTrailRepository
 import androidx.compose.material.icons.filled.CheckCircle
+import com.crossthreads.bible.ui.atlas.BibleAtlasDialog
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.memory.MemoryStudioDialog
 import com.crossthreads.bible.ui.navigation.Screen
@@ -98,11 +101,35 @@ fun HomeScreen(
     val studyTrailRepo = appContainer.studyTrailRepository
     val bookmarkRepo = appContainer.bookmarkRepository
     val memoryRepo = appContainer.memoryPracticeRepository
+    val chronicleRepo = appContainer.studyChronicleRepository
+    val historyRepo = appContainer.readingHistoryRepository
+    val journalRepo = appContainer.journalRepository
+    val studyDataVersion by appContainer.studyDataVersion.collectAsState()
     var trailSaveTrigger by remember { mutableIntStateOf(0) }
     var showDailyScriptorium by remember { mutableStateOf(false) }
     var showSoundscapeSheet by remember { mutableStateOf(false) }
+    var showBibleAtlas by remember { mutableStateOf(false) }
     var memoryVerseTarget by remember { mutableStateOf<BibleVerse?>(null) }
     val deviceTilt by rememberDeviceTilt()
+    var atlasChaptersRead by remember { mutableIntStateOf(0) }
+    var atlasBooksStarted by remember { mutableIntStateOf(0) }
+    var atlasActiveDays by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(studyDataVersion) {
+        chronicleRepo.seedFromExistingDataIfNeeded(
+            history = historyRepo.getHistory(),
+            journalTimestamps = journalRepo.getAllEntries().map { it.createdAtEpochMs }
+        )
+        val books = BibleRepository.getBooks()
+        val summary = StudyChronicleLogic.summarizeAtlas(
+            books = books,
+            readChapters = chronicleRepo.getReadChapterKeys(),
+            dailyCounts = chronicleRepo.getDailyActivityCounts()
+        )
+        atlasChaptersRead = summary.totalChaptersRead
+        atlasBooksStarted = summary.booksStarted
+        atlasActiveDays = summary.activeDaysCount
+    }
 
     val lastBookId = readerPrefs.lastBookId
     val lastChapter = readerPrefs.lastChapter
@@ -482,6 +509,65 @@ fun HomeScreen(
                             )
                         }
                     }
+                }
+            }
+
+            // 66-Book Bible Atlas & Study Chronicle Entry Banner
+            Surface(
+                onClick = { showBibleAtlas = true },
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.42f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.AutoStories,
+                        contentDescription = "Bible Atlas",
+                        tint = AntiqueGold,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = "Bible Atlas & Study Chronicle",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1
+                        )
+                        Text(
+                            text = "$atlasBooksStarted/66 Books · $atlasChaptersRead Chapters · $atlasActiveDays Days",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontSize = 10.5.sp,
+                            color = AntiqueGold,
+                            maxLines = 1
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = AntiqueGold.copy(alpha = 0.16f)
+                    ) {
+                        Text(
+                            text = "${((atlasBooksStarted / 66f) * 100).toInt()}%",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = AntiqueGold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.Default.ChevronRight,
+                        contentDescription = "Open Bible Atlas",
+                        tint = AntiqueGold,
+                        modifier = Modifier.size(18.dp)
+                    )
                 }
             }
 
@@ -918,6 +1004,15 @@ fun HomeScreen(
         SoundscapeSheet(
             soundscapeController = soundscapeController,
             onDismissRequest = { showSoundscapeSheet = false }
+        )
+    }
+
+    if (showBibleAtlas) {
+        BibleAtlasDialog(
+            onOpenBookChapter = { bookId, chapter ->
+                onNavigateToReader(bookId, chapter, null)
+            },
+            onDismissRequest = { showBibleAtlas = false }
         )
     }
 

@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -45,6 +46,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import com.crossthreads.bible.data.model.BibleVerse
+import com.crossthreads.bible.data.model.CrossReference
 import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
@@ -52,8 +54,10 @@ import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
 import com.crossthreads.bible.ui.theme.UiFontFamily
 import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
@@ -105,19 +109,37 @@ enum class ShareAspectRatio(
     val title: String,
     val ratio: Float
 ) {
+    SQUARE("Square (1:1)", 1f),
     PORTRAIT("Portrait (4:5)", 4f / 5f),
     STORY("Story (9:16)", 9f / 16f)
+}
+
+private enum class ShareCardLayout(val title: String) {
+    SINGLE("Single Verse"),
+    PAIRED_THREAD("Paired Thread")
 }
 
 @Composable
 fun VerseShareCardDialog(
     verse: BibleVerse,
+    connectedVerses: List<Pair<CrossReference, BibleVerse>> = emptyList(),
     initialTheme: ThemeMode = ThemeMode.DARK,
     wordsOfChristEnabled: Boolean = true,
     onDismissRequest: () -> Unit
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
+
+    val anchorIsOt = remember(verse.bookId) { isOldTestament(verse.bookId) }
+    val pairCandidates = remember(connectedVerses, anchorIsOt) {
+        connectedVerses
+            .distinctBy { it.second.canonicalKey }
+            .sortedWith(
+                compareByDescending<Pair<CrossReference, BibleVerse>> { isOldTestament(it.second.bookId) != anchorIsOt }
+                    .thenByDescending { it.first.votes }
+            )
+            .take(6)
+    }
 
     var selectedStyle by remember {
         mutableStateOf(
@@ -130,7 +152,20 @@ fun VerseShareCardDialog(
     }
 
     var selectedRatio by remember { mutableStateOf(ShareAspectRatio.PORTRAIT) }
+    var selectedLayout by remember(pairCandidates) { mutableStateOf(ShareCardLayout.SINGLE) }
+    var selectedPairKey by remember(pairCandidates) {
+        mutableStateOf(pairCandidates.firstOrNull()?.second?.canonicalKey)
+    }
     var isCopied by remember { mutableStateOf(false) }
+
+    val activePairedVerse = remember(selectedLayout, selectedPairKey, pairCandidates) {
+        if (selectedLayout == ShareCardLayout.PAIRED_THREAD) {
+            pairCandidates.firstOrNull { it.second.canonicalKey == selectedPairKey }?.second
+                ?: pairCandidates.firstOrNull()?.second
+        } else {
+            null
+        }
+    }
 
     val graphicsLayer = rememberGraphicsLayer()
 
@@ -277,9 +312,110 @@ fun VerseShareCardDialog(
                                     Text(
                                         text = ratio.title,
                                         style = MaterialTheme.typography.labelMedium,
+                                        fontSize = 11.sp,
+                                        maxLines = 1,
+                                        softWrap = false,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                         color = if (isSelected) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant
                                     )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Card Layout Selector (Single vs Paired OT <-> NT Thread)
+                if (pairCandidates.isNotEmpty()) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "CARD LAYOUT",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            ShareCardLayout.entries.forEach { layout ->
+                                val isSelected = selectedLayout == layout
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = if (isSelected) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (isSelected) AntiqueGold else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+                                    ),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clickable { selectedLayout = layout }
+                                ) {
+                                    Box(
+                                        modifier = Modifier.padding(vertical = 8.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = layout.title,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                            color = if (isSelected) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        if (selectedLayout == ShareCardLayout.PAIRED_THREAD) {
+                            LazyRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                items(
+                                    items = pairCandidates,
+                                    key = { (_, target) -> "pair_chip_${target.canonicalKey}" }
+                                ) { (_, target) ->
+                                    val isChipSelected = target.canonicalKey == activePairedVerse?.canonicalKey
+                                    val isCrossTestament = isOldTestament(target.bookId) != anchorIsOt
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = if (isChipSelected) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
+                                        border = BorderStroke(
+                                            1.dp,
+                                            if (isChipSelected) AntiqueGold else MaterialTheme.colorScheme.outline.copy(alpha = 0.38f)
+                                        ),
+                                        modifier = Modifier.clickable { selectedPairKey = target.canonicalKey }
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Text(
+                                                text = target.verseKey,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontSize = 10.5.sp,
+                                                maxLines = 1,
+                                                softWrap = false,
+                                                fontWeight = if (isChipSelected) FontWeight.Bold else FontWeight.Medium,
+                                                color = if (isChipSelected) AntiqueGold else MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                            if (isCrossTestament) {
+                                                Text(
+                                                    text = if (anchorIsOt) "NT" else "OT",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontSize = 8.5.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = AntiqueGold
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -293,10 +429,15 @@ fun VerseShareCardDialog(
                         .padding(vertical = 8.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    val previewWidthFraction = if (selectedRatio == ShareAspectRatio.STORY) 0.72f else 0.92f
+                    val previewWidthFraction = when (selectedRatio) {
+                        ShareAspectRatio.SQUARE -> 0.88f
+                        ShareAspectRatio.PORTRAIT -> 0.86f
+                        ShareAspectRatio.STORY -> 0.68f
+                    }
 
                     VerseCardCanvas(
                         verse = verse,
+                        pairedVerse = activePairedVerse,
                         style = selectedStyle,
                         aspectRatio = selectedRatio,
                         wordsOfChristEnabled = wordsOfChristEnabled,
@@ -311,7 +452,7 @@ fun VerseShareCardDialog(
                     )
                 }
 
-                // Action Buttons Row
+                // Action Buttons Row (Single-line compact fit on narrow screens)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -320,7 +461,7 @@ fun VerseShareCardDialog(
                     OutlinedButton(
                         onClick = {
                             coroutineScope.launch {
-                                val shareText = buildThreadEnrichedShareText(context, verse)
+                                val shareText = buildThreadEnrichedShareText(verse, activePairedVerse)
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 val clip = ClipData.newPlainText("Scripture Verse", shareText)
                                 clipboard.setPrimaryClip(clip)
@@ -329,20 +470,23 @@ fun VerseShareCardDialog(
                         },
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.6f)),
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(
                             imageVector = if (isCopied) Icons.Default.Check else Icons.Default.ContentCopy,
-                            contentDescription = "Copy Text",
+                            contentDescription = "Copy",
                             tint = AntiqueGold,
-                            modifier = Modifier.size(14.dp)
+                            modifier = Modifier.size(13.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = if (isCopied) "Copied!" else "Copy Text",
+                            text = if (isCopied) "Copied!" else "Copy",
                             fontWeight = FontWeight.Bold,
                             color = AntiqueGold,
-                            fontSize = 11.sp
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
@@ -350,7 +494,7 @@ fun VerseShareCardDialog(
                     OutlinedButton(
                         onClick = {
                             coroutineScope.launch {
-                                val shareText = buildThreadEnrichedShareText(context, verse)
+                                val shareText = buildThreadEnrichedShareText(verse, activePairedVerse)
                                 val sendIntent = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
                                     putExtra(Intent.EXTRA_TEXT, shareText)
@@ -361,41 +505,48 @@ fun VerseShareCardDialog(
                         },
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.6f)),
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Share,
                             contentDescription = "Share Text",
                             tint = AntiqueGold,
-                            modifier = Modifier.size(14.dp)
+                            modifier = Modifier.size(13.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "Share Text",
                             fontWeight = FontWeight.Bold,
                             color = AntiqueGold,
-                            fontSize = 11.sp
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
-                    // Primary Share Card Image Button
+                    // Primary Share Card Image Button (off-thread PNG compression)
                     Button(
                         onClick = {
                             coroutineScope.launch {
                                 try {
                                     val bitmap = graphicsLayer.toImageBitmap().asAndroidBitmap()
-                                    val shareDir = File(context.cacheDir, "shared_verses").apply { mkdirs() }
-                                    val imageFile = File(shareDir, "verse_${verse.canonicalKey.replace(":", "_")}_${System.currentTimeMillis()}.png")
-
-                                    FileOutputStream(imageFile).use { out ->
-                                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+                                    val contentUri = withContext(Dispatchers.IO) {
+                                        val shareDir = File(context.cacheDir, "shared_verses").apply { mkdirs() }
+                                        val suffix = activePairedVerse?.let { "_pair_${it.canonicalKey.replace(":", "_").replace(" ", "")}" }.orEmpty()
+                                        val imageFile = File(
+                                            shareDir,
+                                            "verse_${verse.canonicalKey.replace(":", "_").replace(" ", "")}${suffix}_${System.currentTimeMillis()}.png"
+                                        )
+                                        FileOutputStream(imageFile).use { out ->
+                                            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+                                        }
+                                        FileProvider.getUriForFile(
+                                            context,
+                                            "${context.packageName}.fileprovider",
+                                            imageFile
+                                        )
                                     }
-
-                                    val contentUri = FileProvider.getUriForFile(
-                                        context,
-                                        "${context.packageName}.fileprovider",
-                                        imageFile
-                                    )
 
                                     val intent = Intent(Intent.ACTION_SEND).apply {
                                         type = "image/png"
@@ -412,18 +563,21 @@ fun VerseShareCardDialog(
                         },
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold),
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Share,
-                            contentDescription = "Share Image",
-                            modifier = Modifier.size(14.dp)
+                            contentDescription = "Share Card",
+                            modifier = Modifier.size(13.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "Share Card",
                             fontWeight = FontWeight.Bold,
-                            fontSize = 11.sp
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
@@ -438,9 +592,12 @@ fun VerseCardCanvas(
     style: ShareCardStyle,
     aspectRatio: ShareAspectRatio,
     wordsOfChristEnabled: Boolean,
+    pairedVerse: BibleVerse? = null,
     modifier: Modifier = Modifier
 ) {
     val textLength = verse.plainText.length
+    val isStory = aspectRatio == ShareAspectRatio.STORY
+    val isSquare = aspectRatio == ShareAspectRatio.SQUARE
 
     val fontSizeSp = when (aspectRatio) {
         ShareAspectRatio.STORY -> when {
@@ -455,18 +612,24 @@ fun VerseCardCanvas(
             textLength < 220 -> 14.sp
             else -> 12.5.sp
         }
+        ShareAspectRatio.SQUARE -> when {
+            textLength < 70 -> 18.sp
+            textLength < 140 -> 15.sp
+            textLength < 220 -> 13.sp
+            else -> 11.5.sp
+        }
     }
 
-    val outerPadding = if (aspectRatio == ShareAspectRatio.STORY) {
-        PaddingValues(horizontal = 18.dp, vertical = 22.dp)
-    } else {
-        PaddingValues(horizontal = 16.dp, vertical = 16.dp)
+    val outerPadding = when (aspectRatio) {
+        ShareAspectRatio.STORY -> PaddingValues(horizontal = 18.dp, vertical = 22.dp)
+        ShareAspectRatio.PORTRAIT -> PaddingValues(horizontal = 16.dp, vertical = 16.dp)
+        ShareAspectRatio.SQUARE -> PaddingValues(horizontal = 14.dp, vertical = 14.dp)
     }
 
-    val innerPadding = if (aspectRatio == ShareAspectRatio.STORY) {
-        PaddingValues(horizontal = 12.dp, vertical = 18.dp)
-    } else {
-        PaddingValues(horizontal = 14.dp, vertical = 12.dp)
+    val innerPadding = when (aspectRatio) {
+        ShareAspectRatio.STORY -> PaddingValues(horizontal = 12.dp, vertical = 18.dp)
+        ShareAspectRatio.PORTRAIT -> PaddingValues(horizontal = 14.dp, vertical = 12.dp)
+        ShareAspectRatio.SQUARE -> PaddingValues(horizontal = 12.dp, vertical = 10.dp)
     }
 
     Card(
@@ -506,7 +669,7 @@ fun VerseCardCanvas(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = if (aspectRatio == ShareAspectRatio.STORY) 6.dp else 0.dp)
+                            .padding(top = if (isStory) 6.dp else 0.dp)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -530,31 +693,178 @@ fun VerseCardCanvas(
                         }
                     }
 
-                    // Middle Verse Text Body
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                            .padding(vertical = if (aspectRatio == ShareAspectRatio.STORY) 16.dp else 8.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        val annotatedText = buildCardAnnotatedText(
-                            rawText = verse.text,
-                            wordsOfChristEnabled = wordsOfChristEnabled,
-                            wordsOfChristColor = style.wordsOfChristColor,
-                            normalColor = style.textColor,
-                            fontSizeSp = fontSizeSp
-                        )
-
-                        Text(
-                            text = annotatedText,
-                            textAlign = TextAlign.Center,
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                fontFamily = ScriptureFontFamily,
-                                fontStyle = FontStyle.Italic,
-                                lineHeight = (fontSizeSp.value * 1.52f).sp
+                    // Middle Content: Single Verse OR Paired OT <-> NT Thread
+                    if (pairedVerse == null) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .padding(vertical = if (isStory) 16.dp else 8.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            val annotatedText = buildCardAnnotatedText(
+                                rawText = verse.text,
+                                wordsOfChristEnabled = wordsOfChristEnabled,
+                                wordsOfChristColor = style.wordsOfChristColor,
+                                normalColor = style.textColor,
+                                fontSizeSp = fontSizeSp
                             )
-                        )
+
+                            Text(
+                                text = annotatedText,
+                                textAlign = TextAlign.Center,
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    fontFamily = ScriptureFontFamily,
+                                    fontStyle = FontStyle.Italic,
+                                    lineHeight = (fontSizeSp.value * 1.52f).sp
+                                )
+                            )
+                        }
+                    } else {
+                        val combinedLen = verse.plainText.length + pairedVerse.plainText.length
+                        val pairFontSize = when (aspectRatio) {
+                            ShareAspectRatio.STORY -> when {
+                                combinedLen < 160 -> 14.sp
+                                combinedLen < 280 -> 12.sp
+                                else -> 10.5.sp
+                            }
+                            ShareAspectRatio.PORTRAIT -> when {
+                                combinedLen < 160 -> 12.5.sp
+                                combinedLen < 280 -> 11.sp
+                                else -> 9.8.sp
+                            }
+                            ShareAspectRatio.SQUARE -> when {
+                                combinedLen < 160 -> 11.2.sp
+                                combinedLen < 280 -> 9.8.sp
+                                else -> 8.8.sp
+                            }
+                        }
+                        val isCrossTestament = isOldTestament(verse.bookId) != isOldTestament(pairedVerse.bookId)
+                        val bridgeLabel = if (isCrossTestament) "OT ↔ NT THREAD" else "SCRIPTURE THREAD"
+                        val maxPairLines = if (isSquare) 4 else 5
+
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .padding(vertical = if (isStory) 10.dp else 4.dp),
+                            verticalArrangement = Arrangement.SpaceEvenly,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
+                                Text(
+                                    text = verse.verseKey.uppercase(),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontFamily = UiFontFamily,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = if (isSquare) 8.sp else 9.sp,
+                                        letterSpacing = 0.8.sp
+                                    ),
+                                    color = style.accentColor,
+                                    maxLines = 1
+                                )
+                                Text(
+                                    text = buildCardAnnotatedText(
+                                        rawText = verse.text,
+                                        wordsOfChristEnabled = wordsOfChristEnabled,
+                                        wordsOfChristColor = style.wordsOfChristColor,
+                                        normalColor = style.textColor,
+                                        fontSizeSp = pairFontSize
+                                    ),
+                                    textAlign = TextAlign.Center,
+                                    maxLines = maxPairLines,
+                                    overflow = TextOverflow.Ellipsis,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontFamily = ScriptureFontFamily,
+                                        fontStyle = FontStyle.Italic,
+                                        lineHeight = (pairFontSize.value * 1.38f).sp
+                                    )
+                                )
+                            }
+
+                            // Center Golden Thread Bridge
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier.fillMaxWidth(0.92f)
+                            ) {
+                                HorizontalDivider(
+                                    modifier = Modifier.weight(1f),
+                                    color = style.accentColor.copy(alpha = 0.45f),
+                                    thickness = 0.8.dp
+                                )
+                                Surface(
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = style.accentColor.copy(alpha = 0.14f),
+                                    border = BorderStroke(0.8.dp, style.accentColor.copy(alpha = 0.55f))
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        CrossThreadsMark(
+                                            modifier = Modifier.size(9.dp),
+                                            tint = style.accentColor
+                                        )
+                                        Text(
+                                            text = bridgeLabel,
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontFamily = UiFontFamily,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = if (isSquare) 6.5.sp else 7.5.sp,
+                                                letterSpacing = 0.7.sp
+                                            ),
+                                            color = style.accentColor,
+                                            maxLines = 1,
+                                            softWrap = false
+                                        )
+                                    }
+                                }
+                                HorizontalDivider(
+                                    modifier = Modifier.weight(1f),
+                                    color = style.accentColor.copy(alpha = 0.45f),
+                                    thickness = 0.8.dp
+                                )
+                            }
+
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
+                                Text(
+                                    text = pairedVerse.verseKey.uppercase(),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontFamily = UiFontFamily,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = if (isSquare) 8.sp else 9.sp,
+                                        letterSpacing = 0.8.sp
+                                    ),
+                                    color = style.accentColor,
+                                    maxLines = 1
+                                )
+                                Text(
+                                    text = buildCardAnnotatedText(
+                                        rawText = pairedVerse.text,
+                                        wordsOfChristEnabled = wordsOfChristEnabled,
+                                        wordsOfChristColor = style.wordsOfChristColor,
+                                        normalColor = style.textColor,
+                                        fontSizeSp = pairFontSize
+                                    ),
+                                    textAlign = TextAlign.Center,
+                                    maxLines = maxPairLines,
+                                    overflow = TextOverflow.Ellipsis,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontFamily = ScriptureFontFamily,
+                                        fontStyle = FontStyle.Italic,
+                                        lineHeight = (pairFontSize.value * 1.38f).sp
+                                    )
+                                )
+                            }
+                        }
                     }
 
                     // Bottom Citation Footer
@@ -563,7 +873,7 @@ fun VerseCardCanvas(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = if (aspectRatio == ShareAspectRatio.STORY) 6.dp else 0.dp)
+                            .padding(bottom = if (isStory) 6.dp else 0.dp)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -588,15 +898,18 @@ fun VerseCardCanvas(
                             )
                         }
 
-                        val isStory = aspectRatio == ShareAspectRatio.STORY
-                        val refText = "${verse.verseKey.uppercase()} • BSB"
-                        val refFontSize = when {
-                            refText.length > 25 -> if (isStory) 8.sp else 9.sp
-                            refText.length > 18 -> if (isStory) 8.5.sp else 10.sp
-                            else -> if (isStory) 9.5.sp else 11.sp
+                        val refText = if (pairedVerse != null) {
+                            "${verse.canonicalKey} ↔ ${pairedVerse.canonicalKey} • BSB"
+                        } else {
+                            "${verse.verseKey.uppercase()} • BSB"
                         }
-                        val letterSpacing = if (isStory) 0.3.sp else 0.7.sp
-                        val gapWidth = if (isStory) 8.dp else 12.dp
+                        val refFontSize = when {
+                            refText.length > 25 -> if (isStory || isSquare) 7.5.sp else 8.5.sp
+                            refText.length > 18 -> if (isStory || isSquare) 8.5.sp else 9.5.sp
+                            else -> if (isStory) 9.5.sp else 10.5.sp
+                        }
+                        val letterSpacing = if (isStory || isSquare) 0.25.sp else 0.6.sp
+                        val gapWidth = if (isStory || isSquare) 6.dp else 10.dp
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -717,8 +1030,17 @@ private fun buildCardAnnotatedText(
     }
 }
 
-private suspend fun buildThreadEnrichedShareText(context: Context, verse: BibleVerse): String {
+private suspend fun buildThreadEnrichedShareText(
+    verse: BibleVerse,
+    pairedVerse: BibleVerse? = null
+): String {
     val cleanQuotedVerse = formatQuotedScripture(verse.plainText)
+    if (pairedVerse != null) {
+        val pairedQuoted = formatQuotedScripture(pairedVerse.plainText)
+        val deepLinkUrl = "\n\nExplore in CrossThreads: crossthreads://verse/${verse.bookId}/${verse.chapter}/${verse.verseNumber}"
+        return "$cleanQuotedVerse\n— ${verse.verseKey} (BSB)\n\n↕\n\n$pairedQuoted\n— ${pairedVerse.verseKey} (BSB)$deepLinkUrl"
+    }
+
     val refStr = "$cleanQuotedVerse\n— ${verse.verseKey} (BSB)"
 
     val connected = BibleRepository.getConnectedVerses(verse.canonicalKey)

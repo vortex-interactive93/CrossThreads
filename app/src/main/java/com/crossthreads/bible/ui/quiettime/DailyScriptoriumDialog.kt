@@ -678,8 +678,9 @@ fun DailyScriptoriumDialog(
                                                     referenceLabel = verse?.verseKey
                                                 )
                                             )
-                                            appContainer.notifyStudyDataChanged()
                                         }
+                                        appContainer.studyChronicleRepository.recordStudyActivity()
+                                        appContainer.notifyStudyDataChanged()
                                         prayerSaved = true
                                     },
                                     shape = RoundedCornerShape(12.dp),

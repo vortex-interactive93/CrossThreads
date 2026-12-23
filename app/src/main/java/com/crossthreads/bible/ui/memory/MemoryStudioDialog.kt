@@ -424,6 +424,7 @@ fun MemoryStudioDialog(
                                                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                             val result = memoryRepo.recordReview(verse.canonicalKey, grade)
                                                             completedProgress = result
+                                                            appContainer.studyChronicleRepository.recordStudyActivity()
                                                             appContainer.notifyStudyDataChanged()
                                                             onPracticeSaved(result)
                                                         },

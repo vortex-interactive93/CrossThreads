@@ -66,6 +66,7 @@ import com.crossthreads.bible.data.model.Book
 import com.crossthreads.bible.data.model.ReadingHistoryItem
 import com.crossthreads.bible.data.model.TrailStop
 import com.crossthreads.bible.data.repository.BibleRepository
+import com.crossthreads.bible.data.repository.ChapterBookArc
 import com.crossthreads.bible.data.repository.ChapterReference
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.di.rememberAppContainer
@@ -246,6 +247,8 @@ fun ReaderScreen(
     }
     var prevChapterRef by remember { mutableStateOf<ChapterReference?>(null) }
     var nextChapterRef by remember { mutableStateOf<ChapterReference?>(null) }
+    var currentBookOrder by remember { mutableIntStateOf(1) }
+    var chapterArcs by remember { mutableStateOf<List<ChapterBookArc>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
 
     var pulseVerseNumber by remember { mutableStateOf<Int?>(null) }
@@ -281,6 +284,9 @@ fun ReaderScreen(
         chapterAnnotations = annotationRepo.getAnnotationsForChapter(currentBookId, currentChapter)
         prevChapterRef = BibleRepository.getPreviousChapter(currentBookId, currentChapter)
         nextChapterRef = BibleRepository.getNextChapter(currentBookId, currentChapter)
+        val (order, arcs) = BibleRepository.getChapterBookConnections(currentBookId, currentChapter)
+        currentBookOrder = order
+        chapterArcs = arcs
         isLoading = false
 
         if (targetVerseNumber == null && !audioController.isPlaying && !audioController.isPaused) {
@@ -305,6 +311,7 @@ fun ReaderScreen(
                     visitedAtEpochMs = System.currentTimeMillis()
                 )
             )
+            appContainer.studyChronicleRepository.recordChapterRead(currentBookId, currentChapter)
             appContainer.notifyStudyDataChanged()
         }
     }
@@ -370,6 +377,8 @@ fun ReaderScreen(
             versesWithThreads = versesWithThreads,
             studyNoteVerseNumbers = studyNoteVerseNumbers,
             bookOverview = bookOverview,
+            currentBookOrder = currentBookOrder,
+            chapterArcs = chapterArcs,
             chapterAnnotations = chapterAnnotations,
             activeVerseForBottomSheet = activeVerseForBottomSheet,
             pulseVerseNumber = pulseVerseNumber,

@@ -490,6 +490,7 @@ fun IntersectionsPaneContent(
     if (showShareDialog) {
         VerseShareCardDialog(
             verse = verse,
+            connectedVerses = connectedVerses,
             initialTheme = currentTheme,
             wordsOfChristEnabled = wordsOfChristEnabled,
             onDismissRequest = { showShareDialog = false }

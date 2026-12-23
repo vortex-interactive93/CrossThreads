@@ -287,7 +287,7 @@ internal fun VerseRow(
                     modifier = Modifier.padding(top = 3.dp)
                 ) {
                     Box(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp),
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 1.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -304,7 +304,7 @@ internal fun VerseRow(
                         )
                     }
                 }
-                Spacer(modifier = Modifier.width(10.dp))
+                Spacer(modifier = Modifier.width(7.dp))
             }
 
             Text(
