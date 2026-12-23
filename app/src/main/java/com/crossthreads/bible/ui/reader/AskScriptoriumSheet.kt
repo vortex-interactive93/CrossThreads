@@ -29,6 +29,7 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material3.Button
@@ -91,8 +92,10 @@ fun AskScriptoriumSheet(
     var aiResult by remember { mutableStateOf<ScriptoriumAiResult?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var showCrisisBanner by remember { mutableStateOf(false) }
+    var reportedCurrentAnswer by remember { mutableStateOf(false) }
 
     fun submitQuestion(displayTitle: String, prompt: String, modeId: String?) {
+        reportedCurrentAnswer = false
         if (CrisisCareMatcher.isCrisisQuery(prompt)) {
             showCrisisBanner = true
             aiResult = null
@@ -507,7 +510,8 @@ fun AskScriptoriumSheet(
                                                 text = if (result.cached) "Saved offline · Always verify with Scripture" else "AI Study Aid · Always verify with Scripture",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 fontSize = 10.sp,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.weight(1f)
                                             )
                                             result.remainingToday?.let { rem ->
                                                 Text(
@@ -516,6 +520,42 @@ fun AskScriptoriumSheet(
                                                     fontSize = 10.sp,
                                                     color = AntiqueGold.copy(alpha = 0.85f)
                                                 )
+                                            }
+                                        }
+
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.End,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            if (reportedCurrentAnswer) {
+                                                Text(
+                                                    text = "Flagged for review — thank you for helping keep study notes accurate.",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontSize = 10.sp,
+                                                    color = AntiqueGold
+                                                )
+                                            } else {
+                                                Row(
+                                                    modifier = Modifier
+                                                        .clickable { reportedCurrentAnswer = true }
+                                                        .padding(vertical = 2.dp, horizontal = 4.dp),
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Flag,
+                                                        contentDescription = "Report inaccurate AI response",
+                                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                                                        modifier = Modifier.size(12.dp)
+                                                    )
+                                                    Text(
+                                                        text = "Report inaccurate response",
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        fontSize = 10.sp,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
+                                                    )
+                                                }
                                             }
                                         }
                                     }

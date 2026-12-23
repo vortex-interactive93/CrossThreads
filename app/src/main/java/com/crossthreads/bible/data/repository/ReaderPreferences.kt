@@ -26,6 +26,7 @@ class ReaderPreferences(context: Context) {
         private const val KEY_SHOW_VERSE_NUMBERS = "show_verse_numbers"
         private const val KEY_DROP_CAP_ENABLED = "drop_cap_enabled"
         private const val KEY_TRANSLATION_CODE = "active_translation_code"
+        private const val KEY_HAS_COMPLETED_ONBOARDING = "has_completed_onboarding"
     }
 
     var lastBookId: String
@@ -85,4 +86,8 @@ class ReaderPreferences(context: Context) {
     var activeTranslationCode: String
         get() = prefs.getString(KEY_TRANSLATION_CODE, BibleTranslation.BSB.code) ?: BibleTranslation.BSB.code
         set(value) = prefs.edit().putString(KEY_TRANSLATION_CODE, value).apply()
+
+    var hasCompletedOnboarding: Boolean
+        get() = prefs.getBoolean(KEY_HAS_COMPLETED_ONBOARDING, false)
+        set(value) = prefs.edit().putBoolean(KEY_HAS_COMPLETED_ONBOARDING, value).apply()
 }

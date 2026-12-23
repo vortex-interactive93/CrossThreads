@@ -8,8 +8,9 @@
     *** $VALUES;
 }
 
-# Keep CrossThreads Models, Repositories, Notifications, and Navigation
+# Keep CrossThreads Models, Repositories, Services, Notifications, and Widgets
 -keep class com.crossthreads.bible.data.model.** { *; }
 -keep class com.crossthreads.bible.data.repository.** { *; }
 -keep class com.crossthreads.bible.notifications.** { *; }
 -keep class com.crossthreads.bible.widget.** { *; }
+-keep class com.crossthreads.bible.ui.reader.BibleAudioPlaybackService { *; }

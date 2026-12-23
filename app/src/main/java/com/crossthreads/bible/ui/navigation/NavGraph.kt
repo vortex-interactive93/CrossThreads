@@ -195,6 +195,10 @@ fun MainScreen(
                             },
                             onSaveTrail = { stops ->
                                 viewModel.saveTrail(stops)
+                            },
+                            currentTheme = viewModel.currentTheme,
+                            onThemeChanged = { newTheme ->
+                                viewModel.updateTheme(newTheme, context)
                             }
                         )
                     }

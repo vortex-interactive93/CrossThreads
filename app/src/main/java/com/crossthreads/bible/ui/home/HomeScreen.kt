@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Schedule
@@ -93,7 +94,9 @@ fun HomeScreen(
     onConsumeAutoOpenDailyScriptorium: () -> Unit = {},
     studyTrail: List<TrailStop> = emptyList(),
     onSelectTrailStop: (Int, TrailStop) -> Unit = { _, _ -> },
-    onSaveTrail: (List<TrailStop>) -> Unit = {}
+    onSaveTrail: (List<TrailStop>) -> Unit = {},
+    currentTheme: ThemeMode = ThemeMode.DARK,
+    onThemeChanged: (ThemeMode) -> Unit = {}
 ) {
     val context = LocalContext.current
     val appContainer = rememberAppContainer()
@@ -111,6 +114,8 @@ fun HomeScreen(
     var showDailyScriptorium by remember { mutableStateOf(false) }
     var showSoundscapeSheet by remember { mutableStateOf(false) }
     var showBibleAtlas by remember { mutableStateOf(false) }
+    var showAboutDialog by remember { mutableStateOf(false) }
+    var showWelcomeOnboarding by remember { mutableStateOf(!readerPrefs.hasCompletedOnboarding) }
     var memoryVerseTarget by remember { mutableStateOf<BibleVerse?>(null) }
     val deviceTilt by rememberDeviceTilt()
     var atlasChaptersRead by remember { mutableIntStateOf(0) }
@@ -230,6 +235,13 @@ fun HomeScreen(
                                 }
                             )
                         }
+                    }
+                    IconButton(onClick = { showAboutDialog = true }) {
+                        Icon(
+                            imageVector = Icons.Default.Info,
+                            contentDescription = "About CrossThreads",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -1032,6 +1044,24 @@ fun HomeScreen(
         MemoryStudioDialog(
             verse = targetVerse,
             onDismissRequest = { memoryVerseTarget = null }
+        )
+    }
+
+    if (showAboutDialog) {
+        AboutScriptoriumDialog(
+            onReplayWelcome = { showWelcomeOnboarding = true },
+            onDismissRequest = { showAboutDialog = false }
+        )
+    }
+
+    if (showWelcomeOnboarding) {
+        WelcomeOnboardingDialog(
+            currentTheme = currentTheme,
+            onSelectTheme = onThemeChanged,
+            onComplete = {
+                readerPrefs.hasCompletedOnboarding = true
+                showWelcomeOnboarding = false
+            }
         )
     }
 }
