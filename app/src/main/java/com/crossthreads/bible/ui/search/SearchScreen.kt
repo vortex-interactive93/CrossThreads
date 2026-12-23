@@ -33,10 +33,11 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.repository.BibleRepository
-import com.crossthreads.bible.data.repository.HeartTopic
-import com.crossthreads.bible.data.repository.HeartTopicCatalog
 import com.crossthreads.bible.data.repository.SearchVerseResult
+import com.crossthreads.bible.data.repository.WhereToTurnGuide
+import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
+import com.crossthreads.bible.ui.guides.WhereToTurnGuideDialog
 import com.crossthreads.bible.ui.reader.WordStudySheet
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
@@ -54,11 +55,13 @@ fun SearchScreen(
     onOpenThread: (String, Int, Int, String) -> Unit = { _, _, _, _ -> }
 ) {
     val context = LocalContext.current
+    val guidesRepo = rememberAppContainer().whereToTurnRepository
     var searchQuery by remember { mutableStateOf("") }
     var results by remember { mutableStateOf<List<SearchVerseResult>>(emptyList()) }
     var isSearching by remember { mutableStateOf(false) }
     var showLexiconSheet by remember { mutableStateOf(false) }
-    var selectedHeartTopic by remember { mutableStateOf<HeartTopic?>(null) }
+    var selectedGuide by remember { mutableStateOf<WhereToTurnGuide?>(null) }
+    var openGuideDialog by remember { mutableStateOf<WhereToTurnGuide?>(null) }
 
     LaunchedEffect(initialQuery) {
         if (!initialQuery.isNullOrBlank()) {
@@ -67,8 +70,8 @@ fun SearchScreen(
         }
     }
 
-    val matchedTopics = remember(searchQuery) {
-        HeartTopicCatalog.matchTopics(searchQuery, maxResults = 2)
+    val matchedGuides = remember(searchQuery, guidesRepo.allGuides) {
+        guidesRepo.matchGuides(searchQuery, maxResults = 2)
     }
 
     var selectedTestament by remember { mutableStateOf("ALL") } // "ALL", "OT", "NT"
@@ -345,7 +348,7 @@ fun SearchScreen(
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = "SMART HEART & TOPIC FINDER · OFFLINE",
+                                text = "WHERE TO TURN · ${guidesRepo.allGuides.size} OFFLINE GUIDES",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = AntiqueGold,
@@ -358,13 +361,13 @@ fun SearchScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             items(
-                                items = HeartTopicCatalog.topics,
-                                key = { t -> "heart_topic_${t.id}" }
-                            ) { topic ->
-                                val isSel = selectedHeartTopic?.id == topic.id
+                                items = guidesRepo.allGuides,
+                                key = { g -> "where_guide_${g.id}" }
+                            ) { guide ->
+                                val isSel = selectedGuide?.id == guide.id
                                 Surface(
                                     onClick = {
-                                        selectedHeartTopic = if (isSel) null else topic
+                                        selectedGuide = if (isSel) null else guide
                                     },
                                     shape = RoundedCornerShape(12.dp),
                                     color = if (isSel) AntiqueGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surface,
@@ -374,7 +377,7 @@ fun SearchScreen(
                                     )
                                 ) {
                                     Text(
-                                        text = topic.title,
+                                        text = guide.shortLabel,
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
                                         color = if (isSel) AntiqueGold else MaterialTheme.colorScheme.onSurface,
@@ -384,23 +387,25 @@ fun SearchScreen(
                             }
                         }
 
-                        selectedHeartTopic?.let { topic ->
-                            HeartTopicCard(
-                                topic = topic,
-                                onSelectVerse = { ref ->
-                                    onNavigateToVerse(ref.bookId, ref.chapter, ref.verseNumber)
+                        selectedGuide?.let { guide ->
+                            WhereToTurnPreviewCard(
+                                guide = guide,
+                                onOpenFullGuide = { openGuideDialog = guide },
+                                onSelectVerse = { bookId, ch, v ->
+                                    onNavigateToVerse(bookId, ch, v)
                                 }
                             )
                         }
                     }
                 }
             } else {
-                // Live Smart Topic Guide Banner when query matches a feeling or topic
-                if (matchedTopics.isNotEmpty()) {
-                    HeartTopicCard(
-                        topic = matchedTopics.first(),
-                        onSelectVerse = { ref ->
-                            onNavigateToVerse(ref.bookId, ref.chapter, ref.verseNumber)
+                // Live Where to Turn Guide Banner when query matches a feeling or life topic
+                if (matchedGuides.isNotEmpty()) {
+                    WhereToTurnPreviewCard(
+                        guide = matchedGuides.first(),
+                        onOpenFullGuide = { openGuideDialog = matchedGuides.first() },
+                        onSelectVerse = { bookId, ch, v ->
+                            onNavigateToVerse(bookId, ch, v)
                         }
                     )
                 }
@@ -571,6 +576,17 @@ fun SearchScreen(
             onDismissRequest = { showLexiconSheet = false }
         )
     }
+
+    openGuideDialog?.let { guide ->
+        WhereToTurnGuideDialog(
+            guide = guide,
+            onNavigateToVerse = { bookId, ch, v ->
+                openGuideDialog = null
+                onNavigateToVerse(bookId, ch, v)
+            },
+            onDismissRequest = { openGuideDialog = null }
+        )
+    }
 }
 
 @Composable
@@ -700,10 +716,14 @@ private fun SearchResultCard(
 }
 
 @Composable
-private fun HeartTopicCard(
-    topic: HeartTopic,
-    onSelectVerse: (com.crossthreads.bible.data.repository.HeartVerseRef) -> Unit
+private fun WhereToTurnPreviewCard(
+    guide: WhereToTurnGuide,
+    onOpenFullGuide: () -> Unit,
+    onSelectVerse: (String, Int, Int) -> Unit
 ) {
+    val previewVerses = remember(guide.id) {
+        guide.sections.flatMap { it.verses }.distinctBy { it.canonicalKey }.take(4)
+    }
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surface,
@@ -714,27 +734,49 @@ private fun HeartTopicCard(
             modifier = Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = guide.title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = AntiqueGold,
+                    modifier = Modifier.weight(1f)
+                )
+                Surface(
+                    onClick = onOpenFullGuide,
+                    shape = RoundedCornerShape(10.dp),
+                    color = AntiqueGold.copy(alpha = 0.18f),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f))
+                ) {
+                    Text(
+                        text = "Full Guide",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = AntiqueGold,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
             Text(
-                text = topic.title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = AntiqueGold
-            )
-            Text(
-                text = topic.prompt,
+                text = guide.openingReflection,
                 style = MaterialTheme.typography.bodySmall.copy(fontFamily = ScriptureFontFamily),
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2
             )
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 items(
-                    items = topic.verses,
-                    key = { v -> "ht_${topic.id}_${v.bookId}_${v.chapter}_${v.verseNumber}" }
+                    items = previewVerses,
+                    key = { v -> "wtt_${guide.id}_${v.bookId}_${v.chapter}_${v.verseNumber}" }
                 ) { vRef ->
                     Surface(
-                        onClick = { onSelectVerse(vRef) },
+                        onClick = { onSelectVerse(vRef.bookId, vRef.chapter, vRef.verseNumber) },
                         shape = RoundedCornerShape(10.dp),
                         color = AntiqueGold.copy(alpha = 0.16f),
                         border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f))

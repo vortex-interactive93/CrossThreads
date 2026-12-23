@@ -24,6 +24,7 @@ import com.crossthreads.bible.data.repository.StudyChronicleRepository
 import com.crossthreads.bible.data.repository.StudyLibraryRepository
 import com.crossthreads.bible.data.repository.StudyNoteRepository
 import com.crossthreads.bible.data.repository.StudyTrailRepository
+import com.crossthreads.bible.data.repository.WhereToTurnRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -45,6 +46,7 @@ class AppContainer(context: Context) {
     val readingPlanRepository: ReadingPlanRepository by lazy { ReadingPlanRepository(appContext) }
     val studyNoteRepository: StudyNoteRepository by lazy { StudyNoteRepository(appContext) }
     val scriptureInsightsRepository: ScriptureInsightsRepository by lazy { ScriptureInsightsRepository(appContext) }
+    val whereToTurnRepository: WhereToTurnRepository by lazy { WhereToTurnRepository(appContext) }
     val bookmarkRepository: BookmarkRepository by lazy { BookmarkRepository(appContext) }
     val annotationRepository: AnnotationRepository by lazy { AnnotationRepository(appContext) }
     val journalRepository: JournalRepository by lazy { JournalRepository(appContext) }

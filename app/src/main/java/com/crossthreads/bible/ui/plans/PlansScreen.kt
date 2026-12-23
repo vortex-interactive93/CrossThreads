@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +53,7 @@ import com.crossthreads.bible.data.model.TriviaSessionState
 import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.common.rememberIsWideStudySpread
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
+import com.crossthreads.bible.ui.guides.WhereToTurnScreen
 import com.crossthreads.bible.ui.insights.ScriptureInsightsScreen
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.UiFontFamily
@@ -152,6 +154,7 @@ fun PlansScreen(
                 exploreHubMode = exploreHubMode,
                 activeInsightsMode = activeInsightsMode,
                 onSelectPlans = { onExploreHubModeChange(0) },
+                onSelectGuides = { onExploreHubModeChange(2) },
                 onSelectInsights = {
                     onExploreHubModeChange(1)
                     onInsightsModeChange(0)
@@ -308,6 +311,18 @@ fun PlansScreen(
                         }
                     }
                 }
+            } else if (exploreHubMode == 2) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .weight(1f)
+                ) {
+                    WhereToTurnScreen(
+                        onNavigateToVerse = { bookId, chapter, verseNum ->
+                            onNavigateToPassage(bookId, chapter, verseNum)
+                        }
+                    )
+                }
             } else {
                 Box(
                     modifier = Modifier
@@ -355,6 +370,7 @@ private fun ExploreHubModeToggle(
     exploreHubMode: Int,
     activeInsightsMode: Int,
     onSelectPlans: () -> Unit,
+    onSelectGuides: () -> Unit,
     onSelectInsights: () -> Unit,
     onSelectTrivia: () -> Unit
 ) {
@@ -370,9 +386,10 @@ private fun ExploreHubModeToggle(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
             val isPlans = exploreHubMode == 0
+            val isGuides = exploreHubMode == 2
             val isInsights = exploreHubMode == 1 && activeInsightsMode == 0
             val isTrivia = exploreHubMode == 1 && activeInsightsMode == 1
 
@@ -399,7 +416,7 @@ private fun ExploreHubModeToggle(
                     modifier = modifier.clickable(onClick = onClick)
                 ) {
                     Row(
-                        modifier = Modifier.padding(vertical = 8.dp),
+                        modifier = Modifier.padding(horizontal = 2.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -407,12 +424,13 @@ private fun ExploreHubModeToggle(
                             imageVector = icon,
                             contentDescription = null,
                             tint = fg,
-                            modifier = Modifier.size(15.dp)
+                            modifier = Modifier.size(13.dp)
                         )
-                        Spacer(modifier = Modifier.width(5.dp))
+                        Spacer(modifier = Modifier.width(3.dp))
                         Text(
                             text = label,
-                            style = MaterialTheme.typography.labelMedium,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = fg,
                             maxLines = 1
@@ -426,6 +444,13 @@ private fun ExploreHubModeToggle(
                 icon = Icons.Default.CalendarMonth,
                 selected = isPlans,
                 onClick = onSelectPlans,
+                modifier = Modifier.weight(1f)
+            )
+            SegmentItem(
+                label = "Guides",
+                icon = Icons.Default.Spa,
+                selected = isGuides,
+                onClick = onSelectGuides,
                 modifier = Modifier.weight(1f)
             )
             SegmentItem(
