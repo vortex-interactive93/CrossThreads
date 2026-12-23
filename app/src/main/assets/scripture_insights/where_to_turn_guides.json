@@ -952,7 +952,7 @@
     },
     {
       "id": "decision",
-      "category": "HARDSHIPS",
+      "category": "DECISIONS",
       "title": "When You Must Make a Hard Decision",
       "shortLabel": "Hard Decisions",
       "openingReflection": "Crossroads can feel paralyzing when you want to choose well. God delights in lighting the next faithful step—even when He does not hand you the entire ten-year map.",
@@ -1144,7 +1144,7 @@
     },
     {
       "id": "betrayed",
-      "category": "HARDSHIPS",
+      "category": "RELATIONSHIPS",
       "title": "When You Feel Betrayed or Hurt by Others",
       "shortLabel": "Betrayed",
       "openingReflection": "Wounds inflicted by someone you trusted cut deeper than almost any other pain. Jesus Himself knew the sting of betrayal and walks alongside you through healing.",
@@ -1331,7 +1331,7 @@
     },
     {
       "id": "conflict",
-      "category": "HARDSHIPS",
+      "category": "RELATIONSHIPS",
       "title": "When You Face Conflict or Strife",
       "shortLabel": "Conflict",
       "openingReflection": "Tension at home, work, or church drains the soul. God calls His children peacemakers—not people who pretend problems do not exist, but people who speak truth with gentleness.",
@@ -1522,7 +1522,7 @@
     },
     {
       "id": "waiting",
-      "category": "HARDSHIPS",
+      "category": "DECISIONS",
       "title": "When You Are Waiting on God's Timing",
       "shortLabel": "Waiting",
       "openingReflection": "The hardest classroom of faith is often a quiet waiting room. God is never running late; delays often shape our hearts for what He is preparing ahead.",
@@ -1616,7 +1616,7 @@
     },
     {
       "id": "forgiving",
-      "category": "GROWTH",
+      "category": "RELATIONSHIPS",
       "title": "When You Are Learning to Forgive",
       "shortLabel": "Forgiving Others",
       "openingReflection": "Forgiveness is not pretending the hurt never happened—it is surrendering the right to collect repayment so your own heart can finally breathe free.",
@@ -2081,7 +2081,7 @@
     },
     {
       "id": "enemies",
-      "category": "GROWTH",
+      "category": "RELATIONSHIPS",
       "title": "When Loving Difficult People Feels Hard",
       "shortLabel": "Loving Enemies",
       "openingReflection": "Loving people who criticize or oppose us stretches every human instinct—and reveals the unmistakably supernatural love of Jesus.",
@@ -2360,7 +2360,7 @@
     },
     {
       "id": "identity",
-      "category": "HOPE",
+      "category": "WORSHIP",
       "title": "When You Forget Who You Are in Christ",
       "shortLabel": "Identity in Christ",
       "openingReflection": "Roles, achievements, and failures come and go, but your identity in Christ is permanent—chosen, adopted, forgiven, and sent.",
@@ -2453,7 +2453,7 @@
     },
     {
       "id": "hope",
-      "category": "HOPE",
+      "category": "WORSHIP",
       "title": "When You Need Hope for Tomorrow",
       "shortLabel": "Need Hope",
       "openingReflection": "Biblical hope is never fragile wishful thinking. It is an anchor thrown forward into the unbreakable promises of a faithful God.",
@@ -2546,7 +2546,7 @@
     },
     {
       "id": "gratitude",
-      "category": "HOPE",
+      "category": "WORSHIP",
       "title": "When You Want to Choose Gratitude & Joy",
       "shortLabel": "Gratitude & Joy",
       "openingReflection": "Gratitude opens windows in a stale room. Naming even three ordinary mercies today lifts the soul back toward the Giver of every good gift.",
@@ -2641,7 +2641,7 @@
     },
     {
       "id": "rest",
-      "category": "HOPE",
+      "category": "EMOTIONS",
       "title": "When You Need Rest & Stillness",
       "shortLabel": "Rest & Peace",
       "openingReflection": "Before you fix anything, plan anything, or answer anyone, pause here. The Maker of galaxies invites you to breathe deeply in His stillness.",
@@ -2736,7 +2736,7 @@
     },
     {
       "id": "purpose",
-      "category": "HOPE",
+      "category": "DECISIONS",
       "title": "When You Are Searching for Purpose",
       "shortLabel": "Purpose",
       "openingReflection": "Purpose is rarely hidden on a distant mountaintop—it begins right where faithful love, daily work, and God's quiet call intersect.",
@@ -2829,7 +2829,7 @@
     },
     {
       "id": "serving",
-      "category": "HOPE",
+      "category": "RELATIONSHIPS",
       "title": "When You Want to Serve Others with Love",
       "shortLabel": "Serving Others",
       "openingReflection": "Small unseen acts of kindness—a warm meal, an honest ear, a quiet prayer—carry the fragrance of Jesus right into everyday rooms.",
@@ -2923,7 +2923,7 @@
     },
     {
       "id": "promises",
-      "category": "HOPE",
+      "category": "WORSHIP",
       "title": "When You Need to Trust God's Promises",
       "shortLabel": "God's Promises",
       "openingReflection": "Feelings shift like weather, but every promise of God stands etched in stone—sealed with a resounding 'Yes' and 'Amen' in Jesus Christ.",
@@ -3013,6 +3013,3341 @@
         }
       ],
       "closingPrayer": "Promise-Keeping God, steady my heart on what never changes. Help me trust Your Word more than my fears, knowing You will finish the good work You began. Amen."
+    },
+    {
+      "id": "cry_for_help",
+      "category": "EMOTIONS",
+      "title": "When You Are Crying Out for Help",
+      "shortLabel": "Crying for Help",
+      "openingReflection": "Sometimes prayer shrinks to a single desperate word: 'Help.' Scripture promises that the ears of the Lord lean straight toward that honest cry.",
+      "keywords": [
+        "help",
+        "crying out",
+        "rescue",
+        "desperate",
+        "sos",
+        "save me",
+        "deliver",
+        "emergency",
+        "pit"
+      ],
+      "sections": [
+        {
+          "heading": "God Hears the Shortest Cry",
+          "summary": "You do not need eloquent sentences when trouble closes in—one cry for mercy reaches heaven immediately.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 34,
+              "verseNumber": 17,
+              "label": "Psalm 34:17"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 40,
+              "verseNumber": 1,
+              "label": "Psalm 40:1–2"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 121,
+              "verseNumber": 1,
+              "label": "Psalm 121:1–2"
+            }
+          ]
+        },
+        {
+          "heading": "He Steps Into the Deep Waters",
+          "summary": "The Lord never watches from a safe distance; He reaches right into the storm to steady His children.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 18,
+              "verseNumber": 6,
+              "label": "Psalm 18:6"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 41,
+              "verseNumber": 13,
+              "label": "Isaiah 41:13"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 46,
+              "verseNumber": 1,
+              "label": "Psalm 46:1"
+            }
+          ]
+        },
+        {
+          "heading": "Help Arrives Right on Time",
+          "summary": "Approach the throne of grace boldly—mercy and timely help are waiting there for this exact hour.",
+          "verses": [
+            {
+              "bookId": "HEB",
+              "chapter": 4,
+              "verseNumber": 16,
+              "label": "Hebrews 4:16"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 124,
+              "verseNumber": 8,
+              "label": "Psalm 124:8"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 54,
+              "verseNumber": 4,
+              "label": "Psalm 54:4"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord, hear my cry right where I am. Reach into this situation, lift my feet onto steady ground, and show Yourself strong on my behalf today. Amen."
+    },
+    {
+      "id": "troubled_heart",
+      "category": "EMOTIONS",
+      "title": "When Your Heart Feels Troubled",
+      "shortLabel": "Troubled Heart",
+      "openingReflection": "Even on the night before the cross, Jesus looked at anxious friends and spoke tenderly: 'Do not let your hearts be troubled.' His steadiness still calms unsettled souls.",
+      "keywords": [
+        "troubled",
+        "troubled heart",
+        "unsettled",
+        "uneasy",
+        "heavy heart",
+        "shaken",
+        "turmoil",
+        "distressed"
+      ],
+      "sections": [
+        {
+          "heading": "Jesus Speaks Calm to Unsettled Hearts",
+          "summary": "Trusting Christ steadies the inner storm even when outer circumstances remain loud.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 14,
+              "verseNumber": 1,
+              "label": "John 14:1"
+            },
+            {
+              "bookId": "JHN",
+              "chapter": 14,
+              "verseNumber": 27,
+              "label": "John 14:27"
+            },
+            {
+              "bookId": "JHN",
+              "chapter": 16,
+              "verseNumber": 33,
+              "label": "John 16:33"
+            }
+          ]
+        },
+        {
+          "heading": "Pour Out What Weighs Inside",
+          "summary": "Naming your inner ache before God turns swirling turmoil into honest communion.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 61,
+              "verseNumber": 2,
+              "label": "Psalm 61:2"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 142,
+              "verseNumber": 2,
+              "label": "Psalm 142:2–3"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 42,
+              "verseNumber": 5,
+              "label": "Psalm 42:5"
+            }
+          ]
+        },
+        {
+          "heading": "Anchored by Steadfast Peace",
+          "summary": "A mind stayed upon God discovers quiet stability that circumstances cannot easily rattle.",
+          "verses": [
+            {
+              "bookId": "ISA",
+              "chapter": 26,
+              "verseNumber": 3,
+              "label": "Isaiah 26:3"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 112,
+              "verseNumber": 7,
+              "label": "Psalm 112:7"
+            },
+            {
+              "bookId": "COL",
+              "chapter": 3,
+              "verseNumber": 15,
+              "label": "Colossians 3:15"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Jesus, quiet the unrest stirring inside my chest. Let Your peace rule over my troubled thoughts and remind me that my life is safe in Your hands. Amen."
+    },
+    {
+      "id": "night_fears",
+      "category": "EMOTIONS",
+      "title": "When Fear Keeps You Awake at Night",
+      "shortLabel": "Night Fears",
+      "openingReflection": "Worries always look twice as tall at 2 a.m. Remember as the house grows quiet: the Keeper of Israel never sleeps, and darkness is as bright as day to Him.",
+      "keywords": [
+        "night",
+        "night fears",
+        "nightmares",
+        "insomnia",
+        "cant sleep",
+        "awake",
+        "darkness",
+        "midnight",
+        "bedtime"
+      ],
+      "sections": [
+        {
+          "heading": "Darkness Cannot Hide You from God",
+          "summary": "Night does not dim God's watchfulness—His presence fills every quiet corner of your room.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 139,
+              "verseNumber": 11,
+              "label": "Psalm 139:11–12"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 121,
+              "verseNumber": 3,
+              "label": "Psalm 121:3–4"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 91,
+              "verseNumber": 5,
+              "label": "Psalm 91:5"
+            }
+          ]
+        },
+        {
+          "heading": "Lay Down Your Head in Safety",
+          "summary": "Peaceful rest is God's gift to those who hand the night watch over to Him.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 4,
+              "verseNumber": 8,
+              "label": "Psalm 4:8"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 3,
+              "verseNumber": 24,
+              "label": "Proverbs 3:24"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 3,
+              "verseNumber": 5,
+              "label": "Psalm 3:5"
+            }
+          ]
+        },
+        {
+          "heading": "Turn Midnight Thoughts Into Song",
+          "summary": "When sleep tarries, gently meditate on God's faithfulness instead of rehearsing worst-case scenarios.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 63,
+              "verseNumber": 6,
+              "label": "Psalm 63:6–7"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 42,
+              "verseNumber": 8,
+              "label": "Psalm 42:8"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 16,
+              "verseNumber": 7,
+              "label": "Psalm 16:7"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Watchful Shepherd, stand guard over my mind and home tonight. Drive out every anxious shadow and grant me deep, restorative sleep under Your wings. Amen."
+    },
+    {
+      "id": "fear_of_people",
+      "category": "EMOTIONS",
+      "title": "When You Fear People or Crave Approval",
+      "shortLabel": "Fear of People",
+      "openingReflection": "Living for human applause turns every room into a courtroom. Scripture sets you free to live for an Audience of One whose verdict over you is already settled in love.",
+      "keywords": [
+        "people pleasing",
+        "approval",
+        "afraid of people",
+        "opinion",
+        "rejection",
+        "intimidated",
+        "peer pressure",
+        "criticism",
+        "judged"
+      ],
+      "sections": [
+        {
+          "heading": "Human Approval Is a Trap",
+          "summary": "Fearing what others think shrinks your courage; trusting the Lord lifts you onto safe, high ground.",
+          "verses": [
+            {
+              "bookId": "PRO",
+              "chapter": 29,
+              "verseNumber": 25,
+              "label": "Proverbs 29:25"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 118,
+              "verseNumber": 6,
+              "label": "Psalm 118:6"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 51,
+              "verseNumber": 12,
+              "label": "Isaiah 51:12"
+            }
+          ]
+        },
+        {
+          "heading": "Live for an Audience of One",
+          "summary": "When pleasing Christ becomes your north star, both unfair praise and unfair criticism lose their grip.",
+          "verses": [
+            {
+              "bookId": "GAL",
+              "chapter": 1,
+              "verseNumber": 10,
+              "label": "Galatians 1:10"
+            },
+            {
+              "bookId": "1TH",
+              "chapter": 2,
+              "verseNumber": 4,
+              "label": "1 Thessalonians 2:4"
+            },
+            {
+              "bookId": "1CO",
+              "chapter": 4,
+              "verseNumber": 3,
+              "label": "1 Corinthians 4:3–4"
+            }
+          ]
+        },
+        {
+          "heading": "Stand Steady in God's Favor",
+          "summary": "No human opinion outweighs the blessing and protection of the God who walks beside you.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 56,
+              "verseNumber": 11,
+              "label": "Psalm 56:11"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 13,
+              "verseNumber": 6,
+              "label": "Hebrews 13:6"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 8,
+              "verseNumber": 31,
+              "label": "Romans 8:31"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Father, free me from the exhausting chase for human approval. Let Your voice carry the greatest weight in my heart so I walk in humble, fearless honesty. Amen."
+    },
+    {
+      "id": "restless_thoughts",
+      "category": "EMOTIONS",
+      "title": "When Your Mind Won't Slow Down",
+      "shortLabel": "Restless Thoughts",
+      "openingReflection": "Overthinking replays yesterday's mistakes and rehearses tomorrow's fears on an endless loop. Invite the Spirit of peace to interrupt the noise and settle your mind.",
+      "keywords": [
+        "restless",
+        "restless thoughts",
+        "overthinking",
+        "racing mind",
+        "intrusive",
+        "spiral",
+        "mental noise",
+        "ruminating"
+      ],
+      "sections": [
+        {
+          "heading": "Bring Swirling Thoughts to God",
+          "summary": "The psalmist knew what it felt like when anxious thoughts multiplied inside—and found God's comfort stronger.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 94,
+              "verseNumber": 19,
+              "label": "Psalm 94:19"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 131,
+              "verseNumber": 2,
+              "label": "Psalm 131:2"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 62,
+              "verseNumber": 5,
+              "label": "Psalm 62:5"
+            }
+          ]
+        },
+        {
+          "heading": "Filter What Stays in Your Mind",
+          "summary": "Gently redirect looping thoughts toward truth, gratitude, and whatever reflects the goodness of Christ.",
+          "verses": [
+            {
+              "bookId": "PHP",
+              "chapter": 4,
+              "verseNumber": 8,
+              "label": "Philippians 4:8"
+            },
+            {
+              "bookId": "2CO",
+              "chapter": 10,
+              "verseNumber": 5,
+              "label": "2 Corinthians 10:5"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 26,
+              "verseNumber": 3,
+              "label": "Isaiah 26:3"
+            }
+          ]
+        },
+        {
+          "heading": "Breathe in Christ's Quiet Peace",
+          "summary": "Peace is not the reward for solving every puzzle—it is the gift of resting in the One who holds them all.",
+          "verses": [
+            {
+              "bookId": "PHP",
+              "chapter": 4,
+              "verseNumber": 7,
+              "label": "Philippians 4:7"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 46,
+              "verseNumber": 10,
+              "label": "Psalm 46:10"
+            },
+            {
+              "bookId": "MAT",
+              "chapter": 11,
+              "verseNumber": 28,
+              "label": "Matthew 11:28–29"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "God of peace, slow my racing thoughts right now. Quiet every looping worry and help my mind rest calmly in Your truth and nearness. Amen."
+    },
+    {
+      "id": "distant_from_god",
+      "category": "HARDSHIPS",
+      "title": "When God Feels Far Away",
+      "shortLabel": "Distant from God",
+      "openingReflection": "Dry spiritual seasons happen even to deeply devoted believers. Feelings of distance never mean God has moved—He promises to meet every honest step back toward Him.",
+      "keywords": [
+        "distant",
+        "far from god",
+        "silent",
+        "cannot feel god",
+        "dry",
+        "disconnected",
+        "cold",
+        "drifting"
+      ],
+      "sections": [
+        {
+          "heading": "Draw Near and He Draws Near",
+          "summary": "One small, sincere turn toward God is always met by His eager welcome.",
+          "verses": [
+            {
+              "bookId": "JAS",
+              "chapter": 4,
+              "verseNumber": 8,
+              "label": "James 4:8"
+            },
+            {
+              "bookId": "JER",
+              "chapter": 29,
+              "verseNumber": 13,
+              "label": "Jeremiah 29:13"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 145,
+              "verseNumber": 18,
+              "label": "Psalm 145:18"
+            }
+          ]
+        },
+        {
+          "heading": "His Presence Doesn't Depend on Moods",
+          "summary": "Even when your emotions feel numb, God's covenant presence surrounds every step you take.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 139,
+              "verseNumber": 7,
+              "label": "Psalm 139:7–10"
+            },
+            {
+              "bookId": "ACT",
+              "chapter": 17,
+              "verseNumber": 27,
+              "label": "Acts 17:27"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 13,
+              "verseNumber": 5,
+              "label": "Hebrews 13:5"
+            }
+          ]
+        },
+        {
+          "heading": "Return Without Fear or Shame",
+          "summary": "If drifting left you hesitant, remember the Father runs down the road to embrace returning children.",
+          "verses": [
+            {
+              "bookId": "LUK",
+              "chapter": 15,
+              "verseNumber": 20,
+              "label": "Luke 15:20"
+            },
+            {
+              "bookId": "HOS",
+              "chapter": 6,
+              "verseNumber": 1,
+              "label": "Hosea 6:1–3"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 73,
+              "verseNumber": 28,
+              "label": "Psalm 73:28"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord, even when my heart feels quiet or distant, I choose to trust Your Word over my feelings. Draw me close again and rekindle my delight in Your presence. Amen."
+    },
+    {
+      "id": "spiritually_empty",
+      "category": "HARDSHIPS",
+      "title": "When You Feel Spiritually Dry or Empty",
+      "shortLabel": "Spiritually Empty",
+      "openingReflection": "Running on spiritual fumes leaves prayer feeling mechanical and joy thin. Jesus stands ready with living water for anyone willing to admit they are thirsty.",
+      "keywords": [
+        "empty",
+        "spiritually empty",
+        "dry",
+        "thirsty",
+        "numb",
+        "hollow",
+        "parched",
+        "burned out",
+        "refresh"
+      ],
+      "sections": [
+        {
+          "heading": "Come Thirsty to Living Water",
+          "summary": "You do not have to manufacture spiritual fullness—Jesus invites empty souls to come and drink freely.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 7,
+              "verseNumber": 37,
+              "label": "John 7:37–38"
+            },
+            {
+              "bookId": "JHN",
+              "chapter": 4,
+              "verseNumber": 14,
+              "label": "John 4:14"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 55,
+              "verseNumber": 1,
+              "label": "Isaiah 55:1"
+            }
+          ]
+        },
+        {
+          "heading": "God Satisfies Longing Souls",
+          "summary": "Honest spiritual hunger is actually a sign of life—and God loves filling hungry hearts.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 107,
+              "verseNumber": 9,
+              "label": "Psalm 107:9"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 63,
+              "verseNumber": 1,
+              "label": "Psalm 63:1"
+            },
+            {
+              "bookId": "MAT",
+              "chapter": 5,
+              "verseNumber": 6,
+              "label": "Matthew 5:6"
+            }
+          ]
+        },
+        {
+          "heading": "Fresh Renewal from His Spirit",
+          "summary": "Step back from frantic busyness and let the Lord water your soul like a well-tended garden.",
+          "verses": [
+            {
+              "bookId": "ISA",
+              "chapter": 58,
+              "verseNumber": 11,
+              "label": "Isaiah 58:11"
+            },
+            {
+              "bookId": "EPH",
+              "chapter": 3,
+              "verseNumber": 16,
+              "label": "Ephesians 3:16–19"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 23,
+              "verseNumber": 3,
+              "label": "Psalm 23:3"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Living Water, I admit I feel dry today. Pour fresh life into the parched places of my soul and satisfy my deepest hunger with Yourself. Amen."
+    },
+    {
+      "id": "recurring_sin",
+      "category": "HARDSHIPS",
+      "title": "When You Are Struggling with Recurring Sin",
+      "shortLabel": "Recurring Sin",
+      "openingReflection": "Stumbling over the same habit again can make you want to hide in defeat. Do not quit—even the Apostle Paul knew the fierce tug-of-war inside, and he pointed straight to victory in Jesus.",
+      "keywords": [
+        "sin",
+        "struggling with sin",
+        "habit",
+        "relapse",
+        "cleanse",
+        "cleansing",
+        "repentance",
+        "freedom",
+        "bondage",
+        "stumble"
+      ],
+      "sections": [
+        {
+          "heading": "Honest Struggle Meets Abundant Grace",
+          "summary": "Where sin feels stubborn and heavy, Christ's grace runs deeper still—never let shame keep you from getting back up.",
+          "verses": [
+            {
+              "bookId": "ROM",
+              "chapter": 7,
+              "verseNumber": 24,
+              "label": "Romans 7:24–25"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 24,
+              "verseNumber": 16,
+              "label": "Proverbs 24:16"
+            },
+            {
+              "bookId": "1JN",
+              "chapter": 2,
+              "verseNumber": 1,
+              "label": "1 John 2:1–2"
+            }
+          ]
+        },
+        {
+          "heading": "Cleansed and Made New Inside",
+          "summary": "Ask God not merely for better behavior, but for a cleansed heart and a willing, steadfast spirit.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 51,
+              "verseNumber": 10,
+              "label": "Psalm 51:10"
+            },
+            {
+              "bookId": "EZK",
+              "chapter": 36,
+              "verseNumber": 26,
+              "label": "Ezekiel 36:26"
+            },
+            {
+              "bookId": "1JN",
+              "chapter": 1,
+              "verseNumber": 9,
+              "label": "1 John 1:9"
+            }
+          ]
+        },
+        {
+          "heading": "Walk Free in the Power of the Spirit",
+          "summary": "Sin no longer owns you—lean into Christ's Spirit and honest community to build new, life-giving rhythms.",
+          "verses": [
+            {
+              "bookId": "ROM",
+              "chapter": 6,
+              "verseNumber": 14,
+              "label": "Romans 6:14"
+            },
+            {
+              "bookId": "JHN",
+              "chapter": 8,
+              "verseNumber": 36,
+              "label": "John 8:36"
+            },
+            {
+              "bookId": "JAS",
+              "chapter": 5,
+              "verseNumber": 16,
+              "label": "James 5:16"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Redeemer, wash me clean and break the grip of old habits. Give me fresh courage to walk in the light and lean on Your Spirit moment by moment. Amen."
+    },
+    {
+      "id": "suffering_trials",
+      "category": "HARDSHIPS",
+      "title": "When You Are Enduring Suffering or Trials",
+      "shortLabel": "Suffering & Trials",
+      "openingReflection": "Hard seasons rarely come with neat explanations. Yet Scripture assures you that pain is never meaningless in God's hands—He walks through the fire with you and preserves every ounce of your faith.",
+      "keywords": [
+        "suffering",
+        "trials",
+        "hardship",
+        "pain",
+        "crushed",
+        "affliction",
+        "storm",
+        "valley",
+        "crisis",
+        "tragedy",
+        "comfort"
+      ],
+      "sections": [
+        {
+          "heading": "God Walks With You Through the Fire",
+          "summary": "The promise is not an easy road without rivers or flames, but His unfailing presence right in the middle of them.",
+          "verses": [
+            {
+              "bookId": "ISA",
+              "chapter": 43,
+              "verseNumber": 2,
+              "label": "Isaiah 43:2"
+            },
+            {
+              "bookId": "2CO",
+              "chapter": 4,
+              "verseNumber": 8,
+              "label": "2 Corinthians 4:8–9"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 34,
+              "verseNumber": 19,
+              "label": "Psalm 34:19"
+            }
+          ]
+        },
+        {
+          "heading": "Trials Cannot Crush What God Upholds",
+          "summary": "Under God's care, suffering refines faith like gold and deepens compassion for others.",
+          "verses": [
+            {
+              "bookId": "1PE",
+              "chapter": 5,
+              "verseNumber": 10,
+              "label": "1 Peter 5:10"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 5,
+              "verseNumber": 3,
+              "label": "Romans 5:3–5"
+            },
+            {
+              "bookId": "JAS",
+              "chapter": 1,
+              "verseNumber": 2,
+              "label": "James 1:2–4"
+            }
+          ]
+        },
+        {
+          "heading": "Present Pain Beside Coming Glory",
+          "summary": "Lift your eyes beyond this chapter—the weight of eternal joy will eclipse every tear shed here.",
+          "verses": [
+            {
+              "bookId": "ROM",
+              "chapter": 8,
+              "verseNumber": 18,
+              "label": "Romans 8:18"
+            },
+            {
+              "bookId": "2CO",
+              "chapter": 4,
+              "verseNumber": 17,
+              "label": "2 Corinthians 4:17–18"
+            },
+            {
+              "bookId": "REV",
+              "chapter": 21,
+              "verseNumber": 4,
+              "label": "Revelation 21:4"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Man of Sorrows, hold me tightly in this hard season. Give me endurance for today, comfort where I feel crushed, and steady hope in Your coming restoration. Amen."
+    },
+    {
+      "id": "persecution",
+      "category": "HARDSHIPS",
+      "title": "When You Face Opposition for Your Faith",
+      "shortLabel": "Facing Opposition",
+      "openingReflection": "Standing faithfully for Christ sometimes invites misunderstanding, mockery, or exclusion. Jesus walked that road first and promises special blessing to everyone who stays gentle and steadfast.",
+      "keywords": [
+        "persecution",
+        "persecuted",
+        "mocked",
+        "opposition",
+        "rejected for faith",
+        "stand up",
+        "insulted",
+        "unfair"
+      ],
+      "sections": [
+        {
+          "heading": "Blessed When Misunderstood for Christ",
+          "summary": "Jesus warned His followers that opposition would come—and called those who endure it deeply blessed.",
+          "verses": [
+            {
+              "bookId": "MAT",
+              "chapter": 5,
+              "verseNumber": 10,
+              "label": "Matthew 5:10–12"
+            },
+            {
+              "bookId": "1PE",
+              "chapter": 4,
+              "verseNumber": 14,
+              "label": "1 Peter 4:14"
+            },
+            {
+              "bookId": "JHN",
+              "chapter": 15,
+              "verseNumber": 18,
+              "label": "John 15:18–20"
+            }
+          ]
+        },
+        {
+          "heading": "Answer Hostility with Grace",
+          "summary": "Our witness shines brightest when we meet harshness with calm integrity and steady kindness.",
+          "verses": [
+            {
+              "bookId": "1PE",
+              "chapter": 3,
+              "verseNumber": 14,
+              "label": "1 Peter 3:14–16"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 12,
+              "verseNumber": 14,
+              "label": "Romans 12:14"
+            },
+            {
+              "bookId": "ACT",
+              "chapter": 5,
+              "verseNumber": 41,
+              "label": "Acts 5:41"
+            }
+          ]
+        },
+        {
+          "heading": "God Stands Beside You",
+          "summary": "Even when people step away, the Lord stands right at your side to supply strength and peace.",
+          "verses": [
+            {
+              "bookId": "2TI",
+              "chapter": 4,
+              "verseNumber": 17,
+              "label": "2 Timothy 4:17"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 118,
+              "verseNumber": 6,
+              "label": "Psalm 118:6"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 8,
+              "verseNumber": 35,
+              "label": "Romans 8:35–37"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Faithful Lord, keep my heart soft and my convictions steady when I face pushback. Help me respond with grace and rejoice in belonging to You. Amen."
+    },
+    {
+      "id": "spiritual_warfare",
+      "category": "HARDSHIPS",
+      "title": "When You Feel Under Spiritual Attack",
+      "shortLabel": "Spiritual Warfare",
+      "openingReflection": "Some battles feel heavier than ordinary stress—marked by sudden discouragement, accusation, or temptation. Remember: you fight from Christ's victory, never merely for it.",
+      "keywords": [
+        "spiritual warfare",
+        "attack",
+        "enemy",
+        "devil",
+        "satan",
+        "armor of god",
+        "oppression",
+        "battle",
+        "evil",
+        "protection"
+      ],
+      "sections": [
+        {
+          "heading": "Put On the Full Armor of God",
+          "summary": "Truth, righteousness, peace, faith, salvation, and Scripture equip you to hold your ground calmly.",
+          "verses": [
+            {
+              "bookId": "EPH",
+              "chapter": 6,
+              "verseNumber": 10,
+              "label": "Ephesians 6:10–13"
+            },
+            {
+              "bookId": "EPH",
+              "chapter": 6,
+              "verseNumber": 16,
+              "label": "Ephesians 6:16–18"
+            },
+            {
+              "bookId": "2CO",
+              "chapter": 10,
+              "verseNumber": 4,
+              "label": "2 Corinthians 10:4–5"
+            }
+          ]
+        },
+        {
+          "heading": "Greater Is He Who Is in You",
+          "summary": "Darkness never outranks the risen Christ—submit to God, resist firmly, and the accuser must flee.",
+          "verses": [
+            {
+              "bookId": "1JN",
+              "chapter": 4,
+              "verseNumber": 4,
+              "label": "1 John 4:4"
+            },
+            {
+              "bookId": "JAS",
+              "chapter": 4,
+              "verseNumber": 7,
+              "label": "James 4:7"
+            },
+            {
+              "bookId": "COL",
+              "chapter": 2,
+              "verseNumber": 15,
+              "label": "Colossians 2:15"
+            }
+          ]
+        },
+        {
+          "heading": "Protected Under the Lord's Guard",
+          "summary": "The Lord is faithful to establish you and shield you from the evil one.",
+          "verses": [
+            {
+              "bookId": "2TH",
+              "chapter": 3,
+              "verseNumber": 3,
+              "label": "2 Thessalonians 3:3"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 91,
+              "verseNumber": 4,
+              "label": "Psalm 91:4"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 16,
+              "verseNumber": 20,
+              "label": "Romans 16:20"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Victorious King, clothe me in Your armor today. Silence every accusing lie with Your truth, guard my mind and household, and help me stand firm in Your finished triumph. Amen."
+    },
+    {
+      "id": "boldness_courage",
+      "category": "HARDSHIPS",
+      "title": "When You Need Boldness & Courage",
+      "shortLabel": "Boldness & Courage",
+      "openingReflection": "Big challenges and intimidating rooms can make your knees shake. Biblical boldness is never loud arrogance—it is quiet confidence rooted in knowing God goes ahead of you.",
+      "keywords": [
+        "boldness",
+        "bold",
+        "courage",
+        "brave",
+        "challenges",
+        "intimidated",
+        "fearless",
+        "strength in fear",
+        "step out"
+      ],
+      "sections": [
+        {
+          "heading": "Be Strong Because God Goes With You",
+          "summary": "Whenever God sends someone into daunting territory, He pairs the command for courage with His presence.",
+          "verses": [
+            {
+              "bookId": "JOS",
+              "chapter": 1,
+              "verseNumber": 9,
+              "label": "Joshua 1:9"
+            },
+            {
+              "bookId": "DEU",
+              "chapter": 31,
+              "verseNumber": 6,
+              "label": "Deuteronomy 31:6"
+            },
+            {
+              "bookId": "1CH",
+              "chapter": 28,
+              "verseNumber": 20,
+              "label": "1 Chronicles 28:20"
+            }
+          ]
+        },
+        {
+          "heading": "Pray for Spirit-Filled Boldness",
+          "summary": "Even the early apostles prayed for fresh courage—and God answered by filling them with His Spirit.",
+          "verses": [
+            {
+              "bookId": "ACT",
+              "chapter": 4,
+              "verseNumber": 29,
+              "label": "Acts 4:29–31"
+            },
+            {
+              "bookId": "2TI",
+              "chapter": 1,
+              "verseNumber": 7,
+              "label": "2 Timothy 1:7"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 28,
+              "verseNumber": 1,
+              "label": "Proverbs 28:1"
+            }
+          ]
+        },
+        {
+          "heading": "Act with Steady Faith",
+          "summary": "Stand alert, stay grounded in love, and take the faithful step right in front of you.",
+          "verses": [
+            {
+              "bookId": "1CO",
+              "chapter": 16,
+              "verseNumber": 13,
+              "label": "1 Corinthians 16:13–14"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 27,
+              "verseNumber": 1,
+              "label": "Psalm 27:1"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 41,
+              "verseNumber": 10,
+              "label": "Isaiah 41:10"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord of hosts, steady my heart and replace hesitation with humble boldness. Walk ahead of me today so I step forward in faith and love. Amen."
+    },
+    {
+      "id": "god_our_refuge",
+      "category": "HARDSHIPS",
+      "title": "When You Need Shelter & Refuge",
+      "shortLabel": "God Our Refuge",
+      "openingReflection": "When life feels exposed and unpredictable, Scripture offers one of its oldest, warmest images of God: a high fortress and sheltering wings where your soul can safely hide.",
+      "keywords": [
+        "refuge",
+        "shelter",
+        "safe",
+        "safety",
+        "danger",
+        "afraid of danger",
+        "fortress",
+        "protection",
+        "hiding place",
+        "gods presence"
+      ],
+      "sections": [
+        {
+          "heading": "Run Into the Strong Tower",
+          "summary": "The name and character of the Lord form a sanctuary that no threat can breach.",
+          "verses": [
+            {
+              "bookId": "PRO",
+              "chapter": 18,
+              "verseNumber": 10,
+              "label": "Proverbs 18:10"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 46,
+              "verseNumber": 1,
+              "label": "Psalm 46:1–3"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 18,
+              "verseNumber": 2,
+              "label": "Psalm 18:2"
+            }
+          ]
+        },
+        {
+          "heading": "Covered Beneath His Wings",
+          "summary": "Like a mother bird shielding her young from a storm, God covers vulnerable hearts with tender strength.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 91,
+              "verseNumber": 1,
+              "label": "Psalm 91:1–4"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 57,
+              "verseNumber": 1,
+              "label": "Psalm 57:1"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 32,
+              "verseNumber": 7,
+              "label": "Psalm 32:7"
+            }
+          ]
+        },
+        {
+          "heading": "Held Securely in Every Storm",
+          "summary": "Even when the ground feels unsteady, your eternal security rests untouched in Christ.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 62,
+              "verseNumber": 6,
+              "label": "Psalm 62:6–7"
+            },
+            {
+              "bookId": "NAM",
+              "chapter": 1,
+              "verseNumber": 7,
+              "label": "Nahum 1:7"
+            },
+            {
+              "bookId": "JHN",
+              "chapter": 10,
+              "verseNumber": 28,
+              "label": "John 10:28–29"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Mighty Fortress, hide me beneath Your wings today. Be my shelter in uncertainty, my peace in danger, and my rock when everything around me shifts. Amen."
+    },
+    {
+      "id": "family_struggles",
+      "category": "RELATIONSHIPS",
+      "title": "When You Are Facing Family Struggles",
+      "shortLabel": "Family Struggles",
+      "openingReflection": "Family carries our deepest joys—and often our sharpest heartaches. God sees every unspoken tension in your home and delights to weave patience, healing, and grace across generations.",
+      "keywords": [
+        "family",
+        "parents",
+        "children",
+        "kids",
+        "siblings",
+        "household",
+        "home",
+        "parenting",
+        "prodigal"
+      ],
+      "sections": [
+        {
+          "heading": "Root Your Home in Love and Patience",
+          "summary": "Gentle words, steady forgiveness, and mutual honor build an atmosphere where trust can heal.",
+          "verses": [
+            {
+              "bookId": "COL",
+              "chapter": 3,
+              "verseNumber": 12,
+              "label": "Colossians 3:12–14"
+            },
+            {
+              "bookId": "EPH",
+              "chapter": 4,
+              "verseNumber": 2,
+              "label": "Ephesians 4:2–3"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 15,
+              "verseNumber": 1,
+              "label": "Proverbs 15:1"
+            }
+          ]
+        },
+        {
+          "heading": "Wise Grace for Parents and Children",
+          "summary": "Scripture calls households to balance tender nurture with clear, loving wisdom—never harsh provocation.",
+          "verses": [
+            {
+              "bookId": "EPH",
+              "chapter": 6,
+              "verseNumber": 1,
+              "label": "Ephesians 6:1–4"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 22,
+              "verseNumber": 6,
+              "label": "Proverbs 22:6"
+            },
+            {
+              "bookId": "DEU",
+              "chapter": 6,
+              "verseNumber": 6,
+              "label": "Deuteronomy 6:6–7"
+            }
+          ]
+        },
+        {
+          "heading": "Commit Your Household to the Lord",
+          "summary": "Even when you cannot fix everyone you love, faithful prayer places your whole family under God's care.",
+          "verses": [
+            {
+              "bookId": "JOS",
+              "chapter": 24,
+              "verseNumber": 15,
+              "label": "Joshua 24:15"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 127,
+              "verseNumber": 1,
+              "label": "Psalm 127:1"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 24,
+              "verseNumber": 3,
+              "label": "Proverbs 24:3–4"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Father of every family, bring healing, humility, and warmth into my home. Give me patient wisdom where relationships feel strained, and guard each person I love. Amen."
+    },
+    {
+      "id": "marriage_guidance",
+      "category": "RELATIONSHIPS",
+      "title": "When You Need Marriage Guidance",
+      "shortLabel": "Marriage Guidance",
+      "openingReflection": "Strong marriages are never built by flawless people—they grow through daily humility, quick forgiveness, and two imperfect hearts turning together toward Christ.",
+      "keywords": [
+        "marriage",
+        "spouse",
+        "husband",
+        "wife",
+        "wedding",
+        "covenant",
+        "romance",
+        "couple",
+        "divorce"
+      ],
+      "sections": [
+        {
+          "heading": "Build on Covenant Love, Not Shifting Moods",
+          "summary": "Real love chooses patience, kindness, honesty, and endurance long after the easy feelings ebb and flow.",
+          "verses": [
+            {
+              "bookId": "1CO",
+              "chapter": 13,
+              "verseNumber": 4,
+              "label": "1 Corinthians 13:4–7"
+            },
+            {
+              "bookId": "GEN",
+              "chapter": 2,
+              "verseNumber": 24,
+              "label": "Genesis 2:24"
+            },
+            {
+              "bookId": "ECC",
+              "chapter": 4,
+              "verseNumber": 9,
+              "label": "Ecclesiastes 4:9–12"
+            }
+          ]
+        },
+        {
+          "heading": "Serve and Honor One Another",
+          "summary": "Healthy marriage replaces scorekeeping with sacrificial care, attentive listening, and deep respect.",
+          "verses": [
+            {
+              "bookId": "EPH",
+              "chapter": 5,
+              "verseNumber": 21,
+              "label": "Ephesians 5:21"
+            },
+            {
+              "bookId": "EPH",
+              "chapter": 5,
+              "verseNumber": 25,
+              "label": "Ephesians 5:25"
+            },
+            {
+              "bookId": "1PE",
+              "chapter": 3,
+              "verseNumber": 7,
+              "label": "1 Peter 3:7"
+            }
+          ]
+        },
+        {
+          "heading": "Protect Unity with Quick Grace",
+          "summary": "Keep short accounts, pray together often, and refuse to let pride sleep between you.",
+          "verses": [
+            {
+              "bookId": "EPH",
+              "chapter": 4,
+              "verseNumber": 26,
+              "label": "Ephesians 4:26"
+            },
+            {
+              "bookId": "COL",
+              "chapter": 3,
+              "verseNumber": 13,
+              "label": "Colossians 3:13–14"
+            },
+            {
+              "bookId": "SNG",
+              "chapter": 8,
+              "verseNumber": 6,
+              "label": "Song of Solomon 8:6–7"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord, strengthen our covenant with Your grace. Teach us to listen gently, forgive swiftly, serve joyfully, and keep Christ at the center of our marriage. Amen."
+    },
+    {
+      "id": "friendships",
+      "category": "RELATIONSHIPS",
+      "title": "When You Are Navigating Friendships",
+      "shortLabel": "Friendships",
+      "openingReflection": "True friendship is one of God's richest earthly gifts—and painful friendships can leave deep bruises. Scripture teaches both how to choose wise companions and how to be a loyal friend.",
+      "keywords": [
+        "friend",
+        "friends",
+        "friendship",
+        "friendships",
+        "community",
+        "companions",
+        "circle",
+        "loyalty",
+        "mentors"
+      ],
+      "sections": [
+        {
+          "heading": "Walk with Friends Who Sharpen You",
+          "summary": "The company you keep quietly shapes your habits, courage, and love for God.",
+          "verses": [
+            {
+              "bookId": "PRO",
+              "chapter": 27,
+              "verseNumber": 17,
+              "label": "Proverbs 27:17"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 13,
+              "verseNumber": 20,
+              "label": "Proverbs 13:20"
+            },
+            {
+              "bookId": "1CO",
+              "chapter": 15,
+              "verseNumber": 33,
+              "label": "1 Corinthians 15:33"
+            }
+          ]
+        },
+        {
+          "heading": "Be a Steadfast Friend in Adversity",
+          "summary": "Real friends stay loyal when life grows messy and speak honest truth with gentle care.",
+          "verses": [
+            {
+              "bookId": "PRO",
+              "chapter": 17,
+              "verseNumber": 17,
+              "label": "Proverbs 17:17"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 27,
+              "verseNumber": 6,
+              "label": "Proverbs 27:6"
+            },
+            {
+              "bookId": "ECC",
+              "chapter": 4,
+              "verseNumber": 9,
+              "label": "Ecclesiastes 4:9–10"
+            }
+          ]
+        },
+        {
+          "heading": "Love as Christ Loved His Friends",
+          "summary": "Jesus modeled sacrificial, welcoming friendship—inviting us to encourage one another daily.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 15,
+              "verseNumber": 13,
+              "label": "John 15:13–15"
+            },
+            {
+              "bookId": "1TH",
+              "chapter": 5,
+              "verseNumber": 11,
+              "label": "1 Thessalonians 5:11"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 10,
+              "verseNumber": 24,
+              "label": "Hebrews 10:24–25"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord, surround me with honest, Christ-loving friends—and shape me into the kind of loyal, encouraging companion others can trust in every season. Amen."
+    },
+    {
+      "id": "patience_with_people",
+      "category": "RELATIONSHIPS",
+      "title": "When You Need Patience with People",
+      "shortLabel": "Patience with People",
+      "openingReflection": "Slow replies, careless habits, and clashing personalities stretch our patience thin. Remembering how patiently God bears with us softens our edge toward everyone else.",
+      "keywords": [
+        "patience",
+        "patient",
+        "impatient",
+        "annoyed",
+        "irritated",
+        "tolerance",
+        "gentle",
+        "bearing with",
+        "loving others"
+      ],
+      "sections": [
+        {
+          "heading": "Patience Is Fruit of the Spirit",
+          "summary": "When your own supply runs out, lean on the Holy Spirit to produce gentleness and long-suffering inside you.",
+          "verses": [
+            {
+              "bookId": "GAL",
+              "chapter": 5,
+              "verseNumber": 22,
+              "label": "Galatians 5:22–23"
+            },
+            {
+              "bookId": "EPH",
+              "chapter": 4,
+              "verseNumber": 2,
+              "label": "Ephesians 4:2"
+            },
+            {
+              "bookId": "1TH",
+              "chapter": 5,
+              "verseNumber": 14,
+              "label": "1 Thessalonians 5:14"
+            }
+          ]
+        },
+        {
+          "heading": "Love Is Patient Before Anything Else",
+          "summary": "Notice the very first trait Paul names when defining real love: it stays patient and kind under friction.",
+          "verses": [
+            {
+              "bookId": "1CO",
+              "chapter": 13,
+              "verseNumber": 4,
+              "label": "1 Corinthians 13:4–5"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 14,
+              "verseNumber": 29,
+              "label": "Proverbs 14:29"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 19,
+              "verseNumber": 11,
+              "label": "Proverbs 19:11"
+            }
+          ]
+        },
+        {
+          "heading": "Extend the Grace You Receive",
+          "summary": "Every person you meet today is carrying hidden battles—offer the same mercy Christ extends to you.",
+          "verses": [
+            {
+              "bookId": "COL",
+              "chapter": 3,
+              "verseNumber": 12,
+              "label": "Colossians 3:12–13"
+            },
+            {
+              "bookId": "1JN",
+              "chapter": 4,
+              "verseNumber": 11,
+              "label": "1 John 4:11"
+            },
+            {
+              "bookId": "JHN",
+              "chapter": 13,
+              "verseNumber": 34,
+              "label": "John 13:34–35"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Patient God, thank You for bearing so gently with my flaws. Expand my patience today so my tone, posture, and words carry Your warmth to everyone I meet. Amen."
+    },
+    {
+      "id": "unity",
+      "category": "RELATIONSHIPS",
+      "title": "When You Are Striving for Unity",
+      "shortLabel": "Striving for Unity",
+      "openingReflection": "Division comes effortlessly in a noisy world; true unity takes intentional humility. On the night before Calvary, Jesus prayed passionately that His people would be one.",
+      "keywords": [
+        "unity",
+        "harmony",
+        "division",
+        "church",
+        "together",
+        "team",
+        "one mind",
+        "reconciliation",
+        "fellowship"
+      ],
+      "sections": [
+        {
+          "heading": "Jesus Prayed for Our Oneness",
+          "summary": "Believers walking together in genuine love becomes one of the clearest proofs of the gospel to a watching world.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 17,
+              "verseNumber": 21,
+              "label": "John 17:21–23"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 133,
+              "verseNumber": 1,
+              "label": "Psalm 133:1"
+            },
+            {
+              "bookId": "EPH",
+              "chapter": 4,
+              "verseNumber": 3,
+              "label": "Ephesians 4:3–6"
+            }
+          ]
+        },
+        {
+          "heading": "Unity Begins with Humility",
+          "summary": "Harmony grows when we prize the good of the whole body above winning minor arguments.",
+          "verses": [
+            {
+              "bookId": "PHP",
+              "chapter": 2,
+              "verseNumber": 2,
+              "label": "Philippians 2:2–4"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 15,
+              "verseNumber": 5,
+              "label": "Romans 15:5–6"
+            },
+            {
+              "bookId": "1CO",
+              "chapter": 1,
+              "verseNumber": 10,
+              "label": "1 Corinthians 1:10"
+            }
+          ]
+        },
+        {
+          "heading": "Build Up, Never Tear Down",
+          "summary": "Guard your speech from gossip and choose words that strengthen trust and shared peace.",
+          "verses": [
+            {
+              "bookId": "EPH",
+              "chapter": 4,
+              "verseNumber": 29,
+              "label": "Ephesians 4:29"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 14,
+              "verseNumber": 19,
+              "label": "Romans 14:19"
+            },
+            {
+              "bookId": "1PE",
+              "chapter": 3,
+              "verseNumber": 8,
+              "label": "1 Peter 3:8"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord, make me a builder of unity rather than a spreader of division. Knit our hearts together in humility, truth, and Christlike love. Amen."
+    },
+    {
+      "id": "discernment",
+      "category": "DECISIONS",
+      "title": "When You Need Clear Discernment",
+      "shortLabel": "Discernment",
+      "openingReflection": "Modern life floods us with loud opinions and convincing half-truths. Discernment is the quiet, Spirit-taught skill of recognizing what is truly wise, right, and aligned with God.",
+      "keywords": [
+        "discernment",
+        "discern",
+        "choosing wisely",
+        "wise",
+        "truth",
+        "deception",
+        "red flags",
+        "test",
+        "clarity"
+      ],
+      "sections": [
+        {
+          "heading": "Ask for a Discerning Heart",
+          "summary": "When Solomon could have requested wealth or fame, he asked for a listening, discerning heart—and God delighted to answer.",
+          "verses": [
+            {
+              "bookId": "1KI",
+              "chapter": 3,
+              "verseNumber": 9,
+              "label": "1 Kings 3:9"
+            },
+            {
+              "bookId": "PHP",
+              "chapter": 1,
+              "verseNumber": 9,
+              "label": "Philippians 1:9–10"
+            },
+            {
+              "bookId": "JAS",
+              "chapter": 1,
+              "verseNumber": 5,
+              "label": "James 1:5"
+            }
+          ]
+        },
+        {
+          "heading": "Test Voices Against Scripture",
+          "summary": "Mature discernment weighs every idea gently against God's Word and the character of Christ.",
+          "verses": [
+            {
+              "bookId": "1JN",
+              "chapter": 4,
+              "verseNumber": 1,
+              "label": "1 John 4:1"
+            },
+            {
+              "bookId": "1TH",
+              "chapter": 5,
+              "verseNumber": 21,
+              "label": "1 Thessalonians 5:21"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 5,
+              "verseNumber": 14,
+              "label": "Hebrews 5:14"
+            }
+          ]
+        },
+        {
+          "heading": "Look at the Fruit",
+          "summary": "Heavenly wisdom reveals itself through peace, integrity, mercy, and good fruit over time.",
+          "verses": [
+            {
+              "bookId": "JAS",
+              "chapter": 3,
+              "verseNumber": 17,
+              "label": "James 3:17"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 2,
+              "verseNumber": 6,
+              "label": "Proverbs 2:6–9"
+            },
+            {
+              "bookId": "MAT",
+              "chapter": 7,
+              "verseNumber": 16,
+              "label": "Matthew 7:16"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Spirit of wisdom, sharpen my discernment. Help me see past surface noise, recognize what is truly good, and walk cleanly in Your truth. Amen."
+    },
+    {
+      "id": "planning_ahead",
+      "category": "DECISIONS",
+      "title": "When You Are Planning for the Future",
+      "shortLabel": "Planning Ahead",
+      "openingReflection": "Thoughtful planning honors God—yet gripping the future too tightly breeds anxiety. Hold your calendar diligently with open hands, trusting the Lord to steer every step.",
+      "keywords": [
+        "planning",
+        "plan",
+        "future",
+        "worried about the future",
+        "uncertain",
+        "goals",
+        "calendar",
+        "strategy",
+        "next chapter"
+      ],
+      "sections": [
+        {
+          "heading": "Commit Your Plans Before You Build",
+          "summary": "Inviting God into the blueprint aligns your goals with His peace and lasting purpose.",
+          "verses": [
+            {
+              "bookId": "PRO",
+              "chapter": 16,
+              "verseNumber": 3,
+              "label": "Proverbs 16:3"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 16,
+              "verseNumber": 9,
+              "label": "Proverbs 16:9"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 21,
+              "verseNumber": 5,
+              "label": "Proverbs 21:5"
+            }
+          ]
+        },
+        {
+          "heading": "Hold Tomorrow with Humble Open Hands",
+          "summary": "Plan diligently while staying flexible—God sees bends in the road that we cannot yet see.",
+          "verses": [
+            {
+              "bookId": "JAS",
+              "chapter": 4,
+              "verseNumber": 13,
+              "label": "James 4:13–15"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 19,
+              "verseNumber": 21,
+              "label": "Proverbs 19:21"
+            },
+            {
+              "bookId": "JER",
+              "chapter": 29,
+              "verseNumber": 11,
+              "label": "Jeremiah 29:11"
+            }
+          ]
+        },
+        {
+          "heading": "Walk Forward Without Dread",
+          "summary": "The same faithful God guiding you today is already waiting in your tomorrow.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 37,
+              "verseNumber": 23,
+              "label": "Psalm 37:23–24"
+            },
+            {
+              "bookId": "DEU",
+              "chapter": 31,
+              "verseNumber": 8,
+              "label": "Deuteronomy 31:8"
+            },
+            {
+              "bookId": "MAT",
+              "chapter": 6,
+              "verseNumber": 33,
+              "label": "Matthew 6:33–34"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Sovereign Guide, bless the plans I lay before You today. Open the right doors, gently close the wrong ones, and keep my heart peaceful as I step into tomorrow. Amen."
+    },
+    {
+      "id": "walking_in_wisdom",
+      "category": "DECISIONS",
+      "title": "When You Want to Walk in Daily Wisdom",
+      "shortLabel": "Walking in Wisdom",
+      "openingReflection": "Wisdom is more than clever facts—it is skill for living well before God. Reverencing Him first aligns our words, habits, and choices with lasting peace.",
+      "keywords": [
+        "wisdom",
+        "walking in wisdom",
+        "wise",
+        "understanding",
+        "insight",
+        "smart",
+        "proverbs",
+        "prudence"
+      ],
+      "sections": [
+        {
+          "heading": "Wisdom Begins with Reverence",
+          "summary": "Honoring God as Lord clears the lens through which every earthly choice makes sense.",
+          "verses": [
+            {
+              "bookId": "PRO",
+              "chapter": 9,
+              "verseNumber": 10,
+              "label": "Proverbs 9:10"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 1,
+              "verseNumber": 7,
+              "label": "Proverbs 1:7"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 4,
+              "verseNumber": 7,
+              "label": "Proverbs 4:7"
+            }
+          ]
+        },
+        {
+          "heading": "Make the Most of Every Day",
+          "summary": "Wise living pays attention to how precious time is—investing hours in what truly lasts.",
+          "verses": [
+            {
+              "bookId": "EPH",
+              "chapter": 5,
+              "verseNumber": 15,
+              "label": "Ephesians 5:15–17"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 90,
+              "verseNumber": 12,
+              "label": "Psalm 90:12"
+            },
+            {
+              "bookId": "COL",
+              "chapter": 4,
+              "verseNumber": 5,
+              "label": "Colossians 4:5–6"
+            }
+          ]
+        },
+        {
+          "heading": "Christ Is Our Living Wisdom",
+          "summary": "All treasures of wisdom and knowledge reside in Jesus—walking closely with Him makes you wise.",
+          "verses": [
+            {
+              "bookId": "COL",
+              "chapter": 2,
+              "verseNumber": 3,
+              "label": "Colossians 2:3"
+            },
+            {
+              "bookId": "1CO",
+              "chapter": 1,
+              "verseNumber": 30,
+              "label": "1 Corinthians 1:30"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 3,
+              "verseNumber": 13,
+              "label": "Proverbs 3:13–17"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "All-Wise God, teach me to number my days and walk carefully in Your wisdom. Shape my speech, my habits, and my priorities to reflect Christ today. Amen."
+    },
+    {
+      "id": "trusting_gods_plan",
+      "category": "DECISIONS",
+      "title": "When You Need to Trust God's Plan",
+      "shortLabel": "Trusting God's Plan",
+      "openingReflection": "Detours and unanswered questions can make life feel scattered. Even when you only see knotted threads on the back of the tapestry, God is weaving a purposeful design.",
+      "keywords": [
+        "gods plan",
+        "trust gods plan",
+        "sovereign",
+        "detour",
+        "why",
+        "control",
+        "surrender",
+        "confidence in god"
+      ],
+      "sections": [
+        {
+          "heading": "His Thoughts Reach Higher Than Ours",
+          "summary": "What confuses us from ground level makes complete sense from the vantage point of an all-wise Father.",
+          "verses": [
+            {
+              "bookId": "ISA",
+              "chapter": 55,
+              "verseNumber": 8,
+              "label": "Isaiah 55:8–9"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 11,
+              "verseNumber": 33,
+              "label": "Romans 11:33"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 138,
+              "verseNumber": 8,
+              "label": "Psalm 138:8"
+            }
+          ]
+        },
+        {
+          "heading": "He Weaves Every Thread for Good",
+          "summary": "Nothing you walk through is wasted—God knows how to redeem even painful chapters into grace.",
+          "verses": [
+            {
+              "bookId": "ROM",
+              "chapter": 8,
+              "verseNumber": 28,
+              "label": "Romans 8:28"
+            },
+            {
+              "bookId": "GEN",
+              "chapter": 50,
+              "verseNumber": 20,
+              "label": "Genesis 50:20"
+            },
+            {
+              "bookId": "JER",
+              "chapter": 29,
+              "verseNumber": 11,
+              "label": "Jeremiah 29:11"
+            }
+          ]
+        },
+        {
+          "heading": "Rest in Unshakeable Confidence",
+          "summary": "Trusting God's heart releases you from needing every detail explained before taking your next step.",
+          "verses": [
+            {
+              "bookId": "PRO",
+              "chapter": 3,
+              "verseNumber": 5,
+              "label": "Proverbs 3:5–6"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 31,
+              "verseNumber": 14,
+              "label": "Psalm 31:14–15"
+            },
+            {
+              "bookId": "JOB",
+              "chapter": 42,
+              "verseNumber": 2,
+              "label": "Job 42:2"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Faithful Architect, even when I cannot see the full blueprint, I trust Your good heart. Steady my steps today and fulfill Your loving purpose in my life. Amen."
+    },
+    {
+      "id": "spiritual_renewal",
+      "category": "GROWTH",
+      "title": "When You Need Fresh Spiritual Renewal",
+      "shortLabel": "Spiritual Renewal",
+      "openingReflection": "Faith isn't meant to stay stale or dusty. God delights in refreshing weary hearts—breathing fresh love, clarity, and vitality into anyone who turns back to Him.",
+      "keywords": [
+        "renewal",
+        "renew",
+        "revival",
+        "fresh start",
+        "refresh",
+        "rekindle",
+        "restore",
+        "awakening"
+      ],
+      "sections": [
+        {
+          "heading": "Ask God to Restore Your Joy",
+          "summary": "Renewal starts with an honest prayer inviting God to breathe new life into tired routines.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 51,
+              "verseNumber": 10,
+              "label": "Psalm 51:10–12"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 85,
+              "verseNumber": 6,
+              "label": "Psalm 85:6"
+            },
+            {
+              "bookId": "ACT",
+              "chapter": 3,
+              "verseNumber": 19,
+              "label": "Acts 3:19"
+            }
+          ]
+        },
+        {
+          "heading": "Renewed Day by Day Inside",
+          "summary": "Even as outward energy fluctuates, God's Spirit quietly renews your inner strength every morning.",
+          "verses": [
+            {
+              "bookId": "2CO",
+              "chapter": 4,
+              "verseNumber": 16,
+              "label": "2 Corinthians 4:16"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 40,
+              "verseNumber": 31,
+              "label": "Isaiah 40:31"
+            },
+            {
+              "bookId": "TIT",
+              "chapter": 3,
+              "verseNumber": 5,
+              "label": "Titus 3:5"
+            }
+          ]
+        },
+        {
+          "heading": "Behold, God Makes Things New",
+          "summary": "Receive today's fresh mercies and step forward without dragging yesterday's staleness along.",
+          "verses": [
+            {
+              "bookId": "LAM",
+              "chapter": 3,
+              "verseNumber": 22,
+              "label": "Lamentations 3:22–23"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 43,
+              "verseNumber": 19,
+              "label": "Isaiah 43:19"
+            },
+            {
+              "bookId": "EPH",
+              "chapter": 4,
+              "verseNumber": 23,
+              "label": "Ephesians 4:23–24"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Creator Spirit, breathe fresh wind into my soul today. Restore the joy of my salvation and renew my love for You and Your Word. Amen."
+    },
+    {
+      "id": "growing_spiritually",
+      "category": "GROWTH",
+      "title": "When You Want to Grow Spiritually",
+      "shortLabel": "Growing Spiritually",
+      "openingReflection": "Spiritual maturity rarely happens overnight—it grows like a deep-rooted oak through daily Scripture, honest prayer, loving community, and simple obedience.",
+      "keywords": [
+        "grow",
+        "growing",
+        "spiritual growth",
+        "mature",
+        "maturity",
+        "discipleship",
+        "deeper",
+        "roots",
+        "abide"
+      ],
+      "sections": [
+        {
+          "heading": "Stay Connected to the True Vine",
+          "summary": "Lasting fruit never comes from frantic straining; it flows naturally from abiding closely in Jesus.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 15,
+              "verseNumber": 4,
+              "label": "John 15:4–5"
+            },
+            {
+              "bookId": "COL",
+              "chapter": 2,
+              "verseNumber": 6,
+              "label": "Colossians 2:6–7"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 1,
+              "verseNumber": 2,
+              "label": "Psalm 1:2–3"
+            }
+          ]
+        },
+        {
+          "heading": "Nourish Your Soul on Scripture",
+          "summary": "God's Word feeds spiritual growth, trains your heart, and equips you for every good work.",
+          "verses": [
+            {
+              "bookId": "1PE",
+              "chapter": 2,
+              "verseNumber": 2,
+              "label": "1 Peter 2:2"
+            },
+            {
+              "bookId": "2TI",
+              "chapter": 3,
+              "verseNumber": 16,
+              "label": "2 Timothy 3:16–17"
+            },
+            {
+              "bookId": "2PE",
+              "chapter": 3,
+              "verseNumber": 18,
+              "label": "2 Peter 3:18"
+            }
+          ]
+        },
+        {
+          "heading": "Grow Step by Step in Grace",
+          "summary": "Celebrate steady progress rather than perfection—God Himself is faithfully shaping you into Christ's likeness.",
+          "verses": [
+            {
+              "bookId": "2CO",
+              "chapter": 3,
+              "verseNumber": 18,
+              "label": "2 Corinthians 3:18"
+            },
+            {
+              "bookId": "PHP",
+              "chapter": 1,
+              "verseNumber": 6,
+              "label": "Philippians 1:6"
+            },
+            {
+              "bookId": "2PE",
+              "chapter": 1,
+              "verseNumber": 5,
+              "label": "2 Peter 1:5–8"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Master Gardener, deepen my roots in Christ. Cultivate daily hunger for Your Word and let my life steadily bear the gentle fruit of Your Spirit. Amen."
+    },
+    {
+      "id": "godly_character",
+      "category": "GROWTH",
+      "title": "When You Are Developing Godly Character",
+      "shortLabel": "Godly Character",
+      "openingReflection": "Talent can open doors, yet character determines what endures inside them. God cares far more about who you are becoming in private than how impressive you look in public.",
+      "keywords": [
+        "character",
+        "integrity",
+        "honesty",
+        "faithful",
+        "living faithfully",
+        "virtue",
+        "fruit of the spirit",
+        "discipline"
+      ],
+      "sections": [
+        {
+          "heading": "Walk in Quiet Integrity",
+          "summary": "Faithfulness in small, unseen choices builds the sturdy foundation for every larger responsibility.",
+          "verses": [
+            {
+              "bookId": "PRO",
+              "chapter": 10,
+              "verseNumber": 9,
+              "label": "Proverbs 10:9"
+            },
+            {
+              "bookId": "LUK",
+              "chapter": 16,
+              "verseNumber": 10,
+              "label": "Luke 16:10"
+            },
+            {
+              "bookId": "MIC",
+              "chapter": 6,
+              "verseNumber": 8,
+              "label": "Micah 6:8"
+            }
+          ]
+        },
+        {
+          "heading": "Cultivate the Fruit of the Spirit",
+          "summary": "Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control form Christ's portrait in us.",
+          "verses": [
+            {
+              "bookId": "GAL",
+              "chapter": 5,
+              "verseNumber": 22,
+              "label": "Galatians 5:22–23"
+            },
+            {
+              "bookId": "2PE",
+              "chapter": 1,
+              "verseNumber": 5,
+              "label": "2 Peter 1:5–7"
+            },
+            {
+              "bookId": "TIT",
+              "chapter": 2,
+              "verseNumber": 7,
+              "label": "Titus 2:7–8"
+            }
+          ]
+        },
+        {
+          "heading": "Be Faithful Where You Are Planted",
+          "summary": "Offer steady, wholehearted excellence in ordinary duties as quiet worship to the Lord.",
+          "verses": [
+            {
+              "bookId": "COL",
+              "chapter": 3,
+              "verseNumber": 23,
+              "label": "Colossians 3:23–24"
+            },
+            {
+              "bookId": "1TI",
+              "chapter": 4,
+              "verseNumber": 12,
+              "label": "1 Timothy 4:12"
+            },
+            {
+              "bookId": "PRO",
+              "chapter": 20,
+              "verseNumber": 7,
+              "label": "Proverbs 20:7"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord, refine my character in the hidden places where only You see. Make me honest, steady, compassionate, and faithful in every small trust today. Amen."
+    },
+    {
+      "id": "obedience",
+      "category": "GROWTH",
+      "title": "When You Are Choosing Obedience",
+      "shortLabel": "Obedience",
+      "openingReflection": "Obedience is never cold rule-keeping to earn God's love—it is the warm, grateful response of someone who trusts that the Father's commands are always for our good.",
+      "keywords": [
+        "obedience",
+        "obey",
+        "surrender",
+        "follow",
+        "submit",
+        "do what is right",
+        "commands",
+        "will of god"
+      ],
+      "sections": [
+        {
+          "heading": "Obedience Flows from Love",
+          "summary": "Jesus ties following His words directly to loving Him and enjoying deep, joyful fellowship with the Father.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 14,
+              "verseNumber": 15,
+              "label": "John 14:15"
+            },
+            {
+              "bookId": "1JN",
+              "chapter": 5,
+              "verseNumber": 3,
+              "label": "1 John 5:3"
+            },
+            {
+              "bookId": "JHN",
+              "chapter": 15,
+              "verseNumber": 10,
+              "label": "John 15:10"
+            }
+          ]
+        },
+        {
+          "heading": "Move from Hearing to Doing",
+          "summary": "True blessing arrives not merely when we admire Scripture, but when we put it into practice.",
+          "verses": [
+            {
+              "bookId": "JAS",
+              "chapter": 1,
+              "verseNumber": 22,
+              "label": "James 1:22–25"
+            },
+            {
+              "bookId": "MAT",
+              "chapter": 7,
+              "verseNumber": 24,
+              "label": "Matthew 7:24–25"
+            },
+            {
+              "bookId": "LUK",
+              "chapter": 11,
+              "verseNumber": 28,
+              "label": "Luke 11:28"
+            }
+          ]
+        },
+        {
+          "heading": "God Treasures a Willing Heart",
+          "summary": "Simple, sincere obedience honors the Lord far more than outward show.",
+          "verses": [
+            {
+              "bookId": "1SA",
+              "chapter": 15,
+              "verseNumber": 22,
+              "label": "1 Samuel 15:22"
+            },
+            {
+              "bookId": "DEU",
+              "chapter": 10,
+              "verseNumber": 12,
+              "label": "Deuteronomy 10:12–13"
+            },
+            {
+              "bookId": "PHP",
+              "chapter": 2,
+              "verseNumber": 13,
+              "label": "Philippians 2:13"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord, give me a willing, joyful heart to follow Your lead. Where I hesitate, remind me of Your goodness and supply the grace to step forward in obedience. Amen."
+    },
+    {
+      "id": "weak_in_faith",
+      "category": "GROWTH",
+      "title": "When Your Faith Feels Small or Weak",
+      "shortLabel": "Weak in Faith",
+      "openingReflection": "You do not need giant, heroic faith—Jesus said faith the size of a tiny mustard seed is enough because its power lies in the mighty God it trusts.",
+      "keywords": [
+        "weak in faith",
+        "little faith",
+        "mustard seed",
+        "faith",
+        "believe",
+        "fragile",
+        "struggling to believe"
+      ],
+      "sections": [
+        {
+          "heading": "Small Faith in a Great God",
+          "summary": "Even a trembling thread of faith connects you directly to the limitless power of Christ.",
+          "verses": [
+            {
+              "bookId": "MAT",
+              "chapter": 17,
+              "verseNumber": 20,
+              "label": "Matthew 17:20"
+            },
+            {
+              "bookId": "LUK",
+              "chapter": 17,
+              "verseNumber": 5,
+              "label": "Luke 17:5–6"
+            },
+            {
+              "bookId": "MRK",
+              "chapter": 9,
+              "verseNumber": 24,
+              "label": "Mark 9:24"
+            }
+          ]
+        },
+        {
+          "heading": "Feed Faith Through God's Word",
+          "summary": "Faith grows stronger as we listen again to what Christ has spoken and accomplished.",
+          "verses": [
+            {
+              "bookId": "ROM",
+              "chapter": 10,
+              "verseNumber": 17,
+              "label": "Romans 10:17"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 11,
+              "verseNumber": 1,
+              "label": "Hebrews 11:1"
+            },
+            {
+              "bookId": "2CO",
+              "chapter": 5,
+              "verseNumber": 7,
+              "label": "2 Corinthians 5:7"
+            }
+          ]
+        },
+        {
+          "heading": "Christ Gently Upholds Flickering Faith",
+          "summary": "Jesus never discards weak believers—He prays for you and strengthens your hold.",
+          "verses": [
+            {
+              "bookId": "LUK",
+              "chapter": 22,
+              "verseNumber": 32,
+              "label": "Luke 22:32"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 42,
+              "verseNumber": 3,
+              "label": "Isaiah 42:3"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 12,
+              "verseNumber": 2,
+              "label": "Hebrews 12:2"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Author of my faith, increase my trust today. Thank You that even mustard-seed faith is precious in Your sight—hold me steady and help me walk by faith. Amen."
+    },
+    {
+      "id": "running_the_race",
+      "category": "GROWTH",
+      "title": "When You Want to Finish the Race Well",
+      "shortLabel": "Running the Race",
+      "openingReflection": "Following Jesus is a marathon, not a sprint. Lay aside needless weights, keep your eyes on the finish line, and run steadily toward the joy set before you.",
+      "keywords": [
+        "race",
+        "running the race",
+        "finish",
+        "endurance",
+        "marathon",
+        "prize",
+        "press on",
+        "legacy",
+        "focus"
+      ],
+      "sections": [
+        {
+          "heading": "Shed What Slows You Down",
+          "summary": "Travel light—set aside distractions and entanglements so you can run freely with endurance.",
+          "verses": [
+            {
+              "bookId": "HEB",
+              "chapter": 12,
+              "verseNumber": 1,
+              "label": "Hebrews 12:1–2"
+            },
+            {
+              "bookId": "1CO",
+              "chapter": 9,
+              "verseNumber": 24,
+              "label": "1 Corinthians 9:24–25"
+            },
+            {
+              "bookId": "PHP",
+              "chapter": 3,
+              "verseNumber": 13,
+              "label": "Philippians 3:13–14"
+            }
+          ]
+        },
+        {
+          "heading": "Keep Steady Pace Through Fatigue",
+          "summary": "Do not quit halfway up the hill—God supplies fresh wind for faithful runners.",
+          "verses": [
+            {
+              "bookId": "GAL",
+              "chapter": 6,
+              "verseNumber": 9,
+              "label": "Galatians 6:9"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 40,
+              "verseNumber": 31,
+              "label": "Isaiah 40:31"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 10,
+              "verseNumber": 36,
+              "label": "Hebrews 10:36"
+            }
+          ]
+        },
+        {
+          "heading": "Run Toward an Imperishable Crown",
+          "summary": "At the end of the road awaits the joyful welcome of the Savior who ran alongside you every mile.",
+          "verses": [
+            {
+              "bookId": "2TI",
+              "chapter": 4,
+              "verseNumber": 7,
+              "label": "2 Timothy 4:7–8"
+            },
+            {
+              "bookId": "ACT",
+              "chapter": 20,
+              "verseNumber": 24,
+              "label": "Acts 20:24"
+            },
+            {
+              "bookId": "JAS",
+              "chapter": 1,
+              "verseNumber": 12,
+              "label": "James 1:12"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord, help me run my race with steady focus and light feet. Keep my eyes fixed on Jesus so I finish faithfully and hear Your joyful welcome. Amen."
+    },
+    {
+      "id": "praising_god",
+      "category": "WORSHIP",
+      "title": "When You Want to Praise & Sing to God",
+      "shortLabel": "Praising God",
+      "openingReflection": "Praise lifts your gaze above the noise of earth and aligns your heart with the song of heaven. Whether whispered in quiet awe or sung aloud, worship reminds your soul how glorious God is.",
+      "keywords": [
+        "praise",
+        "praising",
+        "praising god",
+        "praising the lord",
+        "worship",
+        "sing",
+        "singing",
+        "songs",
+        "celebrate",
+        "goodness",
+        "hallelujah"
+      ],
+      "sections": [
+        {
+          "heading": "Sing a New Song to the Lord",
+          "summary": "From sunrise to sunset, creation and redeemed hearts alike join in celebrating God's majesty.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 96,
+              "verseNumber": 1,
+              "label": "Psalm 96:1–4"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 150,
+              "verseNumber": 6,
+              "label": "Psalm 150:6"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 113,
+              "verseNumber": 3,
+              "label": "Psalm 113:3"
+            }
+          ]
+        },
+        {
+          "heading": "Celebrate His Steadfast Goodness",
+          "summary": "God's kindness, mercy, and faithfulness never run dry—giving us endless reasons to bless His name.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 145,
+              "verseNumber": 3,
+              "label": "Psalm 145:3–9"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 34,
+              "verseNumber": 1,
+              "label": "Psalm 34:1–3"
+            },
+            {
+              "bookId": "1CH",
+              "chapter": 16,
+              "verseNumber": 34,
+              "label": "1 Chronicles 16:34"
+            }
+          ]
+        },
+        {
+          "heading": "Worship in Spirit and Truth",
+          "summary": "Offer not just melodies, but your whole grateful life as a fragrance of praise to God.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 4,
+              "verseNumber": 24,
+              "label": "John 4:24"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 13,
+              "verseNumber": 15,
+              "label": "Hebrews 13:15"
+            },
+            {
+              "bookId": "COL",
+              "chapter": 3,
+              "verseNumber": 16,
+              "label": "Colossians 3:16"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Glorious Lord, You alone are worthy of all praise. Tune my heart to wonder and fill my lips with songs of gratitude for Your unfailing goodness. Amen."
+    },
+    {
+      "id": "grateful_in_hardship",
+      "category": "WORSHIP",
+      "title": "When You Choose Gratitude in Hardship",
+      "shortLabel": "Grateful in Hardship",
+      "openingReflection": "Thanking God when the skies are clear is easy; offering praise in the middle of a storm is a quiet act of defiant faith that shifts the whole atmosphere of your heart.",
+      "keywords": [
+        "grateful in hardship",
+        "thankful in trials",
+        "hardship",
+        "sacrifice of praise",
+        "habakkuk",
+        "midnight praise"
+      ],
+      "sections": [
+        {
+          "heading": "Praise Even When the Fig Tree Is Bare",
+          "summary": "Habakkuk chose to rejoice in the Lord Himself even when every earthly harvest failed.",
+          "verses": [
+            {
+              "bookId": "HAB",
+              "chapter": 3,
+              "verseNumber": 17,
+              "label": "Habakkuk 3:17–19"
+            },
+            {
+              "bookId": "JOB",
+              "chapter": 1,
+              "verseNumber": 21,
+              "label": "Job 1:21"
+            },
+            {
+              "bookId": "1TH",
+              "chapter": 5,
+              "verseNumber": 18,
+              "label": "1 Thessalonians 5:18"
+            }
+          ]
+        },
+        {
+          "heading": "Sing in the Midnight Hour",
+          "summary": "Paul and Silas sang hymns inside a dark Philippian cell—proving chains cannot silence a thankful heart.",
+          "verses": [
+            {
+              "bookId": "ACT",
+              "chapter": 16,
+              "verseNumber": 25,
+              "label": "Acts 16:25"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 42,
+              "verseNumber": 8,
+              "label": "Psalm 42:8"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 13,
+              "verseNumber": 15,
+              "label": "Hebrews 13:15"
+            }
+          ]
+        },
+        {
+          "heading": "Thankfulness Guards Your Peace",
+          "summary": "Naming God's mercies inside hard days keeps bitterness out and anchors your heart in His love.",
+          "verses": [
+            {
+              "bookId": "PHP",
+              "chapter": 4,
+              "verseNumber": 6,
+              "label": "Philippians 4:6–7"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 107,
+              "verseNumber": 1,
+              "label": "Psalm 107:1"
+            },
+            {
+              "bookId": "EPH",
+              "chapter": 5,
+              "verseNumber": 20,
+              "label": "Ephesians 5:20"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Lord, even when circumstances feel heavy, You remain completely good. I offer You a sacrifice of praise today and thank You for walking right beside me. Amen."
+    },
+    {
+      "id": "joy_of_salvation",
+      "category": "WORSHIP",
+      "title": "When You Rejoice in the Joy of Salvation",
+      "shortLabel": "Joy of Salvation",
+      "openingReflection": "Worldly happiness rises and falls with circumstances, yet the joy of knowing you are forgiven, loved, and eternally secure in Christ runs deeper than any wave.",
+      "keywords": [
+        "joy",
+        "rejoice",
+        "rejoicing always",
+        "overflowing",
+        "salvation",
+        "gladness",
+        "delight",
+        "saved"
+      ],
+      "sections": [
+        {
+          "heading": "Rejoice Always in the Lord",
+          "summary": "Our gladness is anchored in who Jesus is—unchanging yesterday, today, and forever.",
+          "verses": [
+            {
+              "bookId": "PHP",
+              "chapter": 4,
+              "verseNumber": 4,
+              "label": "Philippians 4:4"
+            },
+            {
+              "bookId": "1PE",
+              "chapter": 1,
+              "verseNumber": 8,
+              "label": "1 Peter 1:8–9"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 12,
+              "verseNumber": 2,
+              "label": "Isaiah 12:2–3"
+            }
+          ]
+        },
+        {
+          "heading": "Clothed in the Garments of Salvation",
+          "summary": "God trades mourning for gladness and crowns His redeemed people with lasting joy.",
+          "verses": [
+            {
+              "bookId": "ISA",
+              "chapter": 61,
+              "verseNumber": 10,
+              "label": "Isaiah 61:10"
+            },
+            {
+              "bookId": "LUK",
+              "chapter": 10,
+              "verseNumber": 20,
+              "label": "Luke 10:20"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 16,
+              "verseNumber": 11,
+              "label": "Psalm 16:11"
+            }
+          ]
+        },
+        {
+          "heading": "Overflowing with Spirit-Given Joy",
+          "summary": "Christ spoke His words so that His own deep joy would remain inside us and overflow.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 15,
+              "verseNumber": 11,
+              "label": "John 15:11"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 15,
+              "verseNumber": 13,
+              "label": "Romans 15:13"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 126,
+              "verseNumber": 3,
+              "label": "Psalm 126:3"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Savior, thank You for rescuing me and writing my name in heaven. Fill my heart today with the deep, overflowing joy of belonging to You. Amen."
+    },
+    {
+      "id": "resurrection_hope",
+      "category": "WORSHIP",
+      "title": "When You Need Resurrection Hope",
+      "shortLabel": "Resurrection Hope",
+      "openingReflection": "An empty tomb outside Jerusalem changed the ending of human history forever. Because Jesus rose bodily from the grave, death is no longer a wall—it is a doorway home.",
+      "keywords": [
+        "resurrection",
+        "easter",
+        "death",
+        "eternal life",
+        "grave",
+        "risen",
+        "living hope",
+        "afterlife"
+      ],
+      "sections": [
+        {
+          "heading": "Jesus Is the Resurrection and the Life",
+          "summary": "Standing outside Lazarus' tomb, Christ declared Himself the living conqueror over death.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 11,
+              "verseNumber": 25,
+              "label": "John 11:25–26"
+            },
+            {
+              "bookId": "1PE",
+              "chapter": 1,
+              "verseNumber": 3,
+              "label": "1 Peter 1:3–4"
+            },
+            {
+              "bookId": "REV",
+              "chapter": 1,
+              "verseNumber": 18,
+              "label": "Revelation 1:18"
+            }
+          ]
+        },
+        {
+          "heading": "Death Has Lost Its Sting",
+          "summary": "Because Christ rose as the firstfruits, every believer shares in His coming resurrection.",
+          "verses": [
+            {
+              "bookId": "1CO",
+              "chapter": 15,
+              "verseNumber": 20,
+              "label": "1 Corinthians 15:20–22"
+            },
+            {
+              "bookId": "1CO",
+              "chapter": 15,
+              "verseNumber": 55,
+              "label": "1 Corinthians 15:55–57"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 6,
+              "verseNumber": 5,
+              "label": "Romans 6:5"
+            }
+          ]
+        },
+        {
+          "heading": "The Same Power Lives in You Today",
+          "summary": "Resurrection isn't only a distant hope—God's life-giving Spirit empowers you right now.",
+          "verses": [
+            {
+              "bookId": "ROM",
+              "chapter": 8,
+              "verseNumber": 11,
+              "label": "Romans 8:11"
+            },
+            {
+              "bookId": "1TH",
+              "chapter": 4,
+              "verseNumber": 14,
+              "label": "1 Thessalonians 4:14"
+            },
+            {
+              "bookId": "PHP",
+              "chapter": 3,
+              "verseNumber": 20,
+              "label": "Philippians 3:20–21"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Risen Lord, anchor my soul to Your empty tomb. Thank You that death does not have the final word—fill me with living, fearless resurrection hope today. Amen."
+    },
+    {
+      "id": "questioning_faithfulness",
+      "category": "WORSHIP",
+      "title": "When You Question God's Faithfulness",
+      "shortLabel": "God's Faithfulness",
+      "openingReflection": "Long delays and painful surprises can make even faithful hearts whisper, 'Lord, have You forgotten?' Look back across Scripture and your own story—His steadfast love has never failed once.",
+      "keywords": [
+        "questioning",
+        "faithfulness",
+        "gods faithfulness",
+        "forgotten",
+        "unfaithful",
+        "reliable",
+        "steadfast",
+        "doubt god"
+      ],
+      "sections": [
+        {
+          "heading": "His Faithfulness Reaches to the Skies",
+          "summary": "God's character is not fragile or seasonal—His covenant loyalty stretches across every generation.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 36,
+              "verseNumber": 5,
+              "label": "Psalm 36:5"
+            },
+            {
+              "bookId": "LAM",
+              "chapter": 3,
+              "verseNumber": 22,
+              "label": "Lamentations 3:22–23"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 89,
+              "verseNumber": 1,
+              "label": "Psalm 89:1–2"
+            }
+          ]
+        },
+        {
+          "heading": "Remember What He Has Already Done",
+          "summary": "When today feels foggy, recounting past rescues steadies your confidence in His unchanging heart.",
+          "verses": [
+            {
+              "bookId": "PSA",
+              "chapter": 77,
+              "verseNumber": 11,
+              "label": "Psalm 77:11–12"
+            },
+            {
+              "bookId": "DEU",
+              "chapter": 7,
+              "verseNumber": 9,
+              "label": "Deuteronomy 7:9"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 100,
+              "verseNumber": 5,
+              "label": "Psalm 100:5"
+            }
+          ]
+        },
+        {
+          "heading": "He Cannot Deny Himself",
+          "summary": "Even when human promises crumble, God stays completely true to every word He has spoken.",
+          "verses": [
+            {
+              "bookId": "2TI",
+              "chapter": 2,
+              "verseNumber": 13,
+              "label": "2 Timothy 2:13"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 10,
+              "verseNumber": 23,
+              "label": "Hebrews 10:23"
+            },
+            {
+              "bookId": "1CO",
+              "chapter": 1,
+              "verseNumber": 9,
+              "label": "1 Corinthians 1:9"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Faithful Father, forgive my anxious doubts when the road grows dark. Remind me of every time You have carried me before, and steady my heart on Your unfailing love. Amen."
+    },
+    {
+      "id": "future_glory",
+      "category": "WORSHIP",
+      "title": "When You Long for Heaven & Future Glory",
+      "shortLabel": "Future Glory",
+      "openingReflection": "Homesickness for a better world is written into every human heart. Scripture lifts the curtain on what awaits: a renewed creation with no tears, no night, and the face of Jesus shining brightly.",
+      "keywords": [
+        "heaven",
+        "future glory",
+        "eternity",
+        "new earth",
+        "home",
+        "forever",
+        "glory",
+        "second coming"
+      ],
+      "sections": [
+        {
+          "heading": "A Place Prepared Just for You",
+          "summary": "Jesus promised He went ahead to prepare a real home—and He will surely return to bring you there.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 14,
+              "verseNumber": 2,
+              "label": "John 14:2–3"
+            },
+            {
+              "bookId": "1CO",
+              "chapter": 2,
+              "verseNumber": 9,
+              "label": "1 Corinthians 2:9"
+            },
+            {
+              "bookId": "2CO",
+              "chapter": 5,
+              "verseNumber": 1,
+              "label": "2 Corinthians 5:1"
+            }
+          ]
+        },
+        {
+          "heading": "No More Tears, Death, or Night",
+          "summary": "In New Jerusalem, God dwells face to face with His people and heals every sorrow permanently.",
+          "verses": [
+            {
+              "bookId": "REV",
+              "chapter": 21,
+              "verseNumber": 3,
+              "label": "Revelation 21:3–5"
+            },
+            {
+              "bookId": "REV",
+              "chapter": 22,
+              "verseNumber": 3,
+              "label": "Revelation 22:3–5"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 25,
+              "verseNumber": 8,
+              "label": "Isaiah 25:8"
+            }
+          ]
+        },
+        {
+          "heading": "Let Eternity Shape Today",
+          "summary": "Keeping your eyes on coming glory fills ordinary faithfulness with joyful endurance.",
+          "verses": [
+            {
+              "bookId": "ROM",
+              "chapter": 8,
+              "verseNumber": 18,
+              "label": "Romans 8:18"
+            },
+            {
+              "bookId": "COL",
+              "chapter": 3,
+              "verseNumber": 1,
+              "label": "Colossians 3:1–4"
+            },
+            {
+              "bookId": "2CO",
+              "chapter": 4,
+              "verseNumber": 17,
+              "label": "2 Corinthians 4:17–18"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Eternal King, thank You that this broken world is not the end of our story. Lift my eyes toward the joy of seeing You face to face, and let that hope brighten today. Amen."
+    },
+    {
+      "id": "victory_in_christ",
+      "category": "WORSHIP",
+      "title": "When You Need Victory in Christ",
+      "shortLabel": "Victory in Christ",
+      "openingReflection": "When life leaves you feeling outmatched, remember whose banner flies over you. At the cross and empty tomb, Jesus decisively overcame sin, fear, and the world—and invites you to walk in His triumph.",
+      "keywords": [
+        "victory",
+        "victory in christ",
+        "overcome",
+        "conqueror",
+        "triumph",
+        "win",
+        "defeat",
+        "more than conquerors"
+      ],
+      "sections": [
+        {
+          "heading": "More Than Conquerors Through Love",
+          "summary": "Nothing in heaven or earth can separate you from the triumphant love of Jesus Christ.",
+          "verses": [
+            {
+              "bookId": "ROM",
+              "chapter": 8,
+              "verseNumber": 37,
+              "label": "Romans 8:37–39"
+            },
+            {
+              "bookId": "1CO",
+              "chapter": 15,
+              "verseNumber": 57,
+              "label": "1 Corinthians 15:57"
+            },
+            {
+              "bookId": "2CO",
+              "chapter": 2,
+              "verseNumber": 14,
+              "label": "2 Corinthians 2:14"
+            }
+          ]
+        },
+        {
+          "heading": "Faith Overcomes the World",
+          "summary": "Christ already overcame the world's darkness—standing in Him gives you quiet, unshakeable courage.",
+          "verses": [
+            {
+              "bookId": "JHN",
+              "chapter": 16,
+              "verseNumber": 33,
+              "label": "John 16:33"
+            },
+            {
+              "bookId": "1JN",
+              "chapter": 5,
+              "verseNumber": 4,
+              "label": "1 John 5:4–5"
+            },
+            {
+              "bookId": "1JN",
+              "chapter": 4,
+              "verseNumber": 4,
+              "label": "1 John 4:4"
+            }
+          ]
+        },
+        {
+          "heading": "The Battle Belongs to the Lord",
+          "summary": "You never fight in your own fragile strength—God Himself leads His people in victory.",
+          "verses": [
+            {
+              "bookId": "1SA",
+              "chapter": 17,
+              "verseNumber": 47,
+              "label": "1 Samuel 17:47"
+            },
+            {
+              "bookId": "EXO",
+              "chapter": 14,
+              "verseNumber": 14,
+              "label": "Exodus 14:14"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 60,
+              "verseNumber": 12,
+              "label": "Psalm 60:12"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Conquering Savior, thank You that victory rests on Your finished work, not my fragile effort. Help me walk today in the bold peace of Your triumph. Amen."
+    },
+    {
+      "id": "unshakable_hope",
+      "category": "WORSHIP",
+      "title": "When You Need Unshakeable Hope",
+      "shortLabel": "Unshakeable Hope",
+      "openingReflection": "When economies wobble, plans break, and headlines shake, believers receive a kingdom that cannot be shaken. Drop your anchor deep into the unchanging Christ.",
+      "keywords": [
+        "unshakable",
+        "unshakeable",
+        "steady",
+        "anchor",
+        "kingdom",
+        "rock",
+        "immovable",
+        "confidence"
+      ],
+      "sections": [
+        {
+          "heading": "A Kingdom That Cannot Be Shaken",
+          "summary": "Everything temporary will eventually tremble—yet God's eternal kingdom stands immovable forever.",
+          "verses": [
+            {
+              "bookId": "HEB",
+              "chapter": 12,
+              "verseNumber": 28,
+              "label": "Hebrews 12:28"
+            },
+            {
+              "bookId": "HEB",
+              "chapter": 6,
+              "verseNumber": 19,
+              "label": "Hebrews 6:19"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 62,
+              "verseNumber": 6,
+              "label": "Psalm 62:6"
+            }
+          ]
+        },
+        {
+          "heading": "Hope That Never Disappoints",
+          "summary": "God's love poured into your heart by the Holy Spirit guarantees your hope will never put you to shame.",
+          "verses": [
+            {
+              "bookId": "ROM",
+              "chapter": 5,
+              "verseNumber": 5,
+              "label": "Romans 5:5"
+            },
+            {
+              "bookId": "ROM",
+              "chapter": 15,
+              "verseNumber": 13,
+              "label": "Romans 15:13"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 71,
+              "verseNumber": 5,
+              "label": "Psalm 71:5"
+            }
+          ]
+        },
+        {
+          "heading": "Built on the Solid Rock",
+          "summary": "Storms beat hard against every house, yet lives anchored on Christ's words stand firm.",
+          "verses": [
+            {
+              "bookId": "MAT",
+              "chapter": 7,
+              "verseNumber": 24,
+              "label": "Matthew 7:24–25"
+            },
+            {
+              "bookId": "ISA",
+              "chapter": 40,
+              "verseNumber": 8,
+              "label": "Isaiah 40:8"
+            },
+            {
+              "bookId": "PSA",
+              "chapter": 125,
+              "verseNumber": 1,
+              "label": "Psalm 125:1"
+            }
+          ]
+        }
+      ],
+      "closingPrayer": "Unchanging Rock, steady my soul when everything around me shifts. Anchor my hope deeply in Your unshakeable kingdom and fill me with quiet peace. Amen."
     }
   ]
 }

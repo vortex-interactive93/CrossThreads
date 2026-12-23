@@ -78,7 +78,10 @@ class WhereToTurnAndContentTest {
 
     @Test
     fun guideCategory_fromIdFallsBackGracefully() {
-        assertEquals(GuideCategory.HOPE, GuideCategory.fromId("hope"))
+        assertEquals(GuideCategory.WORSHIP, GuideCategory.fromId("hope"))
+        assertEquals(GuideCategory.WORSHIP, GuideCategory.fromId("WORSHIP"))
+        assertEquals(GuideCategory.RELATIONSHIPS, GuideCategory.fromId("relationships"))
+        assertEquals(GuideCategory.DECISIONS, GuideCategory.fromId("DECISIONS"))
         assertEquals(GuideCategory.GROWTH, GuideCategory.fromId("GROWTH"))
         assertEquals(GuideCategory.EMOTIONS, GuideCategory.fromId("UNKNOWN"))
     }

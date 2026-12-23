@@ -8,13 +8,17 @@ import java.util.Locale
 enum class GuideCategory(val id: String, val title: String, val shortTitle: String) {
     ALL("ALL", "All Guides", "All"),
     EMOTIONS("EMOTIONS", "Heavy Hearts & Emotions", "Emotions"),
-    HARDSHIPS("HARDSHIPS", "Hardships & Decisions", "Hardships"),
+    HARDSHIPS("HARDSHIPS", "Hardships & Battles", "Hardships"),
+    RELATIONSHIPS("RELATIONSHIPS", "Marriage, Family & Friends", "Relationships"),
+    DECISIONS("DECISIONS", "Wisdom & Direction", "Wisdom"),
     GROWTH("GROWTH", "Spiritual Growth", "Growth"),
-    HOPE("HOPE", "Hope, Identity & Praise", "Hope");
+    WORSHIP("WORSHIP", "Praise, Hope & Promises", "Hope & Praise");
 
     companion object {
         fun fromId(raw: String?): GuideCategory {
-            return entries.firstOrNull { it.id.equals(raw?.trim(), ignoreCase = true) } ?: EMOTIONS
+            val normalized = raw?.trim()?.uppercase(Locale.US)
+            if (normalized == "HOPE") return WORSHIP
+            return entries.firstOrNull { it.id == normalized } ?: EMOTIONS
         }
     }
 }
