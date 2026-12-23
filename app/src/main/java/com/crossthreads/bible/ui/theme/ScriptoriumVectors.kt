@@ -165,7 +165,7 @@ fun PerspectiveLensEmblem(
             .clip(shape)
             .background(
                 Brush.radialGradient(
-                    colors = listOf(palette.first.copy(alpha = 0.95f), Color(0xFF101218))
+                    colors = listOf(palette.first.copy(alpha = 0.95f), Color(0xFF0D0D10))
                 )
             )
             .border(1.dp, AntiqueGold.copy(alpha = 0.45f), shape),

@@ -111,7 +111,7 @@ class ContinueReadingWidgetReceiver : AppWidgetProvider() {
                         else -> Quint(
                             R.drawable.widget_bg_dark,
                             R.drawable.widget_thread_pill_dark,
-                            Color.parseColor("#E6E8EC"),
+                            Color.parseColor("#F2EDE4"),
                             Color.parseColor("#CFB53B"),
                             Color.parseColor("#CFB53B")
                         )

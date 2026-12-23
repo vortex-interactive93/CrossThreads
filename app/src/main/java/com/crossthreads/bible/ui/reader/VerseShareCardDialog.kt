@@ -71,13 +71,13 @@ enum class ShareCardStyle(
     val wordsOfChristColor: Color
 ) {
     MIDNIGHT_GOLD(
-        title = "Midnight",
-        containerBg = Color(0xFF12141A),
+        title = "Obsidian",
+        containerBg = Color(0xFF0D0D10),
         gradientBrush = Brush.radialGradient(
-            colors = listOf(Color(0xFF2A2318), Color(0xFF12141A))
+            colors = listOf(Color(0xFF251F14), Color(0xFF0D0D10))
         ),
         frameBorder = Color(0xFFCFB53B).copy(alpha = 0.5f),
-        textColor = Color(0xFFE6E1D6),
+        textColor = Color(0xFFF4F0E8),
         accentColor = Color(0xFFCFB53B),
         wordsOfChristColor = Color(0xFFE06C65)
     ),

@@ -364,7 +364,7 @@ fun DailyScriptoriumDialog(
                                         )
                                         Surface(
                                             shape = CircleShape,
-                                            color = Color(0xFF141821),
+                                            color = Color(0xFF141416),
                                             border = BorderStroke(1.5.dp, AntiqueGold.copy(alpha = 0.7f)),
                                             modifier = Modifier.size(122.dp)
                                         ) {

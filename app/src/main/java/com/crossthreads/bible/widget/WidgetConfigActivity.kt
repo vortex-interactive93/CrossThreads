@@ -178,7 +178,7 @@ class WidgetConfigActivity : ComponentActivity() {
                         // Theme Options
                         val options = listOf(
                             Triple("FOLLOW_APP", "Match App Theme", "Dynamically updates with active app theme"),
-                            Triple("MIDNIGHT", "Midnight Gold", "Obsidian black surface with bright gold accents"),
+                            Triple("MIDNIGHT", "Obsidian Gold", "Obsidian black surface with bright gold accents"),
                             Triple("PARCHMENT", "Warm Parchment", "Parchment tone surface with warm gold accents"),
                             Triple("SEPIA", "Sepia Scriptorium", "Classic sepia surface with antique gold accents")
                         )
@@ -279,7 +279,7 @@ class WidgetConfigActivity : ComponentActivity() {
                                     pillText = Color(0xFFB8962A)
                                 )
                                 else -> PreviewColors(
-                                    bg = Color(0xFF111319),
+                                    bg = Color(0xFF111013),
                                     text = Color(0xFFF5F3EE),
                                     gold = AntiqueGold,
                                     pillBg = Color(0x26CFB53B),

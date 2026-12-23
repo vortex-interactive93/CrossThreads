@@ -436,7 +436,7 @@ fun MemoryStudioDialog(
                                                                 else -> MaterialTheme.colorScheme.surfaceVariant
                                                             },
                                                             contentColor = when {
-                                                                isMastered -> Color(0xFF14161D)
+                                                                isMastered -> Color(0xFF0B0B0D)
                                                                 isAgain -> Color.White
                                                                 else -> MaterialTheme.colorScheme.onSurface
                                                             }

@@ -161,7 +161,7 @@ fun FontThemePopover(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         ThemeOptionCard(
-                            title = "Midnight",
+                            title = "Obsidian",
                             bgColor = MidnightBackground,
                             textColor = MidnightOnBackground,
                             isSelected = currentTheme == ThemeMode.DARK,

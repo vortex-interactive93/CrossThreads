@@ -141,7 +141,7 @@ internal fun CrossThreadGraphCard(
 
     Surface(
         shape = cardShape,
-        color = Color(0xFF0E1117),
+        color = Color(0xFF0D0D10),
         modifier = modifier
             .fillMaxWidth()
             .goldLeafFoilBorder(shape = cardShape, borderWidth = 1.dp, alpha = 0.72f)
@@ -273,7 +273,7 @@ internal fun CrossThreadGraphCard(
                             )
                         }
                         drawCircle(
-                            color = Color(0xFF141821).copy(alpha = nodeReveal),
+                            color = Color(0xFF141416).copy(alpha = nodeReveal),
                             radius = baseRadius + 1.5.dp.toPx(),
                             center = node.position
                         )
@@ -287,7 +287,7 @@ internal fun CrossThreadGraphCard(
 
                 // Draw glowing central anchor node
                 drawCircle(color = AntiqueGold.copy(alpha = 0.22f), radius = 21.dp.toPx(), center = center)
-                drawCircle(color = Color(0xFF171B24), radius = 14.dp.toPx(), center = center)
+                drawCircle(color = Color(0xFF19181B), radius = 14.dp.toPx(), center = center)
                 drawCircle(
                     color = AntiqueGold,
                     radius = 14.dp.toPx(),
@@ -310,7 +310,7 @@ internal fun CrossThreadGraphCard(
                 val anchorLeft = (center.x - anchorLayout.size.width / 2f).coerceIn(edgePad, (size.width - anchorLayout.size.width - edgePad).coerceAtLeast(edgePad))
                 val anchorTop = center.y + 18.dp.toPx()
                 drawRoundRect(
-                    color = Color(0xCC0E1117),
+                    color = Color(0xCC0D0D10),
                     topLeft = Offset(anchorLeft - anchorPadX, anchorTop - anchorPadY),
                     size = Size(anchorLayout.size.width + anchorPadX * 2, anchorLayout.size.height + anchorPadY * 2),
                     cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
@@ -328,7 +328,7 @@ internal fun CrossThreadGraphCard(
                             style = TextStyle(
                                 fontSize = if (isSelected) 9.sp else 8.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = (if (isSelected) HighlightThreadColor else Color(0xFFD0D5E0)).copy(alpha = nodeReveal)
+                                color = (if (isSelected) HighlightThreadColor else Color(0xFFDAD4C8)).copy(alpha = nodeReveal)
                             )
                         )
                         val placeAbove = node.position.y < center.y - 6.dp.toPx()
@@ -348,7 +348,7 @@ internal fun CrossThreadGraphCard(
                         )
 
                         drawRoundRect(
-                            color = (if (isSelected) Color(0xE6151923) else Color(0xCC0E1117)).copy(alpha = 0.85f * nodeReveal),
+                            color = (if (isSelected) Color(0xE618171A) else Color(0xCC0D0D10)).copy(alpha = 0.85f * nodeReveal),
                             topLeft = Offset(clampedX - padX, clampedY - padY),
                             size = Size(layout.size.width + padX * 2, layout.size.height + padY * 2),
                             cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
@@ -367,7 +367,7 @@ internal fun CrossThreadGraphCard(
                 )
                 Surface(
                     shape = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp),
-                    color = Color(0xFF151923),
+                    color = Color(0xFF151417),
                     border = BorderStroke(0.5.dp, AntiqueGold.copy(alpha = 0.25f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
