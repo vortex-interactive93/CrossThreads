@@ -1,197 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
-    <title>Privacy Policy — CrossThreads Study Bible</title>
-    <meta name="description" content="Privacy Policy for CrossThreads Study Bible Android Application. 100% Offline, No Data Collection, No Tracking, No Ads.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            color-scheme: dark;
-            --bg-dark: #0B101E;
-            --bg-surface: #131B2E;
-            --bg-card: #1C273E;
-            --border-gold: #D4AF37;
-            --border-muted: rgba(212, 175, 55, 0.35);
-            --text-primary: #F5F2EB;
-            --text-secondary: #D8D4CC;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html, body {
-            color-scheme: dark;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-primary);
-            line-height: 1.7;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-muted);
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 36px;
-            border-bottom: 1px solid var(--border-muted);
-            padding-bottom: 24px;
-        }
-
-        .brand-title {
-            font-family: 'Cinzel', serif;
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--border-gold);
-            margin-bottom: 8px;
-        }
-
-        .policy-title {
-            font-size: 20px;
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        .effective-date {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-top: 4px;
-        }
-
-        h2 {
-            font-family: 'Cinzel', serif;
-            font-size: 20px;
-            color: var(--border-gold);
-            margin: 28px 0 12px 0;
-        }
-
-        p, li {
-            color: var(--text-secondary);
-            font-size: 15px;
-            margin-bottom: 12px;
-        }
-
-        ul {
-            margin-left: 20px;
-            margin-bottom: 16px;
-        }
-
-        .highlight-box {
-            background: rgba(212, 175, 55, 0.12);
-            border-left: 4px solid var(--border-gold);
-            padding: 16px 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-
-        .highlight-box p {
-            color: var(--text-primary);
-            font-weight: 500;
-            margin-bottom: 0;
-        }
-
-        .footer-link {
-            display: inline-block;
-            margin-top: 30px;
-            color: var(--border-gold);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .footer-link:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 640px) {
-            body { padding: 20px 12px; }
-            .container { padding: 24px 18px; border-radius: 18px; }
-            .brand-title { font-size: 26px; }
-            .policy-title { font-size: 18px; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CrossThreads Bible</title>
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --surface: #141416;
+      --border: rgba(207, 181, 59, 0.28);
+      --gold: #CFB53B;
+      --ink: #F4F0E8;
+      --muted: #A8A296;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.72;
+    }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    header {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(207, 181, 59, 0.16);
+    }
+    header a { color: var(--ink); text-decoration: none; font-weight: 700; }
+    nav a { color: var(--muted); font-weight: 500; margin-left: 18px; font-size: 0.9rem; }
+    nav a:hover { color: var(--gold); }
+    main { max-width: 860px; margin: 0 auto; padding: 44px 20px 72px; }
+    h1 { font-size: 2.1rem; margin-bottom: 8px; }
+    .meta { color: var(--gold); font-size: 0.85rem; margin-bottom: 28px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h2 { font-size: 1.15rem; color: var(--gold); margin-bottom: 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; }
+    ul { padding-left: 20px; margin-top: 8px; }
+    li { margin-bottom: 6px; }
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid rgba(207, 181, 59, 0.16);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
 </head>
 <body>
+  <header>
+    <a class="serif" href="/">CrossThreads Bible</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/support">Credits &amp; Support</a>
+    </nav>
+  </header>
 
-    <div class="container">
-        <div class="header">
-            <div class="brand-title">CrossThreads</div>
-            <div class="policy-title">Privacy Policy for Mobile Application</div>
-            <div class="effective-date">Effective Date: December 2026 | Last Updated: December 2026</div>
-        </div>
+  <main>
+    <h1 class="serif">Privacy Policy</h1>
+    <div class="meta">Effective Date: December 23, 2026 · Package: com.crossthreads.bible</div>
 
-        <div class="highlight-box">
-            <p>✨ <strong>Summary:</strong> CrossThreads is a 100% offline, privacy-first Study Bible app. We do NOT collect, transmit, store on servers, or sell any personal data, location information, device identifiers, or user activity.</p>
-        </div>
-
-        <h2>1. Overview</h2>
-        <p>This Privacy Policy applies to the <strong>CrossThreads</strong> mobile application developed by <strong>Vortex Interactive (vortex-interactive93)</strong>. We believe your spiritual reflections, scripture study notes, bookmarks, and reading habits are strictly private. CrossThreads is designed to operate completely offline without requiring user accounts or external cloud servers.</p>
-
-        <h2>2. Data Collection & Usage</h2>
-        <p>CrossThreads collects <strong>ZERO personal data</strong>. Specifically:</p>
-        <ul>
-            <li><strong>No Personal Identity Data:</strong> We do not ask for your name, email address, phone number, or login credentials.</li>
-            <li><strong>No Tracking or Device IDs:</strong> We do not collect Advertising IDs (AAID), IP addresses, or unique device hardware identifiers.</li>
-            <li><strong>No Location Tracking:</strong> The application does not request or access GPS or network location data.</li>
-            <li><strong>No Analytics or Telemetry:</strong> We do not track user interaction events, screen views, or reading durations.</li>
-        </ul>
-
-        <h2>3. Local Device Storage</h2>
-        <p>All data created within CrossThreads remains 100% on your local Android device:</p>
-        <ul>
-            <li><strong>Bookmarks & Study Notes:</strong> Saved locally in Android application-private SharedPreferences.</li>
-            <li><strong>Multi-Color Highlights:</strong> Color preferences are stored in local application memory.</li>
-            <li><strong>Reading Plans & Streaks:</strong> Progress is tracked locally on your device.</li>
-            <li><strong>Offline JSON Backup & Restore:</strong> When you use the Backup feature, JSON files are written directly to or read from a local directory chosen by you via Android's Storage Access Framework. No data is sent over the internet.</li>
-        </ul>
-
-        <h2>4. Application Permissions</h2>
-        <p>CrossThreads requests minimal, standard Android system permissions solely to deliver local features:</p>
-        <ul>
-            <li><code>POST_NOTIFICATIONS</code> (Android 13+): Used exclusively to post local daily reading plan reminders scheduled by you.</li>
-            <li><code>RECEIVE_BOOT_COMPLETED</code>: Used to re-arm your local daily reminder alarm after your device restarts.</li>
-            <li><code>SCHEDULE_EXACT_ALARM</code>: Used to trigger your scheduled reading reminder at your chosen time.</li>
-        </ul>
-
-        <h2>5. Audio Narration & Text-to-Speech</h2>
-        <p>Audio Read Aloud utilizes your device's built-in Android System Text-to-Speech (TTS) engine and local audio files bundled within the app. CrossThreads does not record audio or transmit speech data.</p>
-
-        <h2>6. Third-Party Services & Advertising</h2>
-        <p>CrossThreads contains <strong>NO third-party advertisements, NO tracking SDKs, and NO analytics frameworks</strong> (such as Firebase Analytics, Facebook SDK, or AdMob).</p>
-
-        <h2>7. Children's Privacy</h2>
-        <p>CrossThreads does not collect any personal information from anyone, including children under the age of 13. It is safe for users of all ages.</p>
-
-        <h2>8. Changes to This Privacy Policy</h2>
-        <p>If we update this Privacy Policy in the future, the revised policy will be posted on this page with an updated effective date.</p>
-
-        <h2>9. Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy or CrossThreads, please contact us at:</p>
-        <p>📧 Email: <a href="mailto:tjaysds@gmail.com" style="color: var(--border-gold);">tjaysds@gmail.com</a><br>
-        👤 Developer: Vortex Interactive (vortex-interactive93)</p>
-
-        <a href="index.html" class="footer-link">← Return to CrossThreads Website</a>
+    <div class="card">
+      <h2>1. Summary — Your Study Stays Yours</h2>
+      <p>
+        CrossThreads Bible is designed to be 100% free, ad-free, and offline-first. We do not require an account,
+        we do not display advertisements, we do not use third-party ad or analytics SDKs, and we never sell or rent your data.
+      </p>
     </div>
 
+    <div class="card">
+      <h2>2. Data Stored Locally on Your Device</h2>
+      <p>All personal study data is stored strictly on your device using local Android storage:</p>
+      <ul>
+        <li>Bookmarks, verse highlights, and personal study notes</li>
+        <li>Prayer journal entries and reflections</li>
+        <li>Reading plan progress, reading history, and trivia scores</li>
+        <li>App preferences (theme, font size, translation, audio settings, and optional daily reminder time)</li>
+      </ul>
+      <p style="margin-top:8px;">You can export or restore your local study data at any time from the Saved Hub.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Optional Online Features</h2>
+      <ul>
+        <li><strong>Studio Audio Bible Streaming:</strong> When you stream or download Barry Hays BSB studio audio chapters, the app fetches audio files from our Cloudflare R2 content host. Only standard HTTP request metadata needed to deliver the audio file is processed.</li>
+        <li><strong>Ask the Scriptorium &amp; AI Chapter Outlines:</strong> When you tap <em>Ask</em> on a verse or open an AI chapter outline, CrossThreads sends only the selected Scripture reference, verse text, translation code, and your study question to our encrypted Cloudflare Worker proxy, which requests a study reflection from Google's Gemini API. An anonymous random device identifier generated locally on your phone is used solely for daily fair-use rate limiting. No name, email, phone number, contacts, or personal journal notes are ever transmitted.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4. Permissions</h2>
+      <ul>
+        <li><strong>Internet:</strong> Used only when you choose to stream/download studio audio chapters or use Ask the Scriptorium AI.</li>
+        <li><strong>Notifications &amp; Exact Alarms (Optional):</strong> Used only if you turn on Daily Quiet Time Reading Reminders.</li>
+        <li><strong>Foreground Media Playback:</strong> Used to display lock-screen audio controls while listening to Scripture narration.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. Children's Privacy</h2>
+      <p>
+        CrossThreads does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your region). Because the app collects no personal accounts or tracking profiles, it is safe for family Scripture study.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>6. Changes &amp; Contact</h2>
+      <p>
+        If we update this Privacy Policy as new optional features (such as optional cloud sync) are introduced, we will update the Effective Date on this page. For privacy questions or support, please visit our <a href="/support" style="color:#CFB53B;">Support &amp; Credits</a> page or contact us via our Google Play developer listing.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <a href="/">← Back to CrossThreads</a> · <a href="/support">Credits &amp; Support</a>
+  </footer>
 </body>
 </html>
