@@ -167,6 +167,10 @@ fun IntersectionsPaneContent(
     val cloudSyncRepo = appContainer.cloudSyncRepository
     val guidedRepo = appContainer.guidedPerspectivesRepository
     val journalRepo = appContainer.journalRepository
+    val dictRepo = appContainer.bibleDictionaryRepository
+    val dictionaryMatches = remember(verse.canonicalKey) {
+        dictRepo.findTermsInVerseText(verse.plainText, maxResults = 6)
+    }
 
     var annotationRefreshTrigger by remember { mutableIntStateOf(0) }
     val currentAnnotation = remember(verse.canonicalKey, annotationRefreshTrigger) {
@@ -187,6 +191,7 @@ fun IntersectionsPaneContent(
     var showShareDialog by remember { mutableStateOf(false) }
     var showCompareDialog by remember { mutableStateOf(false) }
     var showWordStudyDialog by remember { mutableStateOf(false) }
+    var wordStudyInitialDictQuery by remember { mutableStateOf("") }
     var showJournalDialog by remember { mutableStateOf(false) }
     var showAskDialog by remember { mutableStateOf(false) }
 
@@ -336,8 +341,16 @@ fun IntersectionsPaneContent(
                 onOpenJournalDialog = { showJournalDialog = true },
                 onOpenShareDialog = { showShareDialog = true },
                 onOpenCompareDialog = { showCompareDialog = true },
-                onOpenWordStudyDialog = { showWordStudyDialog = true },
+                onOpenWordStudyDialog = {
+                    wordStudyInitialDictQuery = ""
+                    showWordStudyDialog = true
+                },
                 onOpenAskDialog = { showAskDialog = true },
+                dictionaryMatches = dictionaryMatches,
+                onOpenDictionaryTerm = { term ->
+                    wordStudyInitialDictQuery = term
+                    showWordStudyDialog = true
+                },
                 onListenFromHere = onListenFromHere,
                 onToggleBookmark = onToggleBookmark
             )
@@ -539,8 +552,14 @@ fun IntersectionsPaneContent(
     if (showWordStudyDialog) {
         WordStudySheet(
             anchorVerse = verse,
+            initialTab = 0,
+            initialDictionaryQuery = wordStudyInitialDictQuery,
+            onJumpToVerse = onJumpToVerse,
             onSearchWordInBible = onSearchWordInBible,
-            onDismissRequest = { showWordStudyDialog = false }
+            onDismissRequest = {
+                showWordStudyDialog = false
+                wordStudyInitialDictQuery = ""
+            }
         )
     }
 

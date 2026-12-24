@@ -639,6 +639,9 @@ fun SearchScreen(
     if (showLexiconSheet) {
         WordStudySheet(
             anchorVerse = null,
+            onJumpToVerse = { bId, ch, v, _ ->
+                onNavigateToVerse(bId, ch, v)
+            },
             onSearchWordInBible = { word ->
                 searchQuery = word
             },

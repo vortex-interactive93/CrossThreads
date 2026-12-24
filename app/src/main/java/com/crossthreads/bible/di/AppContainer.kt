@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.crossthreads.bible.CrossThreadsApplication
 import com.crossthreads.bible.data.repository.AnnotationRepository
 import com.crossthreads.bible.data.repository.AudioPreferences
+import com.crossthreads.bible.data.repository.BibleDictionaryRepository
 import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.data.repository.BookmarkRepository
 import com.crossthreads.bible.data.repository.CloudSyncRepository
@@ -47,6 +48,7 @@ class AppContainer(context: Context) {
     val studyNoteRepository: StudyNoteRepository by lazy { StudyNoteRepository(appContext) }
     val scriptureInsightsRepository: ScriptureInsightsRepository by lazy { ScriptureInsightsRepository(appContext) }
     val whereToTurnRepository: WhereToTurnRepository by lazy { WhereToTurnRepository(appContext) }
+    val bibleDictionaryRepository: BibleDictionaryRepository by lazy { BibleDictionaryRepository(appContext) }
     val bookmarkRepository: BookmarkRepository by lazy { BookmarkRepository(appContext) }
     val annotationRepository: AnnotationRepository by lazy { AnnotationRepository(appContext) }
     val journalRepository: JournalRepository by lazy { JournalRepository(appContext) }

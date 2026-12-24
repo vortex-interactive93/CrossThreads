@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -65,6 +67,7 @@ import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.HighlightColor
 import com.crossthreads.bible.data.model.ScriptureScene
 import com.crossthreads.bible.data.model.VerseAnnotation
+import com.crossthreads.bible.data.repository.BibleDictionaryEntry
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
@@ -171,6 +174,8 @@ internal fun SelectedVerseAnnotationCard(
     onOpenCompareDialog: () -> Unit = {},
     onOpenWordStudyDialog: () -> Unit = {},
     onOpenAskDialog: () -> Unit = {},
+    dictionaryMatches: List<BibleDictionaryEntry> = emptyList(),
+    onOpenDictionaryTerm: (String) -> Unit = {},
     onListenFromHere: () -> Unit,
     onToggleBookmark: () -> Unit
 ) {
@@ -314,7 +319,7 @@ internal fun SelectedVerseAnnotationCard(
                         )
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
-                            text = "Word Study",
+                            text = "Dictionary",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = AntiqueGold,
@@ -349,6 +354,44 @@ internal fun SelectedVerseAnnotationCard(
                             color = AntiqueGold,
                             maxLines = 1
                         )
+                    }
+                }
+            }
+
+            if (dictionaryMatches.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "WORDS IN THIS VERSE · TAP TO EXPLAIN",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.8.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        items(
+                            items = dictionaryMatches,
+                            key = { entry -> "verse_dict_chip_${verse.canonicalKey}_${entry.id}" }
+                        ) { entry ->
+                            Surface(
+                                onClick = { onOpenDictionaryTerm(entry.term) },
+                                shape = RoundedCornerShape(999.dp),
+                                color = AntiqueGold.copy(alpha = 0.14f),
+                                border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f))
+                            ) {
+                                Text(
+                                    text = "${entry.term} ?",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontSize = 10.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = AntiqueGold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                )
+                            }
+                        }
                     }
                 }
             }

@@ -169,8 +169,8 @@ private fun stepsForSection(section: GuideSection): List<GuideStep> = when (sect
         GuideStep(
             id = "study_tools",
             icon = Icons.AutoMirrored.Filled.CompareArrows,
-            title = "Compare, Word Study & Ask AI",
-            description = "Inside any verse sheet, tap Compare (BSB, KJV, ASV, YLT), Word Study (Greek/Hebrew roots), or Ask for instant AI study help."
+            title = "Plain-English Dictionary, Word Study & AI",
+            description = "Tap any highlighted word chip or Dictionary to get plain-English meanings, people/places, and spoken name pronunciations—plus Strong's Greek/Hebrew roots, Compare (BSB, KJV, ASV, YLT), and Ask AI."
         ),
         GuideStep(
             id = "golden_arc",
@@ -214,8 +214,8 @@ private fun stepsForSection(section: GuideSection): List<GuideStep> = when (sect
         GuideStep(
             id = "lexicon",
             icon = Icons.Default.Translate,
-            title = "Hebrew & Greek Lexicon",
-            description = "Tap the translate icon at the top right to search over 14,000 offline Strong's Greek and Hebrew roots."
+            title = "Plain-English Dictionary & Lexicon",
+            description = "Tap the translate icon at the top right for plain-English words, people, places, and 1-tap spoken pronunciations—or switch to 14,000+ offline Strong's Greek & Hebrew roots."
         )
     )
 
