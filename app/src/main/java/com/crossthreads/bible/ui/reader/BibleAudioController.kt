@@ -127,6 +127,7 @@ class BibleAudioController(
     var onSleepTimerFinished: (() -> Unit)? = null
 
     private var currentVerses: List<BibleVerse> = emptyList()
+    private var studioVerseTimeline: List<VerseTimeRange> = emptyList()
     private var currentIndex: Int = 0
     private var currentBookLabel: String = ""
     private var currentChapterNum: Int = 1
@@ -161,11 +162,30 @@ class BibleAudioController(
                         val pos = mp.currentPosition
                         val dur = mp.duration
                         if (pos >= 0) currentPositionMs = pos
-                        if (dur > 0) durationMs = dur
+                        if (dur > 0) {
+                            durationMs = dur
+                            if (studioVerseTimeline.isEmpty() && currentVerses.isNotEmpty()) {
+                                studioVerseTimeline = StudioVerseTimingEstimator.estimateTimeline(
+                                    bookName = currentBookLabel,
+                                    chapter = currentChapterNum,
+                                    verses = currentVerses,
+                                    totalDurationMs = dur
+                                )
+                            }
+                        }
+                        if (pos >= 0 && studioVerseTimeline.isNotEmpty()) {
+                            val estimatedVerse = StudioVerseTimingEstimator.findActiveVerseNumber(
+                                timeline = studioVerseTimeline,
+                                positionMs = pos
+                            )
+                            if (estimatedVerse != activeVerseNumber) {
+                                activeVerseNumber = estimatedVerse
+                            }
+                        }
                     } catch (_: Exception) {}
                 }
             }
-            mainHandler.postDelayed(this, 500L)
+            mainHandler.postDelayed(this, 250L)
         }
     }
 
@@ -178,7 +198,7 @@ class BibleAudioController(
         BibleAudioMediaBridge.onSeekTo = { posMs -> mainHandler.post { seekTo(posMs.toInt()) } }
         BibleAudioMediaBridge.onStop = { mainHandler.post { stop() } }
         mainHandler.postDelayed(timerRunnable, 1000L)
-        mainHandler.postDelayed(progressRunnable, 500L)
+        mainHandler.postDelayed(progressRunnable, 250L)
     }
 
     private fun syncMediaSessionNotification() {
@@ -486,8 +506,8 @@ class BibleAudioController(
         currentBookLabel = bookName.ifBlank { bookId }
         currentChapterNum = chapter
 
-        if (!forceTts && startVerseIndex == 0 && translation == BibleTranslation.BSB && useStudioAudio) {
-            playStudioChapter(bookId, chapter)
+        if (!forceTts && translation == BibleTranslation.BSB && useStudioAudio) {
+            playStudioChapter(bookId, chapter, startVerseIndex)
         } else if (!forceTts && startVerseIndex == 0 && hasPreRecordedAudio(bookId, chapter)) {
             playPreRecordedAudio(bookId, chapter)
         } else {
@@ -500,7 +520,8 @@ class BibleAudioController(
         }
     }
 
-    private fun playStudioChapter(bookId: String, chapter: Int) {
+    private fun playStudioChapter(bookId: String, chapter: Int, startVerseIndex: Int = 0) {
+        studioVerseTimeline = emptyList()
         isRecordedAudio = true
         isBuffering = true
         isPlaying = false
@@ -538,6 +559,21 @@ class BibleAudioController(
                     }
                     prepare()
                 }
+                val dur = mp.duration.coerceAtLeast(0)
+                studioVerseTimeline = StudioVerseTimingEstimator.estimateTimeline(
+                    bookName = currentBookLabel,
+                    chapter = currentChapterNum,
+                    verses = currentVerses,
+                    totalDurationMs = dur
+                )
+                val initialSeekMs = if (startVerseIndex > 0) {
+                    StudioVerseTimingEstimator.findVerseStartMs(studioVerseTimeline, startVerseIndex) ?: 0
+                } else {
+                    0
+                }
+                if (initialSeekMs > 0) {
+                    mp.seekTo(initialSeekMs)
+                }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     try {
                         val params = mp.playbackParams
@@ -547,14 +583,17 @@ class BibleAudioController(
                 }
                 mp.start()
                 mediaPlayer = mp
-                durationMs = mp.duration.coerceAtLeast(0)
-                currentPositionMs = 0
+                durationMs = dur
+                currentPositionMs = initialSeekMs
                 isBuffering = false
                 isRecordedAudio = true
                 isPlaying = true
                 isPaused = false
                 narratorLabel = StudioAudioRepository.NARRATOR_LABEL_STUDIO
-                activeVerseNumber = null
+                activeVerseNumber = StudioVerseTimingEstimator.findActiveVerseNumber(
+                    timeline = studioVerseTimeline,
+                    positionMs = initialSeekMs
+                ) ?: currentVerses.getOrNull(startVerseIndex)?.verseNumber
                 syncMediaSessionNotification()
             } catch (e: Exception) {
                 Log.w("CrossThreadsAudio", "Studio playback failed for $bookId $chapter: ${e.message}")
@@ -600,6 +639,13 @@ class BibleAudioController(
             }
 
             mp.prepare()
+            val dur = mp.duration.coerceAtLeast(0)
+            studioVerseTimeline = StudioVerseTimingEstimator.estimateTimeline(
+                bookName = currentBookLabel,
+                chapter = currentChapterNum,
+                verses = currentVerses,
+                totalDurationMs = dur
+            )
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 try {
                     val params = mp.playbackParams
@@ -610,14 +656,15 @@ class BibleAudioController(
 
             mp.start()
             mediaPlayer = mp
-            durationMs = mp.duration.coerceAtLeast(0)
+            durationMs = dur
             currentPositionMs = 0
             isBuffering = false
             isRecordedAudio = true
             isPlaying = true
             isPaused = false
             narratorLabel = StudioAudioRepository.NARRATOR_LABEL_STUDIO
-            activeVerseNumber = null
+            activeVerseNumber = StudioVerseTimingEstimator.findActiveVerseNumber(studioVerseTimeline, 0)
+                ?: currentVerses.firstOrNull()?.verseNumber
         } catch (e: Exception) {
             fallbackToOfflineTts()
         }
@@ -701,6 +748,7 @@ class BibleAudioController(
         durationMs = 0
         activeVerseNumber = null
         currentVerses = emptyList()
+        studioVerseTimeline = emptyList()
         currentIndex = 0
         BibleAudioMediaBridge.stopService(context)
     }
@@ -713,6 +761,9 @@ class BibleAudioController(
         try {
             mp.seekTo(clamped)
             currentPositionMs = clamped
+            StudioVerseTimingEstimator.findActiveVerseNumber(studioVerseTimeline, clamped)?.let {
+                activeVerseNumber = it
+            }
             syncMediaSessionNotification()
         } catch (_: Exception) {}
     }

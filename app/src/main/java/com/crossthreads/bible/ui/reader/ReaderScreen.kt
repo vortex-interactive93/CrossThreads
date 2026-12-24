@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.Book
 import com.crossthreads.bible.data.model.ReadingHistoryItem
+import com.crossthreads.bible.data.model.ScriptureScenesCatalog
 import com.crossthreads.bible.data.model.TrailStop
 import com.crossthreads.bible.data.repository.BibleRepository
 import com.crossthreads.bible.data.repository.BibleTranslation
@@ -73,6 +74,8 @@ import com.crossthreads.bible.data.repository.ChapterReference
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.data.repository.StudyLibraryRepository
 import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.ui.common.GuideSection
+import com.crossthreads.bible.ui.common.SectionGuideSheet
 import com.crossthreads.bible.ui.common.rememberIsWideStudySpread
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
@@ -213,6 +216,12 @@ fun ReaderScreen(
     var showFontThemePopover by remember { mutableStateOf(false) }
     var showNarratorSettingsSheet by remember { mutableStateOf(false) }
     var showSoundscapeSheet by remember { mutableStateOf(false) }
+    var showReaderGuide by remember { mutableStateOf(false) }
+    var readerTipRefreshTrigger by remember { mutableIntStateOf(0) }
+    val readerPrefs = appContainer.readerPreferences
+    val showReaderQuickTip = remember(readerTipRefreshTrigger) {
+        !readerPrefs.isSectionTipDismissed(GuideSection.READER.key)
+    }
     var pinnedSplitPassage by remember { mutableStateOf<Triple<String, Int, Int?>?>(null) }
     val isWideSpread = rememberIsWideStudySpread()
     val latestFontSizeSp by rememberUpdatedState(currentFontSizeSp)
@@ -345,11 +354,31 @@ fun ReaderScreen(
         }
     }
 
-    LaunchedEffect(verses, targetVerseNumber, isLoading) {
+    val hasChapterScene = remember(currentBookId, currentChapter) {
+        ScriptureScenesCatalog.findByChapter(currentBookId, currentChapter) != null
+    }
+    val showThreadBridgeBanner = remember(activePlanDay, currentBookId, currentChapter, cleanReaderMode, isBridgeBannerDismissed) {
+        val isDayActive = activePlanDay?.let { day ->
+            (day.primaryPassage.bookId == currentBookId && day.primaryPassage.chapter == currentChapter) ||
+                day.pairedPassages.any { it.bookId == currentBookId && it.chapter == currentChapter }
+        } ?: false
+        !cleanReaderMode && isDayActive && !isBridgeBannerDismissed
+    }
+    val versesStartIndex = computeReaderHeaderItemCount(
+        showReaderQuickTip = showReaderQuickTip,
+        cleanReaderMode = cleanReaderMode,
+        hasBookOverview = bookOverview != null,
+        hasChapterArcs = chapterArcs.isNotEmpty(),
+        hasVerses = verses.isNotEmpty(),
+        hasChapterScene = hasChapterScene,
+        showThreadBridgeBanner = showThreadBridgeBanner
+    )
+
+    LaunchedEffect(verses, targetVerseNumber, isLoading, versesStartIndex) {
         if (!isLoading && verses.isNotEmpty() && targetVerseNumber != null) {
             val targetIndex = verses.indexOfFirst { it.verseNumber == targetVerseNumber }
             if (targetIndex != -1) {
-                val itemIndex = targetIndex + 1 // Account for Chapter Header item at index 0
+                val itemIndex = versesStartIndex + targetIndex
                 pulseVerseNumber = targetVerseNumber
                 listState.animateScrollToItem(itemIndex)
                 repeat(2) {
@@ -363,13 +392,21 @@ fun ReaderScreen(
         }
     }
 
-    // Auto-scroll list when active TTS verse advances
+    // Auto-scroll list when active audio verse advances (Studio Audio or Offline TTS)
     val activeSpokenVerse = audioController.activeVerseNumber
-    LaunchedEffect(activeSpokenVerse) {
-        if (activeSpokenVerse != null && verses.isNotEmpty() && !audioController.isRecordedAudio) {
+    LaunchedEffect(activeSpokenVerse, versesStartIndex) {
+        if (activeSpokenVerse != null && verses.isNotEmpty() && (audioController.isPlaying || audioController.isPaused)) {
             val targetIndex = verses.indexOfFirst { it.verseNumber == activeSpokenVerse }
             if (targetIndex != -1) {
-                listState.animateScrollToItem(targetIndex + 1)
+                val listIndex = versesStartIndex + targetIndex
+                val layoutInfo = listState.layoutInfo
+                val visibleItem = layoutInfo.visibleItemsInfo.firstOrNull { it.index == listIndex }
+                val isComfortablyVisible = visibleItem != null &&
+                    visibleItem.offset >= layoutInfo.viewportStartOffset &&
+                    (visibleItem.offset + visibleItem.size) <= (layoutInfo.viewportEndOffset - 80)
+                if (!isComfortablyVisible) {
+                    listState.animateScrollToItem(index = listIndex, scrollOffset = -120)
+                }
             }
         }
     }
@@ -401,6 +438,12 @@ fun ReaderScreen(
             activeCompletedDays = activeCompletedDays,
             onMarkDayCompleted = { dayNum -> onMarkDayCompletedLambda(dayNum) },
             isBridgeBannerDismissed = isBridgeBannerDismissed,
+            showReaderQuickTip = showReaderQuickTip,
+            onOpenGuide = { showReaderGuide = true },
+            onDismissReaderQuickTip = {
+                readerPrefs.dismissSectionTip(GuideSection.READER.key)
+                readerTipRefreshTrigger++
+            },
             listState = listState,
             currentFontSizeSp = currentFontSizeSp,
             versesWithThreads = versesWithThreads,
@@ -426,7 +469,7 @@ fun ReaderScreen(
                 activeVerseForBottomSheet = verse
                 val verseIndex = verses.indexOfFirst { it.canonicalKey == verse.canonicalKey }
                 if (verseIndex != -1) {
-                    val targetIndex = verseIndex + 1
+                    val targetIndex = versesStartIndex + verseIndex
                     if (listState.layoutInfo.visibleItemsInfo.none { it.index == targetIndex }) {
                         coroutineScope.launch {
                             listState.animateScrollToItem(targetIndex)
@@ -982,6 +1025,21 @@ fun ReaderScreen(
         SoundscapeSheet(
             soundscapeController = soundscapeController,
             onDismissRequest = { showSoundscapeSheet = false }
+        )
+    }
+
+    if (showReaderGuide) {
+        SectionGuideSheet(
+            initialSection = GuideSection.READER,
+            primaryActionLabel = if (verses.isNotEmpty()) "Try Tapping Verse 1 Now" else null,
+            onPrimaryAction = {
+                verses.firstOrNull()?.let { activeVerseForBottomSheet = it }
+            },
+            onResetTips = {
+                readerPrefs.resetAllSectionTips()
+                readerTipRefreshTrigger++
+            },
+            onDismissRequest = { showReaderGuide = false }
         )
     }
 }

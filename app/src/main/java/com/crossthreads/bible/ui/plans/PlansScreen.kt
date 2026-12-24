@@ -20,12 +20,14 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -35,6 +37,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -51,6 +54,9 @@ import com.crossthreads.bible.data.model.PlanCategory
 import com.crossthreads.bible.data.model.ReadingPlan
 import com.crossthreads.bible.data.model.TriviaSessionState
 import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.ui.common.GuideSection
+import com.crossthreads.bible.ui.common.SectionGuideSheet
+import com.crossthreads.bible.ui.common.SectionQuickTipBanner
 import com.crossthreads.bible.ui.common.rememberIsWideStudySpread
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.guides.WhereToTurnScreen
@@ -71,8 +77,15 @@ fun PlansScreen(
     onNavigateToVerseFromTrivia: (String, Int, Int, Int) -> Unit = { _, _, _, _ -> },
     onOpenThread: (String, Int, Int, String) -> Unit = { _, _, _, _ -> }
 ) {
-    val repo = rememberAppContainer().readingPlanRepository
+    val appContainer = rememberAppContainer()
+    val repo = appContainer.readingPlanRepository
+    val readerPrefs = appContainer.readerPreferences
     val isWideSpread = rememberIsWideStudySpread()
+    var showExploreGuide by remember { mutableStateOf(false) }
+    var tipRefreshTrigger by remember { mutableIntStateOf(0) }
+    val showExploreQuickTip = remember(tipRefreshTrigger) {
+        !readerPrefs.isSectionTipDismissed(GuideSection.EXPLORE.key)
+    }
 
     var selectedCategory by remember { mutableStateOf(PlanCategory.ALL) }
     var activePlanId by remember { mutableStateOf(repo.activePlanId) }
@@ -137,6 +150,15 @@ fun PlansScreen(
                         )
                     }
                 },
+                actions = {
+                    IconButton(onClick = { showExploreGuide = true }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                            contentDescription = "Explore Guide",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )
@@ -164,6 +186,19 @@ fun PlansScreen(
                     onInsightsModeChange(1)
                 }
             )
+
+            if (showExploreQuickTip) {
+                SectionQuickTipBanner(
+                    title = "4 Ways to Grow in Scripture",
+                    message = "Switch between guided Plans, 68 \"Where to Turn\" Guides, 48 Illustrated Insights, and Trivia/Games right above.",
+                    onOpenGuide = { showExploreGuide = true },
+                    onDismiss = {
+                        readerPrefs.dismissSectionTip(GuideSection.EXPLORE.key)
+                        tipRefreshTrigger++
+                    },
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
+                )
+            }
 
             if (exploreHubMode == 0) {
                 LazyColumn(
@@ -359,6 +394,17 @@ fun PlansScreen(
                     onNavigateToPassage = onNavigateToPassage,
                     onDismissRequest = { selectedPlanForDetail = null },
                     onRefresh = { refreshData() }
+                )
+            }
+
+            if (showExploreGuide) {
+                SectionGuideSheet(
+                    initialSection = GuideSection.EXPLORE,
+                    onResetTips = {
+                        readerPrefs.resetAllSectionTips()
+                        tipRefreshTrigger++
+                    },
+                    onDismissRequest = { showExploreGuide = false }
                 )
             }
         }

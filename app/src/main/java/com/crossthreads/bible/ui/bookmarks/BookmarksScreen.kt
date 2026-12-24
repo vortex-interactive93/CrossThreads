@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Bookmark
@@ -77,7 +78,10 @@ import com.crossthreads.bible.data.repository.StudyExportVerseNote
 import com.crossthreads.bible.data.repository.StudyPdfExporter
 import com.crossthreads.bible.di.rememberAppContainer
 import com.crossthreads.bible.ui.atlas.BibleAtlasDialog
+import com.crossthreads.bible.ui.common.GuideSection
 import com.crossthreads.bible.ui.common.JournalEntryDialog
+import com.crossthreads.bible.ui.common.SectionGuideSheet
+import com.crossthreads.bible.ui.common.SectionQuickTipBanner
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.memory.MemoryStudioDialog
 import com.crossthreads.bible.ui.theme.AntiqueGold
@@ -139,6 +143,12 @@ fun BookmarksScreen(
     var editingJournalEntry by remember { mutableStateOf<JournalEntry?>(null) }
     var showImportTrailDialog by remember { mutableStateOf(false) }
     var showBibleAtlas by remember { mutableStateOf(false) }
+    var showSavedGuide by remember { mutableStateOf(false) }
+    val readerPrefs = appContainer.readerPreferences
+    var tipRefreshTrigger by remember { mutableIntStateOf(0) }
+    val showSavedQuickTip = remember(tipRefreshTrigger) {
+        !readerPrefs.isSectionTipDismissed(GuideSection.SAVED.key)
+    }
     var shareCodeInput by remember { mutableStateOf("") }
     var memorizeVerseTarget by remember { mutableStateOf<BibleVerse?>(null) }
     val memoryProgressMap = remember(refreshTrigger, studyDataVersion) { memoryRepo.getAllProgress() }
@@ -307,6 +317,13 @@ fun BookmarksScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { showSavedGuide = true }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                            contentDescription = "Saved Hub Guide",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     IconButton(onClick = { showBibleAtlas = true }) {
                         Icon(
                             imageVector = Icons.Default.AutoStories,
@@ -331,6 +348,18 @@ fun BookmarksScreen(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            if (showSavedQuickTip) {
+                SectionQuickTipBanner(
+                    title = "Your Private Study Notebook",
+                    message = "All bookmarks, highlights, notes, prayers & trails stay offline here. Use Export Backup or PDF anytime.",
+                    onOpenGuide = { showSavedGuide = true },
+                    onDismiss = {
+                        readerPrefs.dismissSectionTip(GuideSection.SAVED.key)
+                        tipRefreshTrigger++
+                    }
+                )
+            }
+
             OfflineBackupCard(
                 onExportClick = { exportLauncher.launch(StudyBackupManager.generateBackupFilename()) },
                 onRestoreClick = { importLauncher.launch(arrayOf("application/json", "*/*")) },
@@ -782,6 +811,19 @@ fun BookmarksScreen(
                 onNavigateToVerse(bookId, chapter, 1)
             },
             onDismissRequest = { showBibleAtlas = false }
+        )
+    }
+
+    if (showSavedGuide) {
+        SectionGuideSheet(
+            initialSection = GuideSection.SAVED,
+            primaryActionLabel = "Open Bible Atlas & Chronicle",
+            onPrimaryAction = { showBibleAtlas = true },
+            onResetTips = {
+                readerPrefs.resetAllSectionTips()
+                tipRefreshTrigger++
+            },
+            onDismissRequest = { showSavedGuide = false }
         )
     }
 }

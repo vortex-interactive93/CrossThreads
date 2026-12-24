@@ -27,6 +27,7 @@ class ReaderPreferences(context: Context) {
         private const val KEY_DROP_CAP_ENABLED = "drop_cap_enabled"
         private const val KEY_TRANSLATION_CODE = "active_translation_code"
         private const val KEY_HAS_COMPLETED_ONBOARDING = "has_completed_onboarding"
+        private const val KEY_DISMISSED_TIPS = "dismissed_section_tips"
     }
 
     var lastBookId: String
@@ -90,4 +91,19 @@ class ReaderPreferences(context: Context) {
     var hasCompletedOnboarding: Boolean
         get() = prefs.getBoolean(KEY_HAS_COMPLETED_ONBOARDING, false)
         set(value) = prefs.edit().putBoolean(KEY_HAS_COMPLETED_ONBOARDING, value).apply()
+
+    fun isSectionTipDismissed(sectionKey: String): Boolean {
+        val dismissed = prefs.getStringSet(KEY_DISMISSED_TIPS, emptySet()) ?: emptySet()
+        return dismissed.contains(sectionKey)
+    }
+
+    fun dismissSectionTip(sectionKey: String) {
+        val updated = (prefs.getStringSet(KEY_DISMISSED_TIPS, emptySet()) ?: emptySet()).toMutableSet()
+        updated.add(sectionKey)
+        prefs.edit().putStringSet(KEY_DISMISSED_TIPS, updated).apply()
+    }
+
+    fun resetAllSectionTips() {
+        prefs.edit().remove(KEY_DISMISSED_TIPS).apply()
+    }
 }

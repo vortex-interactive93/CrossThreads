@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Close
@@ -45,6 +46,9 @@ import com.crossthreads.bible.data.repository.CrisisCareMatcher
 import com.crossthreads.bible.data.repository.SearchVerseResult
 import com.crossthreads.bible.data.repository.WhereToTurnGuide
 import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.ui.common.GuideSection
+import com.crossthreads.bible.ui.common.SectionGuideSheet
+import com.crossthreads.bible.ui.common.SectionQuickTipBanner
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.guides.WhereToTurnGuideDialog
 import com.crossthreads.bible.ui.reader.WordStudySheet
@@ -64,11 +68,18 @@ fun SearchScreen(
     onOpenThread: (String, Int, Int, String) -> Unit = { _, _, _, _ -> }
 ) {
     val context = LocalContext.current
-    val guidesRepo = rememberAppContainer().whereToTurnRepository
+    val appContainer = rememberAppContainer()
+    val guidesRepo = appContainer.whereToTurnRepository
+    val readerPrefs = appContainer.readerPreferences
     var searchQuery by remember { mutableStateOf("") }
     var results by remember { mutableStateOf<List<SearchVerseResult>>(emptyList()) }
     var isSearching by remember { mutableStateOf(false) }
     var showLexiconSheet by remember { mutableStateOf(false) }
+    var showSearchGuide by remember { mutableStateOf(false) }
+    var tipRefreshTrigger by remember { mutableIntStateOf(0) }
+    val showSearchQuickTip = remember(tipRefreshTrigger) {
+        !readerPrefs.isSectionTipDismissed(GuideSection.SEARCH.key)
+    }
     var selectedGuide by remember { mutableStateOf<WhereToTurnGuide?>(null) }
     var openGuideDialog by remember { mutableStateOf<WhereToTurnGuide?>(null) }
 
@@ -175,6 +186,13 @@ fun SearchScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { showSearchGuide = true }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                            contentDescription = "Search Guide",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     IconButton(onClick = { showLexiconSheet = true }) {
                         Icon(
                             imageVector = Icons.Default.Translate,
@@ -198,6 +216,18 @@ fun SearchScreen(
                 .padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            if (showSearchQuickTip) {
+                SectionQuickTipBanner(
+                    title = "How to Search Faster",
+                    message = "Try a verse (\"Ps 23\"), a keyword (\"peace\"), or a feeling (\"anxious\"). Tap the translate icon for Greek & Hebrew roots.",
+                    onOpenGuide = { showSearchGuide = true },
+                    onDismiss = {
+                        readerPrefs.dismissSectionTip(GuideSection.SEARCH.key)
+                        tipRefreshTrigger++
+                    }
+                )
+            }
+
             // Search Input Field
             OutlinedTextField(
                 value = searchQuery,
@@ -613,6 +643,19 @@ fun SearchScreen(
                 searchQuery = word
             },
             onDismissRequest = { showLexiconSheet = false }
+        )
+    }
+
+    if (showSearchGuide) {
+        SectionGuideSheet(
+            initialSection = GuideSection.SEARCH,
+            primaryActionLabel = "Open Hebrew & Greek Lexicon",
+            onPrimaryAction = { showLexiconSheet = true },
+            onResetTips = {
+                readerPrefs.resetAllSectionTips()
+                tipRefreshTrigger++
+            },
+            onDismissRequest = { showSearchGuide = false }
         )
     }
 

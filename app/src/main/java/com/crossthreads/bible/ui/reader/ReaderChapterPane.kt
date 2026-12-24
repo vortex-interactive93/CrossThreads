@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.ExpandLess
@@ -58,7 +59,9 @@ import com.crossthreads.bible.data.repository.ChapterBookArc
 import com.crossthreads.bible.data.repository.ChapterReference
 import com.crossthreads.bible.data.repository.LineSpacingMode
 import com.crossthreads.bible.data.repository.ScriptoriumAiRepository
+import com.crossthreads.bible.ui.common.GuideSection
 import com.crossthreads.bible.ui.common.SceneDetailDialog
+import com.crossthreads.bible.ui.common.SectionQuickTipBanner
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ChapterFiligreeDivider
@@ -81,6 +84,25 @@ internal fun estimateReadingMinutes(verses: List<BibleVerse>): Int {
     return ceil(words / 200.0).toInt().coerceAtLeast(1)
 }
 
+internal fun computeReaderHeaderItemCount(
+    showReaderQuickTip: Boolean,
+    cleanReaderMode: Boolean,
+    hasBookOverview: Boolean,
+    hasChapterArcs: Boolean,
+    hasVerses: Boolean,
+    hasChapterScene: Boolean,
+    showThreadBridgeBanner: Boolean
+): Int {
+    var count = 1 // chapter_header
+    if (showReaderQuickTip) count++
+    if (!cleanReaderMode && hasBookOverview) count++
+    if (!cleanReaderMode && hasChapterArcs) count++
+    if (!cleanReaderMode && hasVerses) count++ // AI chapter outline
+    if (!cleanReaderMode && hasChapterScene) count++
+    if (showThreadBridgeBanner) count++
+    return count
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ScriptureContent(
@@ -100,6 +122,9 @@ internal fun ScriptureContent(
     activeCompletedDays: Set<Int> = emptySet(),
     onMarkDayCompleted: (Int) -> Unit = {},
     isBridgeBannerDismissed: Boolean = false,
+    showReaderQuickTip: Boolean = false,
+    onOpenGuide: () -> Unit = {},
+    onDismissReaderQuickTip: () -> Unit = {},
     listState: LazyListState,
     currentFontSizeSp: Float,
     versesWithThreads: Set<String>,
@@ -193,12 +218,54 @@ internal fun ScriptureContent(
                         tint = AntiqueGold
                     )
                     Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = "${verses.size} VERSES · ~$estimatedMinutes MIN READ",
-                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = UiFontFamily),
-                        fontSize = 10.sp,
-                        letterSpacing = 1.1.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = "${verses.size} VERSES · ~$estimatedMinutes MIN READ",
+                            style = MaterialTheme.typography.labelSmall.copy(fontFamily = UiFontFamily),
+                            fontSize = 10.sp,
+                            letterSpacing = 1.1.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f)
+                        )
+                        Surface(
+                            onClick = onOpenGuide,
+                            shape = RoundedCornerShape(999.dp),
+                            color = AntiqueGold.copy(alpha = 0.14f),
+                            border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.45f))
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                                    contentDescription = "Reader Guide",
+                                    tint = AntiqueGold,
+                                    modifier = Modifier.size(12.dp)
+                                )
+                                Text(
+                                    text = "Guide",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontFamily = UiFontFamily),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AntiqueGold
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (showReaderQuickTip) {
+                item(key = "reader_quick_tip_${currentBookId}_${currentChapter}") {
+                    SectionQuickTipBanner(
+                        title = "New to the Reader?",
+                        message = "Tap any verse for Cross-Threads, Word Study & AI help. Tap headphones for studio audio with live verse highlighting.",
+                        onOpenGuide = onOpenGuide,
+                        onDismiss = onDismissReaderQuickTip
                     )
                 }
             }
@@ -323,7 +390,6 @@ internal fun ScriptureContent(
                 val isSelected = activeVerseForBottomSheet?.canonicalKey == verse.canonicalKey
                 val isPulseTarget = pulseVerseNumber == verse.verseNumber
                 val isSpokenTarget = audioController.activeVerseNumber == verse.verseNumber &&
-                    !audioController.isRecordedAudio &&
                     (audioController.isPlaying || audioController.isPaused)
 
                 VerseRow(

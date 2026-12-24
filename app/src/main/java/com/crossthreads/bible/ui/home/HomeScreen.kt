@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Bookmark
@@ -62,6 +63,9 @@ import com.crossthreads.bible.data.repository.StudyNoteRepository
 import com.crossthreads.bible.data.repository.StudyTrailRepository
 import androidx.compose.material.icons.filled.CheckCircle
 import com.crossthreads.bible.ui.atlas.BibleAtlasDialog
+import com.crossthreads.bible.ui.common.GuideSection
+import com.crossthreads.bible.ui.common.SectionGuideSheet
+import com.crossthreads.bible.ui.common.SectionQuickTipBanner
 import com.crossthreads.bible.ui.common.scriptoriumScrollStabilizer
 import com.crossthreads.bible.ui.memory.MemoryStudioDialog
 import com.crossthreads.bible.ui.navigation.Screen
@@ -115,6 +119,11 @@ fun HomeScreen(
     var showSoundscapeSheet by remember { mutableStateOf(false) }
     var showBibleAtlas by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
+    var showFeatureGuide by remember { mutableStateOf(false) }
+    var tipRefreshTrigger by remember { mutableIntStateOf(0) }
+    val showHomeQuickTip = remember(tipRefreshTrigger) {
+        !readerPrefs.isSectionTipDismissed(GuideSection.HOME.key)
+    }
     var showWelcomeOnboarding by remember { mutableStateOf(!readerPrefs.hasCompletedOnboarding) }
     var memoryVerseTarget by remember { mutableStateOf<BibleVerse?>(null) }
     val deviceTilt by rememberDeviceTilt()
@@ -236,6 +245,13 @@ fun HomeScreen(
                             )
                         }
                     }
+                    IconButton(onClick = { showFeatureGuide = true }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                            contentDescription = "Feature Guide",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     IconButton(onClick = { showAboutDialog = true }) {
                         Icon(
                             imageVector = Icons.Default.Info,
@@ -261,6 +277,18 @@ fun HomeScreen(
                 .scriptoriumScrollStabilizer(),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            if (showHomeQuickTip) {
+                SectionQuickTipBanner(
+                    title = "New Here? Take a Quick Look",
+                    message = "Tap ? anytime for a simple walkthrough of Reading, Studio Audio, Cross-Threads, Guides & Saved Notes.",
+                    onOpenGuide = { showFeatureGuide = true },
+                    onDismiss = {
+                        readerPrefs.dismissSectionTip(GuideSection.HOME.key)
+                        tipRefreshTrigger++
+                    }
+                )
+            }
+
             // Hero Card ("Continue Your Study")
             Surface(
                 shape = RoundedCornerShape(24.dp),
@@ -1050,7 +1078,21 @@ fun HomeScreen(
     if (showAboutDialog) {
         AboutScriptoriumDialog(
             onReplayWelcome = { showWelcomeOnboarding = true },
+            onOpenFeatureGuide = { showFeatureGuide = true },
             onDismissRequest = { showAboutDialog = false }
+        )
+    }
+
+    if (showFeatureGuide) {
+        SectionGuideSheet(
+            initialSection = GuideSection.HOME,
+            primaryActionLabel = "Replay 3-Step Welcome Tour",
+            onPrimaryAction = { showWelcomeOnboarding = true },
+            onResetTips = {
+                readerPrefs.resetAllSectionTips()
+                tipRefreshTrigger++
+            },
+            onDismissRequest = { showFeatureGuide = false }
         )
     }
 

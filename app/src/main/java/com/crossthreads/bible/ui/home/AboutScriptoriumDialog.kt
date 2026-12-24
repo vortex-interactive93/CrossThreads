@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
@@ -58,6 +59,7 @@ import com.crossthreads.bible.ui.theme.UiFontFamily
 @Composable
 fun AboutScriptoriumDialog(
     onReplayWelcome: () -> Unit,
+    onOpenFeatureGuide: (() -> Unit)? = null,
     onDismissRequest: () -> Unit
 ) {
     val context = LocalContext.current
@@ -213,6 +215,34 @@ fun AboutScriptoriumDialog(
                                 title = "Privacy First — Zero Accounts",
                                 body = "CrossThreads requires no login, shows zero ads, and never sells or tracks your personal data. All bookmarks, highlights, study notes, prayers, and reading history remain stored privately on your device. When you tap Ask the Scriptorium, only the selected verse reference and question are sent to generate the study note."
                             )
+                        }
+
+                        if (onOpenFeatureGuide != null) {
+                            item(key = "about_open_feature_guide") {
+                                OutlinedButton(
+                                    onClick = {
+                                        onDismissRequest()
+                                        onOpenFeatureGuide()
+                                    },
+                                    shape = RoundedCornerShape(14.dp),
+                                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f)),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                                        contentDescription = null,
+                                        tint = AntiqueGold,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.size(8.dp))
+                                    Text(
+                                        text = "Interactive Feature Guide",
+                                        fontFamily = UiFontFamily,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = AntiqueGold
+                                    )
+                                }
+                            }
                         }
 
                         item(key = "about_replay_welcome") {
