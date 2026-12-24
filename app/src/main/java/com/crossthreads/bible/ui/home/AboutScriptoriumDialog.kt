@@ -197,7 +197,7 @@ fun AboutScriptoriumDialog(
                             AttributionCard(
                                 icon = Icons.Default.RecordVoiceOver,
                                 title = "Studio Audio Narration",
-                                body = "Full Old & New Testament studio narration of the Berean Standard Bible read by Barry Hays (open-licensed BSB Audio, streamed on demand and cacheable offline per book)."
+                                body = "Full Old & New Testament studio narration of the Berean Standard Bible read by Barry Hays (open-licensed BSB Audio, streamed on demand and cacheable offline per book). Verse sync timings derived from BSB-publishing/bsb-align (MIT License, Copyright (c) 2026 Lars Gson)."
                             )
                         }
 

@@ -2,11 +2,13 @@ package com.crossthreads.bible
 
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.ui.reader.StudioVerseTimingEstimator
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class StudioVerseTimingEstimatorTest {
 
@@ -102,5 +104,26 @@ class StudioVerseTimingEstimatorTest {
         assertEquals(2, StudioVerseTimingEstimator.findActiveVerseNumber(timeline, v2Start))
         assertEquals(3, StudioVerseTimingEstimator.findActiveVerseNumber(timeline, v3Start))
         assertEquals(3, StudioVerseTimingEstimator.findActiveVerseNumber(timeline, totalMs + 5_000))
+    }
+
+    @Test
+    fun bundledBsbVerseTimingsAsset_hasExactAlignedJohn1Timings() {
+        val candidates = listOf(
+            File("src/main/assets/audio/bsb_verse_timings.json"),
+            File("app/src/main/assets/audio/bsb_verse_timings.json")
+        )
+        val assetFile = candidates.firstOrNull { it.exists() }
+        assertNotNull("Expected bsb_verse_timings.json asset to exist", assetFile)
+
+        val root = JSONObject(assetFile!!.readText())
+        assertTrue("Expected high-confidence coverage (> 800 chapters)", root.length() > 800)
+
+        val john1 = root.getJSONArray("JHN|1")
+        assertTrue("Expected JHN|1 packed verse/startMs pairs", john1.length() >= 100 && john1.length() % 2 == 0)
+        // Verse 1 starts at 4160ms; Verse 2 starts at 11400ms (after "and the Word was God")
+        assertEquals(1, john1.getInt(0))
+        assertEquals(4160, john1.getInt(1))
+        assertEquals(2, john1.getInt(2))
+        assertEquals(11400, john1.getInt(3))
     }
 }

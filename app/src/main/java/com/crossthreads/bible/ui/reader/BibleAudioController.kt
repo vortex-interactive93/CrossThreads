@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.repository.AudioPreferences
 import com.crossthreads.bible.data.repository.BibleTranslation
+import com.crossthreads.bible.data.repository.BsbVerseTimingRepository
 import com.crossthreads.bible.data.repository.StudioAudioRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 enum class SleepTimerOption(val label: String, val minutes: Int?) {
@@ -66,6 +68,7 @@ class BibleAudioController(
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val studioAudioRepo = StudioAudioRepository(context)
+    private val verseTimingRepo = BsbVerseTimingRepository(context)
     private val controllerScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var studioLoadJob: Job? = null
 
@@ -560,7 +563,19 @@ class BibleAudioController(
                     prepare()
                 }
                 val dur = mp.duration.coerceAtLeast(0)
-                studioVerseTimeline = StudioVerseTimingEstimator.estimateTimeline(
+                val exactTimeline = withContext(Dispatchers.IO) {
+                    verseTimingRepo.getExactTimeline(
+                        bookId = bookId,
+                        chapter = chapter,
+                        verses = currentVerses,
+                        totalDurationMs = dur
+                    )
+                }
+                if (!isActive) {
+                    try { mp.release() } catch (_: Exception) {}
+                    return@launch
+                }
+                studioVerseTimeline = exactTimeline ?: StudioVerseTimingEstimator.estimateTimeline(
                     bookName = currentBookLabel,
                     chapter = currentChapterNum,
                     verses = currentVerses,
@@ -640,7 +655,12 @@ class BibleAudioController(
 
             mp.prepare()
             val dur = mp.duration.coerceAtLeast(0)
-            studioVerseTimeline = StudioVerseTimingEstimator.estimateTimeline(
+            studioVerseTimeline = verseTimingRepo.getExactTimeline(
+                bookId = bookId,
+                chapter = chapter,
+                verses = currentVerses,
+                totalDurationMs = dur
+            ) ?: StudioVerseTimingEstimator.estimateTimeline(
                 bookName = currentBookLabel,
                 chapter = currentChapterNum,
                 verses = currentVerses,

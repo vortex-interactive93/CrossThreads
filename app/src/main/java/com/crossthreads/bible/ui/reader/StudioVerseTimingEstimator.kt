@@ -30,10 +30,10 @@ object StudioVerseTimingEstimator {
     ): List<VerseTimeRange> {
         if (verses.isEmpty() || totalDurationMs <= 0) return emptyList()
 
-        val introMs = (1200 + bookName.length * 65 + chapter.toString().length * 140)
-            .coerceIn(1500, 2800)
-            .coerceAtMost((totalDurationMs * 0.12f).toInt())
-        val outroMs = 800.coerceAtMost((totalDurationMs * 0.05f).toInt())
+        val introMs = (3600 + bookName.length * 60 + chapter.toString().length * 140)
+            .coerceIn(3900, 5600)
+            .coerceAtMost((totalDurationMs * 0.16f).toInt())
+        val outroMs = 1800.coerceAtMost((totalDurationMs * 0.06f).toInt())
         val speechMs = (totalDurationMs - introMs - outroMs).coerceAtLeast(1)
 
         val weights = verses.map { computeVerseWeight(it.plainText.trim()) }
