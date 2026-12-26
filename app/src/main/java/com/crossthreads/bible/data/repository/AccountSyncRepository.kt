@@ -25,6 +25,7 @@ data class CrossThreadsAccount(
     val email: String?,
     val inviteCode: String,
     val tier: String,
+    val emailVerified: Boolean = false,
     val lastSyncAt: Long = 0L,
     val lastSyncDevice: String = ""
 )
@@ -67,6 +68,7 @@ data class VerseInboxItem(
 object AccountValidation {
     private val HANDLE_REGEX = Regex("""^[a-z0-9_]{3,20}$""")
     private val INVITE_CODE_REGEX = Regex("""^CT-[A-Z0-9]{4}$""")
+    private val EMAIL_REGEX = Regex("""^[^\s@]+@[^\s@]+\.[^\s@]{2,}$""")
 
     fun normalizeHandle(raw: String): String =
         raw.trim().removePrefix("@").lowercase(Locale.US)
@@ -84,6 +86,12 @@ object AccountValidation {
 
     fun isValidInviteCode(raw: String): Boolean =
         INVITE_CODE_REGEX.matches(raw.trim().uppercase(Locale.US))
+
+    fun isValidEmail(raw: String): Boolean =
+        EMAIL_REGEX.matches(raw.trim().lowercase(Locale.US))
+
+    fun isValidSixDigitCode(raw: String): Boolean =
+        raw.filter { it.isDigit() }.length == 6
 }
 
 /**
@@ -104,6 +112,7 @@ class AccountSyncRepository(context: Context) {
         private const val KEY_HANDLE = "user_handle"
         private const val KEY_DISPLAY_NAME = "user_display_name"
         private const val KEY_EMAIL = "user_email"
+        private const val KEY_EMAIL_VERIFIED = "user_email_verified"
         private const val KEY_INVITE_CODE = "user_invite_code"
         private const val KEY_TIER = "user_tier"
         private const val KEY_LAST_SYNC_AT = "last_sync_at"
@@ -137,6 +146,7 @@ class AccountSyncRepository(context: Context) {
             email = prefs.getString(KEY_EMAIL, null),
             inviteCode = inviteCode,
             tier = prefs.getString(KEY_TIER, "free") ?: "free",
+            emailVerified = prefs.getBoolean(KEY_EMAIL_VERIFIED, false),
             lastSyncAt = prefs.getLong(KEY_LAST_SYNC_AT, 0L),
             lastSyncDevice = prefs.getString(KEY_LAST_SYNC_DEVICE, "") ?: ""
         )
@@ -154,6 +164,7 @@ class AccountSyncRepository(context: Context) {
             email = if (userObj.isNull("email")) null else userObj.optString("email", "").ifBlank { null },
             inviteCode = userObj.getString("inviteCode"),
             tier = userObj.optString("tier", "free"),
+            emailVerified = userObj.optBoolean("emailVerified", false),
             lastSyncAt = lastSyncAt,
             lastSyncDevice = lastSyncDevice
         )
@@ -161,6 +172,7 @@ class AccountSyncRepository(context: Context) {
             .putString(KEY_HANDLE, account.handle)
             .putString(KEY_DISPLAY_NAME, account.displayName)
             .putString(KEY_EMAIL, account.email)
+            .putBoolean(KEY_EMAIL_VERIFIED, account.emailVerified)
             .putString(KEY_INVITE_CODE, account.inviteCode)
             .putString(KEY_TIER, account.tier)
             .putLong(KEY_LAST_SYNC_AT, lastSyncAt)
@@ -315,6 +327,95 @@ class AccountSyncRepository(context: Context) {
     suspend fun deleteAccount(): Result<Unit> {
         return apiRequest("/account", "DELETE").map {
             clearLocalSession()
+        }
+    }
+
+    suspend fun sendVerificationCode(email: String? = null): Result<String> {
+        val cleanEmail = email?.trim()?.lowercase(Locale.US)?.ifBlank { null }
+        if (cleanEmail != null && !AccountValidation.isValidEmail(cleanEmail)) {
+            return Result.failure(Exception("Please enter a valid email address."))
+        }
+        val body = JSONObject().apply {
+            if (cleanEmail != null) put("email", cleanEmail)
+        }
+        return apiRequest("/auth/email/send-code", "POST", body).map { res ->
+            val sentTo = res.optString("email", cleanEmail ?: _currentAccount.value?.email.orEmpty())
+            if (sentTo.isNotBlank()) {
+                val prev = _currentAccount.value
+                if (prev != null && !prev.email.equals(sentTo, ignoreCase = true)) {
+                    prefs.edit()
+                        .putString(KEY_EMAIL, sentTo)
+                        .putBoolean(KEY_EMAIL_VERIFIED, false)
+                        .apply()
+                    _currentAccount.value = prev.copy(email = sentTo, emailVerified = false)
+                }
+            }
+            sentTo
+        }
+    }
+
+    suspend fun verifyEmailCode(code: String): Result<CrossThreadsAccount> {
+        val digits = code.filter { it.isDigit() }
+        if (!AccountValidation.isValidSixDigitCode(digits)) {
+            return Result.failure(Exception("Enter the 6-digit code from your email."))
+        }
+        return apiRequest("/auth/email/verify", "POST", JSONObject().put("code", digits)).map { res ->
+            val prev = _currentAccount.value
+            saveSession(
+                token = null,
+                userObj = res.getJSONObject("user"),
+                lastSyncAt = prev?.lastSyncAt ?: 0L,
+                lastSyncDevice = prev?.lastSyncDevice.orEmpty()
+            )
+            _currentAccount.value!!
+        }
+    }
+
+    suspend fun requestPassphraseReset(identifier: String): Result<String> {
+        val clean = identifier.trim()
+        if (clean.isBlank()) {
+            return Result.failure(Exception("Enter your @handle or recovery email."))
+        }
+        return apiRequest(
+            path = "/auth/forgot-passphrase",
+            method = "POST",
+            body = JSONObject().put("identifier", clean),
+            requireAuth = false
+        ).map { res ->
+            res.optString("message", "If a matching recovery email exists, a 6-digit code was sent.")
+        }
+    }
+
+    suspend fun resetPassphrase(
+        identifier: String,
+        code: String,
+        newPassphrase: String
+    ): Result<CrossThreadsAccount> {
+        val clean = identifier.trim()
+        val digits = code.filter { it.isDigit() }
+        if (clean.isBlank()) {
+            return Result.failure(Exception("Enter your @handle or recovery email."))
+        }
+        if (!AccountValidation.isValidSixDigitCode(digits)) {
+            return Result.failure(Exception("Enter the 6-digit code from your email."))
+        }
+        if (!AccountValidation.isValidPassphrase(newPassphrase)) {
+            return Result.failure(Exception("New passphrase must be at least 6 characters."))
+        }
+        val body = JSONObject().apply {
+            put("identifier", clean)
+            put("code", digits)
+            put("newPassphrase", newPassphrase)
+        }
+        return apiRequest("/auth/reset-passphrase", "POST", body, requireAuth = false).map { res ->
+            saveSession(
+                token = res.getString("token"),
+                userObj = res.getJSONObject("user"),
+                lastSyncAt = res.optLong("lastSyncAt", 0L),
+                lastSyncDevice = res.optString("lastSyncDevice", "")
+            )
+            _badgeCount.value = res.optInt("unreadInboxCount", 0) + res.optInt("pendingRequestsCount", 0)
+            _currentAccount.value!!
         }
     }
 

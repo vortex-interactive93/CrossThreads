@@ -49,6 +49,16 @@ class AccountAndBillingLogicTest {
         assertFalse(AccountValidation.isValidInviteCode("CT-123"))
         assertFalse(AccountValidation.isValidInviteCode("XX-1234"))
         assertFalse(AccountValidation.isValidInviteCode("CT-12-4"))
+
+        assertTrue(AccountValidation.isValidEmail("support@crossthreads.app"))
+        assertTrue(AccountValidation.isValidEmail("  Thomas+bible@Example.COM "))
+        assertFalse(AccountValidation.isValidEmail("not-an-email"))
+        assertFalse(AccountValidation.isValidEmail("a@b"))
+
+        assertTrue(AccountValidation.isValidSixDigitCode("482916"))
+        assertTrue(AccountValidation.isValidSixDigitCode("482-916"))
+        assertFalse(AccountValidation.isValidSixDigitCode("12345"))
+        assertFalse(AccountValidation.isValidSixDigitCode("1234567"))
     }
 
     @Test

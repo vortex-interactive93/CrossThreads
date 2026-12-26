@@ -41,6 +41,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Inbox
+import androidx.compose.material.icons.filled.MarkEmailRead
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PersonAdd
@@ -150,6 +151,16 @@ fun AccountAndFriendsSheet(
     var pendingReportFriend by remember { mutableStateOf<FriendRecord?>(null) }
     var pendingBlockFriend by remember { mutableStateOf<FriendRecord?>(null) }
 
+    var verifyCodeInput by remember { mutableStateOf("") }
+    var addRecoveryEmailInput by remember { mutableStateOf("") }
+    var showForgotDialog by remember { mutableStateOf(false) }
+    var forgotStep by remember { mutableIntStateOf(0) } // 0 = enter handle/email, 1 = enter 6-digit code + new passphrase
+    var forgotIdentifier by remember { mutableStateOf("") }
+    var forgotCode by remember { mutableStateOf("") }
+    var forgotNewPassphrase by remember { mutableStateOf("") }
+    var forgotFeedback by remember { mutableStateOf<String?>(null) }
+    var forgotBusy by remember { mutableStateOf(false) }
+
     suspend fun reloadSocialData() {
         if (!accountRepo.isSignedIn) return
         accountRepo.refreshProfile()
@@ -171,7 +182,11 @@ fun AccountAndFriendsSheet(
             isBusy = false
             result.onSuccess { acct ->
                 passphraseInput = ""
-                statusMessage = "Welcome, ${acct.displayName}! Your invite code is ${acct.inviteCode}."
+                statusMessage = if (isCreateMode && !acct.email.isNullOrBlank() && !acct.emailVerified) {
+                    "Welcome, ${acct.displayName}! We emailed a 6-digit verification code to ${acct.email}."
+                } else {
+                    "Welcome, ${acct.displayName}! Your invite code is ${acct.inviteCode}."
+                }
                 reloadSocialData()
             }.onFailure { err ->
                 errorMessage = err.message
@@ -453,7 +468,7 @@ fun AccountAndFriendsSheet(
                                             onValueChange = { emailInput = it },
                                             label = { Text("Email (optional)") },
                                             supportingText = {
-                                                Text("Saved for future recovery · No verification email sent yet")
+                                                Text("Optional · We'll email a 6-digit code to verify for recovery")
                                             },
                                             singleLine = true,
                                             keyboardOptions = KeyboardOptions(
@@ -534,6 +549,31 @@ fun AccountAndFriendsSheet(
                                             )
                                         }
                                     }
+
+                                    if (!isCreateMode) {
+                                        Box(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            TextButton(
+                                                onClick = {
+                                                    forgotIdentifier = handleInput.trim()
+                                                    forgotCode = ""
+                                                    forgotNewPassphrase = ""
+                                                    forgotFeedback = null
+                                                    forgotStep = 0
+                                                    showForgotDialog = true
+                                                }
+                                            ) {
+                                                Text(
+                                                    text = "Forgot passphrase?",
+                                                    color = AntiqueGold,
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    fontWeight = FontWeight.SemiBold
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
 
@@ -606,6 +646,20 @@ fun AccountAndFriendsSheet(
                                                         }
                                                     }
                                                 }
+                                                if (acct.email != null && acct.emailVerified) {
+                                                    Row(
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                                    ) {
+                                                        Icon(Icons.Default.MarkEmailRead, contentDescription = null, tint = AntiqueGold, modifier = Modifier.size(16.dp))
+                                                        Text(
+                                                            text = "Verified · ${acct.email}",
+                                                            style = MaterialTheme.typography.labelSmall,
+                                                            fontWeight = FontWeight.SemiBold,
+                                                            color = MaterialTheme.colorScheme.onSurface
+                                                        )
+                                                    }
+                                                }
                                                 if (billingRepo.isFoundingReader2026) {
                                                     Row(
                                                         verticalAlignment = Alignment.CenterVertically,
@@ -625,6 +679,160 @@ fun AccountAndFriendsSheet(
                                                     style = MaterialTheme.typography.labelSmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                                 )
+                                            }
+                                        }
+                                    }
+
+                                    if (!acct.emailVerified) {
+                                        item(key = "acct_email_verification_card") {
+                                            Surface(
+                                                shape = RoundedCornerShape(16.dp),
+                                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                                border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.48f)),
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Column(
+                                                    modifier = Modifier.padding(14.dp),
+                                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                                ) {
+                                                    Row(
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                                    ) {
+                                                        Icon(
+                                                            imageVector = Icons.Default.MarkEmailRead,
+                                                            contentDescription = null,
+                                                            tint = AntiqueGold,
+                                                            modifier = Modifier.size(18.dp)
+                                                        )
+                                                        Text(
+                                                            text = if (acct.email.isNullOrBlank()) {
+                                                                "Add a Recovery Email (Optional)"
+                                                            } else {
+                                                                "Verify Your Email"
+                                                            },
+                                                            style = MaterialTheme.typography.titleSmall,
+                                                            fontWeight = FontWeight.Bold,
+                                                            color = MaterialTheme.colorScheme.onSurface
+                                                        )
+                                                    }
+
+                                                    if (acct.email.isNullOrBlank()) {
+                                                        Text(
+                                                            text = "Verify an email so you can reset your passphrase anytime if you switch devices.",
+                                                            style = MaterialTheme.typography.bodySmall,
+                                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                        )
+                                                        OutlinedTextField(
+                                                            value = addRecoveryEmailInput,
+                                                            onValueChange = { addRecoveryEmailInput = it },
+                                                            label = { Text("Email address") },
+                                                            singleLine = true,
+                                                            keyboardOptions = KeyboardOptions(
+                                                                keyboardType = KeyboardType.Email,
+                                                                autoCorrectEnabled = false,
+                                                                imeAction = ImeAction.Done
+                                                            ),
+                                                            shape = RoundedCornerShape(12.dp),
+                                                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = AntiqueGold),
+                                                            modifier = Modifier.fillMaxWidth()
+                                                        )
+                                                        Button(
+                                                            onClick = {
+                                                                isBusy = true
+                                                                errorMessage = null
+                                                                statusMessage = null
+                                                                scope.launch {
+                                                                    val res = accountRepo.sendVerificationCode(addRecoveryEmailInput)
+                                                                    isBusy = false
+                                                                    res.onSuccess { sentTo ->
+                                                                        statusMessage = "Sent a 6-digit verification code to $sentTo!"
+                                                                    }.onFailure { err -> errorMessage = err.message }
+                                                                }
+                                                            },
+                                                            enabled = !isBusy && AccountValidation.isValidEmail(addRecoveryEmailInput),
+                                                            shape = RoundedCornerShape(12.dp),
+                                                            colors = ButtonDefaults.buttonColors(
+                                                                containerColor = AntiqueGold,
+                                                                contentColor = Color(0xFF121212)
+                                                            ),
+                                                            modifier = Modifier.fillMaxWidth()
+                                                        ) {
+                                                            Text("Send 6-Digit Code", fontWeight = FontWeight.Bold)
+                                                        }
+                                                    } else {
+                                                        Text(
+                                                            text = "Enter the 6-digit code sent to ${acct.email} (expires in 15 min).",
+                                                            style = MaterialTheme.typography.bodySmall,
+                                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                        )
+                                                        OutlinedTextField(
+                                                            value = verifyCodeInput,
+                                                            onValueChange = { raw ->
+                                                                verifyCodeInput = raw.filter { it.isDigit() }.take(6)
+                                                            },
+                                                            label = { Text("6-digit verification code") },
+                                                            singleLine = true,
+                                                            keyboardOptions = KeyboardOptions(
+                                                                keyboardType = KeyboardType.Number,
+                                                                autoCorrectEnabled = false,
+                                                                imeAction = ImeAction.Done
+                                                            ),
+                                                            shape = RoundedCornerShape(12.dp),
+                                                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = AntiqueGold),
+                                                            modifier = Modifier.fillMaxWidth()
+                                                        )
+                                                        Row(
+                                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                            modifier = Modifier.fillMaxWidth()
+                                                        ) {
+                                                            Button(
+                                                                onClick = {
+                                                                    isBusy = true
+                                                                    errorMessage = null
+                                                                    statusMessage = null
+                                                                    scope.launch {
+                                                                        val res = accountRepo.verifyEmailCode(verifyCodeInput)
+                                                                        isBusy = false
+                                                                        res.onSuccess {
+                                                                            verifyCodeInput = ""
+                                                                            statusMessage = "Email verified! Recovery is now active."
+                                                                        }.onFailure { err -> errorMessage = err.message }
+                                                                    }
+                                                                },
+                                                                enabled = !isBusy && AccountValidation.isValidSixDigitCode(verifyCodeInput),
+                                                                shape = RoundedCornerShape(12.dp),
+                                                                colors = ButtonDefaults.buttonColors(
+                                                                    containerColor = AntiqueGold,
+                                                                    contentColor = Color(0xFF121212)
+                                                                ),
+                                                                modifier = Modifier.weight(1f)
+                                                            ) {
+                                                                Text("Verify Code", fontWeight = FontWeight.Bold)
+                                                            }
+                                                            OutlinedButton(
+                                                                onClick = {
+                                                                    isBusy = true
+                                                                    errorMessage = null
+                                                                    statusMessage = null
+                                                                    scope.launch {
+                                                                        val res = accountRepo.sendVerificationCode()
+                                                                        isBusy = false
+                                                                        res.onSuccess { sentTo ->
+                                                                            statusMessage = "Fresh 6-digit code sent to $sentTo!"
+                                                                        }.onFailure { err -> errorMessage = err.message }
+                                                                    }
+                                                                },
+                                                                enabled = !isBusy,
+                                                                shape = RoundedCornerShape(12.dp),
+                                                                border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f)),
+                                                                modifier = Modifier.weight(1f)
+                                                            ) {
+                                                                Text("Resend Code", color = AntiqueGold, fontWeight = FontWeight.SemiBold)
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -1042,6 +1250,104 @@ fun AccountAndFriendsSheet(
             },
             dismissButton = {
                 TextButton(onClick = { pendingReportFriend = null }) { Text("Cancel") }
+            }
+        )
+    }
+
+    if (showForgotDialog) {
+        AlertDialog(
+            onDismissRequest = { if (!forgotBusy) showForgotDialog = false },
+            title = { Text(if (forgotStep == 0) "Reset Passphrase" else "Enter 6-Digit Reset Code") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (forgotStep == 0) {
+                        Text(
+                            text = "Enter your @handle or recovery email. If a recovery email is on file, we'll send a 6-digit reset code.",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        OutlinedTextField(
+                            value = forgotIdentifier,
+                            onValueChange = { forgotIdentifier = it },
+                            label = { Text("@handle or recovery email") },
+                            singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    } else {
+                        Text(
+                            text = "Enter the 6-digit code from your email and choose a new passphrase (6+ characters).",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        OutlinedTextField(
+                            value = forgotCode,
+                            onValueChange = { raw -> forgotCode = raw.filter { it.isDigit() }.take(6) },
+                            label = { Text("6-digit code") },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        OutlinedTextField(
+                            value = forgotNewPassphrase,
+                            onValueChange = { forgotNewPassphrase = it },
+                            label = { Text("New passphrase (6+ chars)") },
+                            visualTransformation = PasswordVisualTransformation(),
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    forgotFeedback?.let { msg ->
+                        Text(msg, style = MaterialTheme.typography.labelSmall, color = AntiqueGold)
+                    }
+                }
+            },
+            confirmButton = {
+                if (forgotStep == 0) {
+                    Button(
+                        onClick = {
+                            forgotBusy = true
+                            forgotFeedback = null
+                            scope.launch {
+                                val res = accountRepo.requestPassphraseReset(forgotIdentifier)
+                                forgotBusy = false
+                                res.onSuccess { msg ->
+                                    forgotFeedback = msg
+                                    forgotStep = 1
+                                }.onFailure { err ->
+                                    forgotFeedback = err.message
+                                }
+                            }
+                        },
+                        enabled = !forgotBusy && forgotIdentifier.isNotBlank(),
+                        colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold, contentColor = Color(0xFF121212))
+                    ) { Text("Send Code", fontWeight = FontWeight.Bold) }
+                } else {
+                    Button(
+                        onClick = {
+                            forgotBusy = true
+                            forgotFeedback = null
+                            scope.launch {
+                                val res = accountRepo.resetPassphrase(forgotIdentifier, forgotCode, forgotNewPassphrase)
+                                forgotBusy = false
+                                res.onSuccess { acct ->
+                                    showForgotDialog = false
+                                    passphraseInput = ""
+                                    statusMessage = "Passphrase updated! Welcome back, ${acct.displayName}."
+                                    reloadSocialData()
+                                }.onFailure { err ->
+                                    forgotFeedback = err.message
+                                }
+                            }
+                        },
+                        enabled = !forgotBusy && AccountValidation.isValidSixDigitCode(forgotCode) && AccountValidation.isValidPassphrase(forgotNewPassphrase),
+                        colors = ButtonDefaults.buttonColors(containerColor = AntiqueGold, contentColor = Color(0xFF121212))
+                    ) { Text("Reset & Sign In", fontWeight = FontWeight.Bold) }
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { if (!forgotBusy) showForgotDialog = false }) { Text("Cancel") }
             }
         )
     }
