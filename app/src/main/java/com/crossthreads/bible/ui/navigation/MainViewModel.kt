@@ -36,7 +36,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val studyTrailRepo = container.studyTrailRepository
 
     val audioController: BibleAudioController = BibleAudioController(application, container.audioPreferences)
-    val soundscapeController: AmbientSoundscapeController = AmbientSoundscapeController(container.audioPreferences)
+    val soundscapeController: AmbientSoundscapeController = AmbientSoundscapeController(application, container.audioPreferences)
 
     init {
         audioController.onSleepTimerFinished = {
