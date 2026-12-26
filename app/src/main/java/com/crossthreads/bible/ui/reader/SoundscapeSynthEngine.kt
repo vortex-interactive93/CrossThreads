@@ -14,7 +14,7 @@ enum class AmbientSoundscape(
     OFF("OFF", "Silence", "No ambient atmosphere"),
     SOFT_RAIN("SOFT_RAIN", "Soft Rain", "Gentle rain on the scriptorium roof"),
     WARM_HEARTH("WARM_HEARTH", "Candlelit Hearth", "Warm low ember rumble & subtle crackle"),
-    SCRIPTORIUM_PAD("SCRIPTORIUM_PAD", "Peaceful Pad", "Resonant D-major drone for quiet time"),
+    SCRIPTORIUM_PAD("SCRIPTORIUM_PAD", "Peaceful Pad", "Warm, soothing ambient pad for quiet prayer"),
     QUIET_STREAM("QUIET_STREAM", "Quiet Stream", "Soft flowing water & meadow breeze");
 
     companion object {

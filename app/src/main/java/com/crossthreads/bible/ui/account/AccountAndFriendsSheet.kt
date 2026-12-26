@@ -27,6 +27,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.automirrored.filled.MenuBook
@@ -44,6 +46,8 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.AlertDialog
@@ -76,12 +80,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.crossthreads.bible.data.model.BibleVerse
+import com.crossthreads.bible.data.repository.AccountValidation
 import com.crossthreads.bible.data.repository.FriendRecord
 import com.crossthreads.bible.data.repository.FriendsSnapshot
 import com.crossthreads.bible.data.repository.VerseInboxItem
@@ -128,6 +136,7 @@ fun AccountAndFriendsSheet(
     var displayNameInput by remember { mutableStateOf("") }
     var emailInput by remember { mutableStateOf("") }
     var passphraseInput by remember { mutableStateOf("") }
+    var showPassphrase by remember { mutableStateOf(false) }
 
     var isBusy by remember { mutableStateOf(false) }
     var statusMessage by remember { mutableStateOf<String?>(null) }
@@ -146,6 +155,28 @@ fun AccountAndFriendsSheet(
         accountRepo.refreshProfile()
         accountRepo.fetchFriends().onSuccess { friendsSnapshot = it }
         accountRepo.fetchInbox().onSuccess { inboxItems = it }
+    }
+
+    fun submitAuthForm() {
+        if (isBusy) return
+        isBusy = true
+        errorMessage = null
+        statusMessage = null
+        scope.launch {
+            val result = if (isCreateMode) {
+                accountRepo.register(handleInput, displayNameInput, passphraseInput, emailInput)
+            } else {
+                accountRepo.login(handleInput, passphraseInput)
+            }
+            isBusy = false
+            result.onSuccess { acct ->
+                passphraseInput = ""
+                statusMessage = "Welcome, ${acct.displayName}! Your invite code is ${acct.inviteCode}."
+                reloadSocialData()
+            }.onFailure { err ->
+                errorMessage = err.message
+            }
+        }
     }
 
     LaunchedEffect(account?.id) {
@@ -380,7 +411,26 @@ fun AccountAndFriendsSheet(
                                         onValueChange = { handleInput = it },
                                         label = { Text("Handle (e.g. thomas)") },
                                         prefix = { Text("@", color = AntiqueGold) },
+                                        supportingText = if (isCreateMode) {
+                                            {
+                                                Text(
+                                                    text = "3–20 lowercase letters, numbers, or _",
+                                                    color = if (handleInput.isNotBlank() && AccountValidation.isValidHandle(handleInput)) {
+                                                        AntiqueGold
+                                                    } else {
+                                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                                    }
+                                                )
+                                            }
+                                        } else {
+                                            null
+                                        },
                                         singleLine = true,
+                                        keyboardOptions = KeyboardOptions(
+                                            keyboardType = KeyboardType.Ascii,
+                                            autoCorrectEnabled = false,
+                                            imeAction = ImeAction.Next
+                                        ),
                                         shape = RoundedCornerShape(14.dp),
                                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = AntiqueGold),
                                         modifier = Modifier.fillMaxWidth()
@@ -391,6 +441,9 @@ fun AccountAndFriendsSheet(
                                             onValueChange = { displayNameInput = it },
                                             label = { Text("Display Name") },
                                             singleLine = true,
+                                            keyboardOptions = KeyboardOptions(
+                                                imeAction = ImeAction.Next
+                                            ),
                                             shape = RoundedCornerShape(14.dp),
                                             colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = AntiqueGold),
                                             modifier = Modifier.fillMaxWidth()
@@ -400,6 +453,11 @@ fun AccountAndFriendsSheet(
                                             onValueChange = { emailInput = it },
                                             label = { Text("Email (optional)") },
                                             singleLine = true,
+                                            keyboardOptions = KeyboardOptions(
+                                                keyboardType = KeyboardType.Email,
+                                                autoCorrectEnabled = false,
+                                                imeAction = ImeAction.Next
+                                            ),
                                             shape = RoundedCornerShape(14.dp),
                                             colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = AntiqueGold),
                                             modifier = Modifier.fillMaxWidth()
@@ -409,34 +467,48 @@ fun AccountAndFriendsSheet(
                                         value = passphraseInput,
                                         onValueChange = { passphraseInput = it },
                                         label = { Text("Passphrase (6+ characters)") },
-                                        visualTransformation = PasswordVisualTransformation(),
+                                        visualTransformation = if (showPassphrase) {
+                                            VisualTransformation.None
+                                        } else {
+                                            PasswordVisualTransformation()
+                                        },
+                                        trailingIcon = {
+                                            IconButton(onClick = { showPassphrase = !showPassphrase }) {
+                                                Icon(
+                                                    imageVector = if (showPassphrase) {
+                                                        Icons.Default.VisibilityOff
+                                                    } else {
+                                                        Icons.Default.Visibility
+                                                    },
+                                                    contentDescription = if (showPassphrase) {
+                                                        "Hide passphrase"
+                                                    } else {
+                                                        "Show passphrase"
+                                                    },
+                                                    tint = if (showPassphrase) {
+                                                        AntiqueGold
+                                                    } else {
+                                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                                    }
+                                                )
+                                            }
+                                        },
                                         singleLine = true,
+                                        keyboardOptions = KeyboardOptions(
+                                            keyboardType = KeyboardType.Password,
+                                            autoCorrectEnabled = false,
+                                            imeAction = ImeAction.Done
+                                        ),
+                                        keyboardActions = KeyboardActions(
+                                            onDone = { submitAuthForm() }
+                                        ),
                                         shape = RoundedCornerShape(14.dp),
                                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = AntiqueGold),
                                         modifier = Modifier.fillMaxWidth()
                                     )
 
                                     Button(
-                                        onClick = {
-                                            isBusy = true
-                                            errorMessage = null
-                                            statusMessage = null
-                                            scope.launch {
-                                                val result = if (isCreateMode) {
-                                                    accountRepo.register(handleInput, displayNameInput, passphraseInput, emailInput)
-                                                } else {
-                                                    accountRepo.login(handleInput, passphraseInput)
-                                                }
-                                                isBusy = false
-                                                result.onSuccess { acct ->
-                                                    passphraseInput = ""
-                                                    statusMessage = "Welcome, ${acct.displayName}! Your invite code is ${acct.inviteCode}."
-                                                    reloadSocialData()
-                                                }.onFailure { err ->
-                                                    errorMessage = err.message
-                                                }
-                                            }
-                                        },
+                                        onClick = { submitAuthForm() },
                                         enabled = !isBusy,
                                         shape = RoundedCornerShape(14.dp),
                                         colors = ButtonDefaults.buttonColors(

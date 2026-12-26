@@ -132,7 +132,7 @@ fun AboutScriptoriumDialog(
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Version $versionName · 100% Free & Ad-Free",
+                                    text = "Version $versionName · Core Scripture Free & Ad-Free",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = AntiqueGold
                                 )
@@ -176,7 +176,7 @@ fun AboutScriptoriumDialog(
                                         color = AntiqueGold
                                     )
                                     Text(
-                                        text = "CrossThreads is built to help believers read, hear, and trace the unified story of Scripture without subscriptions, ads, or distractions.",
+                                        text = "CrossThreads is built to help believers read, hear, and trace the unified story of Scripture—with all core Bible reading, studio audio streaming, cross-threads, and study tools 100% free and ad-free, supported optionally by Scriptorium+.",
                                         style = MaterialTheme.typography.bodyMedium.copy(
                                             fontFamily = ScriptureFontFamily,
                                             lineHeight = 22.sp

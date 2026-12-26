@@ -241,14 +241,22 @@ class ScriptoriumBillingRepository(context: Context) : PurchasesUpdatedListener 
         _statusMessage.value = null
         val client = billingClient
         if (client == null || !client.isReady) {
-            _statusMessage.value = "Store plans activate automatically once configured in Google Play Console."
+            _statusMessage.value = if (!ENFORCE_PLUS_GATES) {
+                "Early Access is active — all Scriptorium+ perks are already unlocked for you! Optional store plans go live automatically after Google Play launch."
+            } else {
+                "Connecting to Google Play Store. Please try again in a moment."
+            }
             ensureConnected()
             return
         }
 
         val details = productDetailsMap[sku]
         if (details == null) {
-            _statusMessage.value = "This plan (${sku.productId}) is ready to activate in Google Play Console."
+            _statusMessage.value = if (!ENFORCE_PLUS_GATES) {
+                "Early Access is active — all Scriptorium+ perks are already unlocked for you! Optional store plans go live automatically once activated in Google Play."
+            } else {
+                "This plan is not yet available on Google Play. Please try again shortly."
+            }
             queryAllProducts()
             return
         }

@@ -603,7 +603,7 @@ fun HomeScreen(
                                 maxLines = 1
                             )
                             Text(
-                                text = "SM-2 studio",
+                                text = "Verse memory cards",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontSize = 10.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,

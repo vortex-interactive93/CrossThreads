@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.MenuBook
@@ -75,6 +77,8 @@ fun SearchScreen(
     var results by remember { mutableStateOf<List<SearchVerseResult>>(emptyList()) }
     var isSearching by remember { mutableStateOf(false) }
     var showLexiconSheet by remember { mutableStateOf(false) }
+    var lexiconInitialTab by remember { mutableIntStateOf(0) }
+    var lexiconInitialQuery by remember { mutableStateOf("") }
     var showSearchGuide by remember { mutableStateOf(false) }
     var tipRefreshTrigger by remember { mutableIntStateOf(0) }
     val showSearchQuickTip = remember(tipRefreshTrigger) {
@@ -193,7 +197,11 @@ fun SearchScreen(
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    IconButton(onClick = { showLexiconSheet = true }) {
+                    IconButton(onClick = {
+                        lexiconInitialTab = 0
+                        lexiconInitialQuery = ""
+                        showLexiconSheet = true
+                    }) {
                         Icon(
                             imageVector = Icons.Default.Translate,
                             contentDescription = "Hebrew and Greek Lexicon",
@@ -282,10 +290,12 @@ fun SearchScreen(
             )
 
             if (searchQuery.trim().isEmpty()) {
-                // Recent Searches & Popular Suggestions
+                // Recent Searches, Popular Suggestions, Guides, Dictionary & Classic Chapters
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(bottom = 24.dp)
                         .scriptoriumScrollStabilizer(),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
@@ -334,7 +344,10 @@ fun SearchScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                items(recentSearches) { query ->
+                                items(
+                                    items = recentSearches,
+                                    key = { query -> "recent_$query" }
+                                ) { query ->
                                     Surface(
                                         onClick = { searchQuery = query },
                                         shape = RoundedCornerShape(12.dp),
@@ -367,7 +380,10 @@ fun SearchScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            items(starterSuggestions) { suggestion ->
+                            items(
+                                items = starterSuggestions,
+                                key = { suggestion -> "starter_$suggestion" }
+                            ) { suggestion ->
                                 Surface(
                                     onClick = { searchQuery = suggestion },
                                     shape = RoundedCornerShape(12.dp),
@@ -445,6 +461,163 @@ fun SearchScreen(
                                     onNavigateToVerse(bookId, ch, v)
                                 }
                             )
+                        }
+                    }
+
+                    // Plain-English Dictionary & Strong's Roots Discovery Card
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.35f)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                                    contentDescription = "Dictionary",
+                                    tint = AntiqueGold,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = "PLAIN-ENGLISH DICTIONARY & ROOTS",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AntiqueGold,
+                                    letterSpacing = 1.sp
+                                )
+                            }
+
+                            Text(
+                                text = "166 everyday explanations with 1-tap spoken pronunciations + 14,197 Strong's Greek & Hebrew roots — 100% offline.",
+                                style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+
+                            val quickTerms = listOf("Grace", "Covenant", "Abba", "Selah", "Atonement", "Shalom")
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                items(
+                                    items = quickTerms,
+                                    key = { term -> "dict_quick_$term" }
+                                ) { term ->
+                                    Surface(
+                                        onClick = {
+                                            lexiconInitialTab = 0
+                                            lexiconInitialQuery = term
+                                            showLexiconSheet = true
+                                        },
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = AntiqueGold.copy(alpha = 0.14f),
+                                        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.4f))
+                                    ) {
+                                        Text(
+                                            text = term,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = AntiqueGold,
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                                        )
+                                    }
+                                }
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                OutlinedButton(
+                                    onClick = {
+                                        lexiconInitialTab = 0
+                                        lexiconInitialQuery = ""
+                                        showLexiconSheet = true
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f)),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(
+                                        text = "Browse Dictionary",
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = AntiqueGold,
+                                        maxLines = 1
+                                    )
+                                }
+                                OutlinedButton(
+                                    onClick = {
+                                        lexiconInitialTab = 1
+                                        lexiconInitialQuery = ""
+                                        showLexiconSheet = true
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(
+                                        text = "Greek & Hebrew",
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // Classic Chapters Quick Jump
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = "CLASSIC CHAPTERS TO START",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            letterSpacing = 1.sp
+                        )
+
+                        val classicChapters = listOf(
+                            Triple("PSA", 23, "Psalm 23"),
+                            Triple("JHN", 1, "John 1"),
+                            Triple("ROM", 8, "Romans 8"),
+                            Triple("1CO", 13, "1 Cor 13"),
+                            Triple("ISA", 53, "Isaiah 53"),
+                            Triple("GEN", 1, "Genesis 1")
+                        )
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            items(
+                                items = classicChapters,
+                                key = { item -> "classic_${item.first}_${item.second}" }
+                            ) { (bookId, chapter, label) ->
+                                Surface(
+                                    onClick = { onNavigateToVerse(bookId, chapter, 1) },
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                                ) {
+                                    Text(
+                                        text = label,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -639,21 +812,30 @@ fun SearchScreen(
     if (showLexiconSheet) {
         WordStudySheet(
             anchorVerse = null,
+            initialTab = lexiconInitialTab,
+            initialDictionaryQuery = lexiconInitialQuery,
             onJumpToVerse = { bId, ch, v, _ ->
                 onNavigateToVerse(bId, ch, v)
             },
             onSearchWordInBible = { word ->
                 searchQuery = word
             },
-            onDismissRequest = { showLexiconSheet = false }
+            onDismissRequest = {
+                showLexiconSheet = false
+                lexiconInitialQuery = ""
+            }
         )
     }
 
     if (showSearchGuide) {
         SectionGuideSheet(
             initialSection = GuideSection.SEARCH,
-            primaryActionLabel = "Open Hebrew & Greek Lexicon",
-            onPrimaryAction = { showLexiconSheet = true },
+            primaryActionLabel = "Open Dictionary & Lexicon",
+            onPrimaryAction = {
+                lexiconInitialTab = 0
+                lexiconInitialQuery = ""
+                showLexiconSheet = true
+            },
             onResetTips = {
                 readerPrefs.resetAllSectionTips()
                 tipRefreshTrigger++

@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Search
@@ -150,6 +151,12 @@ private fun stepsForSection(section: GuideSection): List<GuideStep> = when (sect
             icon = Icons.Default.Psychology,
             title = "Memory Studio & Quick Tiles",
             description = "Jump straight into Scripture memorization, Saved Hub, Trivia, or home-screen Widgets in one tap."
+        ),
+        GuideStep(
+            id = "account_friends",
+            icon = Icons.Default.Person,
+            title = "Optional Account, Cloud Sync & Friends",
+            description = "Tap the person icon at the top right to optionally back up your notes to the cloud, add friends by invite code, or share verses privately."
         )
     )
 
@@ -268,8 +275,8 @@ private fun stepsForSection(section: GuideSection): List<GuideStep> = when (sect
         GuideStep(
             id = "backup",
             icon = Icons.Default.Download,
-            title = "Offline Backup & PDF Export",
-            description = "Use Export Backup to save a private JSON copy anytime, or Export PDF to print and share your study notebook."
+            title = "Offline Backup, Cloud Sync & PDF",
+            description = "Use Export Backup for a private local JSON file, Export PDF for a printable notebook, or optional Cloud Sync to move your study across devices."
         )
     )
 }

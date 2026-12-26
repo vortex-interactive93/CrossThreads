@@ -23,6 +23,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -33,6 +35,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -195,6 +198,7 @@ fun IntersectionsPaneContent(
     var wordStudyInitialDictQuery by remember { mutableStateOf("") }
     var showJournalDialog by remember { mutableStateOf(false) }
     var showAskDialog by remember { mutableStateOf(false) }
+    var showThreadLegend by remember { mutableStateOf(false) }
 
     val filteredThreads = remember(connectedVerses, selectedThreadTestament) {
         when (selectedThreadTestament) {
@@ -404,13 +408,26 @@ fun IntersectionsPaneContent(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "CONNECTED THREADS (${connectedVerses.size})",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = "CONNECTED THREADS (${connectedVerses.size})",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Icon(
+                        imageVector = Icons.Default.Info,
+                        contentDescription = "How Threads Are Classified",
+                        tint = AntiqueGold.copy(alpha = 0.8f),
+                        modifier = Modifier
+                            .size(15.dp)
+                            .clickable { showThreadLegend = true }
+                    )
+                }
 
                 if (connectedVerses.isNotEmpty()) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -602,6 +619,54 @@ fun IntersectionsPaneContent(
                 onJumpToVerse(bId, ch, vNum, "${bId.uppercase(Locale.US)} $ch:$vNum")
             },
             onDismissRequest = { showSceneDetailInSheet = false }
+        )
+    }
+
+    if (showThreadLegend) {
+        AlertDialog(
+            onDismissRequest = { showThreadLegend = false },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = {
+                Text(
+                    text = "How Threads Are Classified",
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "CrossThreads distinguishes verbatim quotations from echoes, parallels, and thematic connections:",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    listOf(
+                        "Direct OT Quote / Quoted in NT" to "Verbatim multi-word wording shared across Old and New Testaments (5+ matching words in sequence).",
+                        "OT Allusion / NT Echo" to "Strong cross-testament verbal echo or shared phrase pointing back or forward.",
+                        "Gospel / OT / NT Parallel" to "Same event, law, prophecy, or teaching recounted in parallel passages.",
+                        "Thematic Link" to "Shared biblical motif, doctrine, or spiritual theme illuminating the verse."
+                    ).forEach { (badge, explanation) ->
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = badge,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = AntiqueGold
+                            )
+                            Text(
+                                text = explanation,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showThreadLegend = false }) {
+                    Text("Got It", color = AntiqueGold, fontWeight = FontWeight.Bold)
+                }
+            }
         )
     }
 }
