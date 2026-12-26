@@ -4,34 +4,50 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Interlaced CrossThreads emblem centered within the 66dp adaptive icon safe zone -->
+    <!-- Woven Cross rising above a clean Open Bible silhouette (centered in 66dp safe zone) -->
+    <!-- Vertical braided threads -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M54,26 C44,39 64,69 54,82"
-        android:strokeWidth="4.2"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M54,26 C64,39 44,69 54,82"
-        android:strokeWidth="2.8"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M28,48 C40,41 68,55 80,48"
-        android:strokeWidth="4.2"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round" />
-    <!-- Central diamond intersection knot -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,41 L61,48 L54,55 L47,48 Z" />
-    <!-- Open scripture arc beneath the cross -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M31,72 Q42.5,67 54,73 Q65.5,67 77,72"
+        android:pathData="M54,26 C59,33 49,41 54,48 C59,54 49,59 54,63"
         android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,26 C49,33 59,41 54,48 C49,54 59,59 54,63"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Horizontal braided crossbeam -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M37,39 C43,35 48,43 54,39 C60,35 65,43 71,39"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M37,39 C43,43 48,35 54,39 C60,43 65,35 71,39"
+        android:strokeWidth="2.4"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Open Bible symmetrical pages -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,66 C48,61 39,61 33,64 L29,75 C37,72 47,73 54,78 C61,73 71,72 79,75 L75,64 C69,61 60,61 54,66 Z"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Center spine & ribbon bookmark -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,66 L54,83"
+        android:strokeWidth="2.8"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round" />
 </vector>

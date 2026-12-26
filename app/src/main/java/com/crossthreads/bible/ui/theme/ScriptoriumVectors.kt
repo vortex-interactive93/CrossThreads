@@ -24,8 +24,9 @@ import androidx.compose.ui.unit.dp
 import com.crossthreads.bible.data.model.PerspectiveLens
 
 /**
- * Bespoke CrossThreads brand mark: interlaced golden manuscript threads forming a subtle cross
- * meeting at a glowing central diamond intersection knot.
+ * Unified CrossThreads brand mark matching the flagship Woven Cross & Open Bible icon:
+ * two interwoven golden threads forming a Latin cross rising from symmetrical open Scripture pages
+ * with a golden ribbon bookmark beneath the spine.
  */
 @Composable
 fun CrossThreadsMark(
@@ -36,44 +37,74 @@ fun CrossThreadsMark(
         val w = size.width
         val h = size.height
         val cx = w * 0.5f
-        val cy = h * 0.5f
-        val strokeWidth = (w * 0.095f).coerceAtLeast(1.4f)
-        val stroke = Stroke(width = strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val strokeWidth = (w * 0.082f).coerceAtLeast(1.25f)
+        val thinStrokeWidth = (strokeWidth * 0.72f).coerceAtLeast(1.0f)
+        val mainStroke = Stroke(width = strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val weaveStroke = Stroke(width = thinStrokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round)
 
-        // Vertical weaving thread (forms vertical arm of cross)
-        val verticalLeft = Path().apply {
+        // Vertical interwoven golden threads of the cross (top 8% to book spine 58%)
+        val verticalA = Path().apply {
             moveTo(cx, h * 0.08f)
-            cubicTo(cx - w * 0.19f, h * 0.28f, cx + w * 0.19f, h * 0.72f, cx, h * 0.92f)
+            cubicTo(cx + w * 0.09f, h * 0.20f, cx - w * 0.09f, h * 0.34f, cx, h * 0.44f)
+            cubicTo(cx + w * 0.08f, h * 0.50f, cx - w * 0.05f, h * 0.55f, cx, h * 0.59f)
         }
-        val verticalRight = Path().apply {
+        val verticalB = Path().apply {
             moveTo(cx, h * 0.08f)
-            cubicTo(cx + w * 0.19f, h * 0.28f, cx - w * 0.19f, h * 0.72f, cx, h * 0.92f)
+            cubicTo(cx - w * 0.09f, h * 0.20f, cx + w * 0.09f, h * 0.34f, cx, h * 0.44f)
+            cubicTo(cx - w * 0.08f, h * 0.50f, cx + w * 0.05f, h * 0.55f, cx, h * 0.59f)
         }
 
-        // Horizontal weaving thread (crossbeam)
-        val horizontal = Path().apply {
-            moveTo(w * 0.10f, cy - h * 0.04f)
-            cubicTo(w * 0.30f, cy - h * 0.18f, w * 0.70f, cy + h * 0.10f, w * 0.90f, cy - h * 0.04f)
+        // Horizontal interwoven crossbeam
+        val beamY = h * 0.28f
+        val beamA = Path().apply {
+            moveTo(w * 0.24f, beamY)
+            cubicTo(w * 0.34f, beamY - h * 0.07f, w * 0.42f, beamY + h * 0.07f, cx, beamY)
+            cubicTo(w * 0.58f, beamY - h * 0.07f, w * 0.66f, beamY + h * 0.07f, w * 0.76f, beamY)
+        }
+        val beamB = Path().apply {
+            moveTo(w * 0.24f, beamY)
+            cubicTo(w * 0.34f, beamY + h * 0.07f, w * 0.42f, beamY - h * 0.07f, cx, beamY)
+            cubicTo(w * 0.58f, beamY + h * 0.07f, w * 0.66f, beamY - h * 0.07f, w * 0.76f, beamY)
         }
 
-        drawPath(verticalLeft, color = tint.copy(alpha = 0.78f), style = stroke)
-        drawPath(verticalRight, color = tint.copy(alpha = 0.45f), style = Stroke(width = strokeWidth * 0.7f, cap = StrokeCap.Round))
-        drawPath(horizontal, color = tint, style = stroke)
+        drawPath(verticalB, color = tint.copy(alpha = 0.62f), style = weaveStroke)
+        drawPath(beamB, color = tint.copy(alpha = 0.62f), style = weaveStroke)
+        drawPath(verticalA, color = tint, style = mainStroke)
+        drawPath(beamA, color = tint, style = mainStroke)
 
-        // Central diamond knot
-        val r = w * 0.15f
-        val diamond = Path().apply {
-            moveTo(cx, cy - r)
-            lineTo(cx + r, cy)
-            lineTo(cx, cy + r)
-            lineTo(cx - r, cy)
-            close()
+        // Open Bible pages beneath the cross
+        val leftPage = Path().apply {
+            moveTo(cx, h * 0.66f)
+            cubicTo(w * 0.40f, h * 0.58f, w * 0.24f, h * 0.59f, w * 0.14f, h * 0.64f)
+            lineTo(w * 0.09f, h * 0.84f)
+            cubicTo(w * 0.24f, h * 0.79f, w * 0.39f, h * 0.80f, cx, h * 0.88f)
         }
-        drawPath(diamond, color = tint)
-        drawCircle(
-            color = Color(0xFFF6E39A),
-            radius = r * 0.32f,
-            center = Offset(cx, cy)
+        val rightPage = Path().apply {
+            moveTo(cx, h * 0.66f)
+            cubicTo(w * 0.60f, h * 0.58f, w * 0.76f, h * 0.59f, w * 0.86f, h * 0.64f)
+            lineTo(w * 0.91f, h * 0.84f)
+            cubicTo(w * 0.76f, h * 0.79f, w * 0.61f, h * 0.80f, cx, h * 0.88f)
+        }
+
+        drawPath(leftPage, color = tint.copy(alpha = 0.16f))
+        drawPath(rightPage, color = tint.copy(alpha = 0.16f))
+        drawPath(leftPage, color = tint, style = mainStroke)
+        drawPath(rightPage, color = tint, style = mainStroke)
+
+        // Center book spine + subtle ribbon bookmark
+        drawLine(
+            color = tint,
+            start = Offset(cx, h * 0.66f),
+            end = Offset(cx, h * 0.88f),
+            strokeWidth = thinStrokeWidth,
+            cap = StrokeCap.Round
+        )
+        drawLine(
+            color = tint,
+            start = Offset(cx + w * 0.04f, h * 0.86f),
+            end = Offset(cx + w * 0.04f, h * 0.95f),
+            strokeWidth = strokeWidth * 0.9f,
+            cap = StrokeCap.Round
         )
     }
 }
