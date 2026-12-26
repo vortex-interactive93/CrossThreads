@@ -77,6 +77,8 @@ import com.crossthreads.bible.data.repository.StudyExportFormatter
 import com.crossthreads.bible.data.repository.StudyExportVerseNote
 import com.crossthreads.bible.data.repository.StudyPdfExporter
 import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.ui.account.AccountAndFriendsSheet
+import com.crossthreads.bible.ui.account.ScriptoriumPlusSheet
 import com.crossthreads.bible.ui.atlas.BibleAtlasDialog
 import com.crossthreads.bible.ui.common.GuideSection
 import com.crossthreads.bible.ui.common.JournalEntryDialog
@@ -144,6 +146,8 @@ fun BookmarksScreen(
     var showImportTrailDialog by remember { mutableStateOf(false) }
     var showBibleAtlas by remember { mutableStateOf(false) }
     var showSavedGuide by remember { mutableStateOf(false) }
+    var showAccountSheet by remember { mutableStateOf(false) }
+    var showScriptoriumPlusSheet by remember { mutableStateOf(false) }
     val readerPrefs = appContainer.readerPreferences
     var tipRefreshTrigger by remember { mutableIntStateOf(0) }
     val showSavedQuickTip = remember(tipRefreshTrigger) {
@@ -422,7 +426,8 @@ fun BookmarksScreen(
                         }
                         context.startActivity(Intent.createChooser(intent, "Share Study Notebook (Markdown)"))
                     }
-                }
+                },
+                onOpenCloudSyncClick = { showAccountSheet = true }
             )
 
             BookmarksSearchBar(
@@ -824,6 +829,27 @@ fun BookmarksScreen(
                 tipRefreshTrigger++
             },
             onDismissRequest = { showSavedGuide = false }
+        )
+    }
+
+    if (showAccountSheet) {
+        AccountAndFriendsSheet(
+            initialTab = 0,
+            onNavigateToVerse = { bId, ch, vNum ->
+                showAccountSheet = false
+                onNavigateToVerse(bId, ch, vNum)
+            },
+            onOpenScriptoriumPlus = {
+                showAccountSheet = false
+                showScriptoriumPlusSheet = true
+            },
+            onDismissRequest = { showAccountSheet = false }
+        )
+    }
+
+    if (showScriptoriumPlusSheet) {
+        ScriptoriumPlusSheet(
+            onDismissRequest = { showScriptoriumPlusSheet = false }
         )
     }
 }

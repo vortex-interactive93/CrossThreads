@@ -168,6 +168,7 @@ fun IntersectionsPaneContent(
     val guidedRepo = appContainer.guidedPerspectivesRepository
     val journalRepo = appContainer.journalRepository
     val dictRepo = appContainer.bibleDictionaryRepository
+    val sheetScope = rememberCoroutineScope()
     val dictionaryMatches = remember(verse.canonicalKey) {
         dictRepo.findTermsInVerseText(verse.plainText, maxResults = 6)
     }
@@ -536,6 +537,14 @@ fun IntersectionsPaneContent(
             connectedVerses = connectedVerses,
             initialTheme = currentTheme,
             wordsOfChristEnabled = wordsOfChristEnabled,
+            onNavigateToVerse = { bId, ch, vNum ->
+                showShareDialog = false
+                sheetScope.launch {
+                    val targetName = BibleRepository.getBooks()
+                        .firstOrNull { it.id.equals(bId, ignoreCase = true) }?.name ?: bId
+                    onJumpToVerse(bId, ch, vNum, targetName)
+                }
+            },
             onDismissRequest = { showShareDialog = false }
         )
     }

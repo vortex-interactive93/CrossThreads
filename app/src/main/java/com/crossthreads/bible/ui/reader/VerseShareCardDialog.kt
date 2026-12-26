@@ -20,7 +20,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -48,6 +50,11 @@ import androidx.core.content.FileProvider
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.CrossReference
 import com.crossthreads.bible.data.repository.BibleRepository
+import com.crossthreads.bible.data.repository.ScriptoriumBillingRepository
+import com.crossthreads.bible.di.rememberAppContainer
+import com.crossthreads.bible.ui.account.AccountAndFriendsSheet
+import com.crossthreads.bible.ui.account.ScriptoriumPlusSheet
+import com.crossthreads.bible.ui.account.SendVerseToFriendDialog
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.CrossThreadsMark
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
@@ -125,10 +132,12 @@ fun VerseShareCardDialog(
     connectedVerses: List<Pair<CrossReference, BibleVerse>> = emptyList(),
     initialTheme: ThemeMode = ThemeMode.DARK,
     wordsOfChristEnabled: Boolean = true,
+    onNavigateToVerse: ((String, Int, Int) -> Unit)? = null,
     onDismissRequest: () -> Unit
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
+    val billingRepo = rememberAppContainer().billingRepository
 
     val anchorIsOt = remember(verse.bookId) { isOldTestament(verse.bookId) }
     val pairCandidates = remember(connectedVerses, anchorIsOt) {
@@ -157,6 +166,10 @@ fun VerseShareCardDialog(
         mutableStateOf(pairCandidates.firstOrNull()?.second?.canonicalKey)
     }
     var isCopied by remember { mutableStateOf(false) }
+    var hideWatermark by remember { mutableStateOf(false) }
+    var showSendToFriendDialog by remember { mutableStateOf(false) }
+    var showAccountSheet by remember { mutableStateOf(false) }
+    var showScriptoriumPlusSheet by remember { mutableStateOf(false) }
 
     val activePairedVerse = remember(selectedLayout, selectedPairKey, pairCandidates) {
         if (selectedLayout == ShareCardLayout.PAIRED_THREAD) {
@@ -441,6 +454,7 @@ fun VerseShareCardDialog(
                         style = selectedStyle,
                         aspectRatio = selectedRatio,
                         wordsOfChristEnabled = wordsOfChristEnabled,
+                        showWatermark = !hideWatermark,
                         modifier = Modifier
                             .fillMaxWidth(previewWidthFraction)
                             .drawWithContent {
@@ -450,6 +464,79 @@ fun VerseShareCardDialog(
                                 drawContent()
                             }
                     )
+                }
+
+                // Clean Unbranded Plate Toggle (Scriptorium+ / Free during Early Access)
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = if (hideWatermark) 0.6f else 0.25f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            if (hideWatermark) {
+                                hideWatermark = false
+                            } else if (billingRepo.hasActivePlusAccess) {
+                                hideWatermark = true
+                            } else {
+                                showScriptoriumPlusSheet = true
+                            }
+                        }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.WorkspacePremium,
+                                contentDescription = null,
+                                tint = AntiqueGold,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Column {
+                                Text(
+                                    text = "Hide CrossThreads watermark",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = if (!ScriptoriumBillingRepository.ENFORCE_PLUS_GATES) {
+                                        "Scriptorium+ perk · Unlocked for early access"
+                                    } else {
+                                        "Scriptorium+ perk"
+                                    },
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontSize = 10.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        Switch(
+                            checked = hideWatermark,
+                            onCheckedChange = { checked ->
+                                if (!checked) {
+                                    hideWatermark = false
+                                } else if (billingRepo.hasActivePlusAccess) {
+                                    hideWatermark = true
+                                } else {
+                                    showScriptoriumPlusSheet = true
+                                }
+                            },
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = Color(0xFF121212),
+                                checkedTrackColor = AntiqueGold
+                            )
+                        )
+                    }
                 }
 
                 // Action Buttons Row (Single-line compact fit on narrow screens)
@@ -581,8 +668,62 @@ fun VerseShareCardDialog(
                         )
                     }
                 }
+
+                // Direct In-App Send to CrossThreads Friend
+                OutlinedButton(
+                    onClick = { showSendToFriendDialog = true },
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.People,
+                        contentDescription = "Send to Friend",
+                        tint = AntiqueGold,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "Send to Friend (In-App Inbox)",
+                        fontWeight = FontWeight.SemiBold,
+                        color = AntiqueGold,
+                        fontSize = 12.sp
+                    )
+                }
             }
         }
+    }
+
+    if (showSendToFriendDialog) {
+        SendVerseToFriendDialog(
+            verse = verse,
+            onOpenAccountSheet = {
+                showSendToFriendDialog = false
+                showAccountSheet = true
+            },
+            onDismissRequest = { showSendToFriendDialog = false }
+        )
+    }
+
+    if (showAccountSheet) {
+        AccountAndFriendsSheet(
+            initialTab = 1,
+            onNavigateToVerse = { bId, ch, vNum ->
+                showAccountSheet = false
+                onNavigateToVerse?.invoke(bId, ch, vNum)
+            },
+            onOpenScriptoriumPlus = {
+                showAccountSheet = false
+                showScriptoriumPlusSheet = true
+            },
+            onDismissRequest = { showAccountSheet = false }
+        )
+    }
+
+    if (showScriptoriumPlusSheet) {
+        ScriptoriumPlusSheet(
+            onDismissRequest = { showScriptoriumPlusSheet = false }
+        )
     }
 }
 
@@ -593,6 +734,7 @@ fun VerseCardCanvas(
     aspectRatio: ShareAspectRatio,
     wordsOfChristEnabled: Boolean,
     pairedVerse: BibleVerse? = null,
+    showWatermark: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val textLength = verse.plainText.length
@@ -913,7 +1055,7 @@ fun VerseCardCanvas(
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = if (showWatermark) Arrangement.SpaceBetween else Arrangement.Center,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
@@ -928,30 +1070,32 @@ fun VerseCardCanvas(
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis,
                                 color = style.accentColor,
-                                modifier = Modifier.weight(1f, fill = false)
+                                modifier = if (showWatermark) Modifier.weight(1f, fill = false) else Modifier
                             )
 
-                            Spacer(modifier = Modifier.width(gapWidth))
+                            if (showWatermark) {
+                                Spacer(modifier = Modifier.width(gapWidth))
 
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(3.dp)
-                            ) {
-                                CrossThreadsMark(
-                                    modifier = Modifier.size(if (isStory) 11.dp else 12.dp),
-                                    tint = style.accentColor
-                                )
-                                Text(
-                                    text = "CrossThreads",
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        fontFamily = UiFontFamily,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = if (isStory) 10.sp else 11.sp
-                                    ),
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    color = style.accentColor
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(3.dp)
+                                ) {
+                                    CrossThreadsMark(
+                                        modifier = Modifier.size(if (isStory) 11.dp else 12.dp),
+                                        tint = style.accentColor
+                                    )
+                                    Text(
+                                        text = "CrossThreads",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontFamily = UiFontFamily,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = if (isStory) 10.sp else 11.sp
+                                        ),
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        color = style.accentColor
+                                    )
+                                }
                             }
                         }
                     }

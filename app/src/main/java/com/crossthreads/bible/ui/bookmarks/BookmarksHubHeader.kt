@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.SdCard
 import androidx.compose.material.icons.filled.Search
@@ -57,7 +58,8 @@ internal fun OfflineBackupCard(
     onExportClick: () -> Unit,
     onRestoreClick: () -> Unit,
     onExportPdfClick: () -> Unit = {},
-    onShareMarkdownClick: () -> Unit = {}
+    onShareMarkdownClick: () -> Unit = {},
+    onOpenCloudSyncClick: (() -> Unit)? = null
 ) {
     Surface(
         shape = RoundedCornerShape(16.dp),
@@ -166,6 +168,24 @@ internal fun OfflineBackupCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Share Markdown", fontWeight = FontWeight.SemiBold, fontSize = 11.5.sp, maxLines = 1)
+                }
+            }
+
+            if (onOpenCloudSyncClick != null) {
+                OutlinedButton(
+                    onClick = onOpenCloudSyncClick,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.5f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = AntiqueGold),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.People,
+                        contentDescription = "Cloud Sync & Friends",
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Cloud Sync & Friends (Optional)", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, maxLines = 1)
                 }
             }
         }

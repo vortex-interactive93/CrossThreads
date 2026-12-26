@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.crossthreads.bible.CrossThreadsApplication
+import com.crossthreads.bible.data.repository.AccountSyncRepository
 import com.crossthreads.bible.data.repository.AnnotationRepository
 import com.crossthreads.bible.data.repository.AudioPreferences
 import com.crossthreads.bible.data.repository.BibleDictionaryRepository
@@ -20,6 +21,7 @@ import com.crossthreads.bible.data.repository.MemoryPracticeRepository
 import com.crossthreads.bible.data.repository.ReaderPreferences
 import com.crossthreads.bible.data.repository.ReadingHistoryRepository
 import com.crossthreads.bible.data.repository.ReadingPlanRepository
+import com.crossthreads.bible.data.repository.ScriptoriumBillingRepository
 import com.crossthreads.bible.data.repository.ScriptureInsightsRepository
 import com.crossthreads.bible.data.repository.StudyChronicleRepository
 import com.crossthreads.bible.data.repository.StudyLibraryRepository
@@ -57,6 +59,8 @@ class AppContainer(context: Context) {
     val readingHistoryRepository: ReadingHistoryRepository by lazy { ReadingHistoryRepository(appContext) }
     val studyTrailRepository: StudyTrailRepository by lazy { StudyTrailRepository(appContext) }
     val cloudSyncRepository: CloudSyncRepository by lazy { CloudSyncRepository(appContext) }
+    val accountSyncRepository: AccountSyncRepository by lazy { AccountSyncRepository(appContext) }
+    val billingRepository: ScriptoriumBillingRepository by lazy { ScriptoriumBillingRepository(appContext) }
     val contentPackRepository: ContentPackRepository by lazy { ContentPackRepository(appContext) }
     val guidedPerspectivesRepository: GuidedPerspectivesRepository by lazy {
         GuidedPerspectivesRepository(appContext, studyNoteRepository)

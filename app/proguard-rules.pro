@@ -14,3 +14,4 @@
 -keep class com.crossthreads.bible.notifications.** { *; }
 -keep class com.crossthreads.bible.widget.** { *; }
 -keep class com.crossthreads.bible.ui.reader.BibleAudioPlaybackService { *; }
+-keep class com.android.billingclient.** { *; }

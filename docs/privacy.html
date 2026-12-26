@@ -11,7 +11,7 @@
       --border: rgba(207, 181, 59, 0.28);
       --gold: #CFB53B;
       --ink: #F4F0E8;
-      --muted: #A8A296;
+      --muted: #BCB6AA;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -63,25 +63,25 @@
     <a class="serif" href="/">CrossThreads Bible</a>
     <nav>
       <a href="/">Home</a>
+      <a href="/delete-account">Delete Account</a>
       <a href="/support">Credits &amp; Support</a>
     </nav>
   </header>
 
   <main>
     <h1 class="serif">Privacy Policy</h1>
-    <div class="meta">Effective Date: December 23, 2026 · Package: com.crossthreads.bible</div>
+    <div class="meta">Effective Date: December 26, 2026 · Package: com.crossthreads.bible</div>
 
     <div class="card">
       <h2>1. Summary — Your Study Stays Yours</h2>
       <p>
-        CrossThreads Bible is designed to be 100% free, ad-free, and offline-first. We do not require an account,
-        we do not display advertisements, we do not use third-party ad or analytics SDKs, and we never sell or rent your data.
+        CrossThreads Bible is designed to be ad-free and offline-first. You never have to create an account to read, listen, search, or study Scripture. We do not display advertisements, we do not use third-party ad or tracking SDKs, and we never sell or rent your data.
       </p>
     </div>
 
     <div class="card">
       <h2>2. Data Stored Locally on Your Device</h2>
-      <p>All personal study data is stored strictly on your device using local Android storage:</p>
+      <p>Without an account, all personal study data remains strictly on your device:</p>
       <ul>
         <li>Bookmarks, verse highlights, and personal study notes</li>
         <li>Prayer journal entries and reflections</li>
@@ -92,39 +92,44 @@
     </div>
 
     <div class="card">
-      <h2>3. Optional Online Features</h2>
+      <h2>3. Optional Accounts, Cloud Sync &amp; Friends</h2>
+      <p>If you voluntarily create an optional CrossThreads account:</p>
       <ul>
-        <li><strong>Studio Audio Bible Streaming:</strong> When you stream or download Barry Hays BSB studio audio chapters, the app fetches audio files from our Cloudflare R2 content host. Only standard HTTP request metadata needed to deliver the audio file is processed.</li>
-        <li><strong>Ask the Scriptorium &amp; AI Chapter Outlines:</strong> When you tap <em>Ask</em> on a verse or open an AI chapter outline, CrossThreads sends only the selected Scripture reference, verse text, translation code, and your study question to our encrypted Cloudflare Worker proxy, which requests a study reflection from Google's Gemini API. An anonymous random device identifier generated locally on your phone is used solely for daily fair-use rate limiting. No name, email, phone number, contacts, or personal journal notes are ever transmitted.</li>
+        <li><strong>Account Profile:</strong> We store your chosen <code>@handle</code>, display name, optional email address, a salted PBKDF2-SHA256 cryptographic hash of your passphrase (never plaintext), and a randomly generated invite code (<code>CT-XXXX</code>) in our Cloudflare D1 database over HTTPS.</li>
+        <li><strong>Cloud Study Sync:</strong> When you tap <em>Sync Up to Cloud</em>, your study backup payload (bookmarks, highlights, notes, journal entries, reading plan progress, and study trails) is stored securely so you can restore it on another device.</li>
+        <li><strong>Friends &amp; Verse Inbox:</strong> Only accepted friends can send you verses, encouragement notes, or prayer requests. You may <strong>Remove</strong>, <strong>Block</strong>, or <strong>Report</strong> any user at any time from the Friends tab. Blocking immediately removes their messages and prevents future contact.</li>
+        <li><strong>Account &amp; Data Deletion:</strong> You can permanently delete your account and all associated cloud data instantly inside the app (<em>Home → Account → Delete Account</em>). Full details are available on our <a href="/delete-account" style="color:#CFB53B;">Delete Account</a> page.</li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>4. Permissions</h2>
+      <h2>4. Optional Online Study Features &amp; Billing</h2>
       <ul>
-        <li><strong>Internet:</strong> Used only when you choose to stream/download studio audio chapters or use Ask the Scriptorium AI.</li>
-        <li><strong>Notifications &amp; Exact Alarms (Optional):</strong> Used only if you turn on Daily Quiet Time Reading Reminders.</li>
+        <li><strong>Studio Audio Bible Streaming:</strong> Streaming or downloading Barry Hays BSB chapters fetches audio files from our Cloudflare R2 content host using standard HTTP metadata.</li>
+        <li><strong>Ask the Scriptorium &amp; AI Chapter Outlines:</strong> When you tap <em>Ask</em> on a verse or expand an AI chapter outline, only the selected Scripture reference, verse text, translation code, and your study question are sent to our encrypted Cloudflare Worker proxy to request a reflection from Google's Gemini API. An anonymous local device identifier is used solely for fair-use rate limiting.</li>
+        <li><strong>Optional Scriptorium+ / Founding Patron (Google Play Billing):</strong> All payments are processed securely by Google Play Billing. CrossThreads never receives or stores your credit card or payment details.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. Permissions</h2>
+      <ul>
+        <li><strong>Internet:</strong> Used only when streaming/downloading studio audio, using Ask the Scriptorium AI, or using optional Cloud Sync &amp; Friends.</li>
+        <li><strong>Notifications &amp; Exact Alarms (Optional):</strong> Used only if you enable Daily Quiet Time Reading Reminders.</li>
         <li><strong>Foreground Media Playback:</strong> Used to display lock-screen audio controls while listening to Scripture narration.</li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>5. Children's Privacy</h2>
+      <h2>6. Children's Privacy &amp; Contact</h2>
       <p>
-        CrossThreads does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your region). Because the app collects no personal accounts or tracking profiles, it is safe for family Scripture study.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2>6. Changes &amp; Contact</h2>
-      <p>
-        If we update this Privacy Policy as new optional features (such as optional cloud sync) are introduced, we will update the Effective Date on this page. For privacy questions or support, please visit our <a href="/support" style="color:#CFB53B;">Support &amp; Credits</a> page or contact us via our Google Play developer listing.
+        CrossThreads does not knowingly collect personal information from children under 13. For privacy questions, account requests, or support, visit our <a href="/support" style="color:#CFB53B;">Support &amp; Credits</a> page or contact us via our Google Play developer listing.
       </p>
     </div>
   </main>
 
   <footer>
-    <a href="/">← Back to CrossThreads</a> · <a href="/support">Credits &amp; Support</a>
+    <a href="/">← Back to CrossThreads</a> · <a href="/delete-account">Delete Account</a> · <a href="/support">Credits &amp; Support</a>
   </footer>
 </body>
 </html>

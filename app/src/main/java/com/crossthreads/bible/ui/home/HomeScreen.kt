@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -25,11 +26,13 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -61,7 +64,10 @@ import com.crossthreads.bible.data.repository.ReadingPlanRepository
 import com.crossthreads.bible.data.repository.StudyChronicleLogic
 import com.crossthreads.bible.data.repository.StudyNoteRepository
 import com.crossthreads.bible.data.repository.StudyTrailRepository
+import com.crossthreads.bible.data.repository.ScriptoriumBillingRepository
 import androidx.compose.material.icons.filled.CheckCircle
+import com.crossthreads.bible.ui.account.AccountAndFriendsSheet
+import com.crossthreads.bible.ui.account.ScriptoriumPlusSheet
 import com.crossthreads.bible.ui.atlas.BibleAtlasDialog
 import com.crossthreads.bible.ui.common.GuideSection
 import com.crossthreads.bible.ui.common.SectionGuideSheet
@@ -113,6 +119,11 @@ fun HomeScreen(
     val chronicleRepo = appContainer.studyChronicleRepository
     val historyRepo = appContainer.readingHistoryRepository
     val journalRepo = appContainer.journalRepository
+    val accountRepo = appContainer.accountSyncRepository
+    val billingRepo = appContainer.billingRepository
+    val currentAccount by accountRepo.currentAccount.collectAsState()
+    val accountBadgeCount by accountRepo.badgeCount.collectAsState()
+    val currentTier by billingRepo.entitlementTier.collectAsState()
     val studyDataVersion by appContainer.studyDataVersion.collectAsState()
     var trailSaveTrigger by remember { mutableIntStateOf(0) }
     var showDailyScriptorium by remember { mutableStateOf(false) }
@@ -120,6 +131,8 @@ fun HomeScreen(
     var showBibleAtlas by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
     var showFeatureGuide by remember { mutableStateOf(false) }
+    var showAccountSheet by remember { mutableStateOf(false) }
+    var showScriptoriumPlusSheet by remember { mutableStateOf(false) }
     var tipRefreshTrigger by remember { mutableIntStateOf(0) }
     val showHomeQuickTip = remember(tipRefreshTrigger) {
         !readerPrefs.isSectionTipDismissed(GuideSection.HOME.key)
@@ -135,6 +148,12 @@ fun HomeScreen(
         if (autoOpenDailyScriptorium) {
             showDailyScriptorium = true
             onConsumeAutoOpenDailyScriptorium()
+        }
+    }
+
+    LaunchedEffect(currentAccount?.id) {
+        if (currentAccount != null) {
+            accountRepo.refreshProfile()
         }
     }
 
@@ -233,7 +252,10 @@ fun HomeScreen(
                 },
                 actions = {
                     if (soundscapeController != null) {
-                        IconButton(onClick = { showSoundscapeSheet = true }) {
+                        IconButton(
+                            onClick = { showSoundscapeSheet = true },
+                            modifier = Modifier.size(38.dp)
+                        ) {
                             Icon(
                                 imageVector = Icons.Default.GraphicEq,
                                 contentDescription = "Scriptorium Soundscapes",
@@ -245,14 +267,45 @@ fun HomeScreen(
                             )
                         }
                     }
-                    IconButton(onClick = { showFeatureGuide = true }) {
+                    IconButton(
+                        onClick = { showAccountSheet = true },
+                        modifier = Modifier.size(38.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Default.Person,
+                                contentDescription = "Account, Sync & Friends",
+                                tint = if (currentAccount != null) {
+                                    AntiqueGold
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                            )
+                            if (accountBadgeCount > 0) {
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .size(8.dp)
+                                        .clip(CircleShape)
+                                        .background(AntiqueGold)
+                                )
+                            }
+                        }
+                    }
+                    IconButton(
+                        onClick = { showFeatureGuide = true },
+                        modifier = Modifier.size(38.dp)
+                    ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.HelpOutline,
                             contentDescription = "Feature Guide",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    IconButton(onClick = { showAboutDialog = true }) {
+                    IconButton(
+                        onClick = { showAboutDialog = true },
+                        modifier = Modifier.size(38.dp)
+                    ) {
                         Icon(
                             imageVector = Icons.Default.Info,
                             contentDescription = "About CrossThreads",
@@ -1037,6 +1090,67 @@ fun HomeScreen(
                 }
             }
 
+            // Optional Scriptorium+ & Founding Patron Card
+            Surface(
+                onClick = { showScriptoriumPlusSheet = true },
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.35f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(AntiqueGold.copy(alpha = 0.14f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.WorkspacePremium,
+                                contentDescription = "Scriptorium+",
+                                tint = AntiqueGold,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = "Scriptorium+ & Founding Patron",
+                                style = MaterialTheme.typography.titleSmall.copy(fontFamily = ScriptureFontFamily),
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            val statusSubtitle = if (!ScriptoriumBillingRepository.ENFORCE_PLUS_GATES) {
+                                "${currentTier.displayLabel} · Early access unlocked"
+                            } else {
+                                "${currentTier.displayLabel} · Core Scripture free forever"
+                            }
+                            Text(
+                                text = statusSubtitle,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Icon(
+                        imageVector = Icons.Default.ChevronRight,
+                        contentDescription = null,
+                        tint = AntiqueGold
+                    )
+                }
+            }
+
             Spacer(modifier = Modifier.height(24.dp))
         }
     }
@@ -1079,7 +1193,30 @@ fun HomeScreen(
         AboutScriptoriumDialog(
             onReplayWelcome = { showWelcomeOnboarding = true },
             onOpenFeatureGuide = { showFeatureGuide = true },
+            onOpenAccount = { showAccountSheet = true },
+            onOpenScriptoriumPlus = { showScriptoriumPlusSheet = true },
             onDismissRequest = { showAboutDialog = false }
+        )
+    }
+
+    if (showAccountSheet) {
+        AccountAndFriendsSheet(
+            initialTab = if (accountBadgeCount > 0) 2 else 0,
+            onNavigateToVerse = { bId, ch, vNum ->
+                showAccountSheet = false
+                onNavigateToReader(bId, ch, vNum)
+            },
+            onOpenScriptoriumPlus = {
+                showAccountSheet = false
+                showScriptoriumPlusSheet = true
+            },
+            onDismissRequest = { showAccountSheet = false }
+        )
+    }
+
+    if (showScriptoriumPlusSheet) {
+        ScriptoriumPlusSheet(
+            onDismissRequest = { showScriptoriumPlusSheet = false }
         )
     }
 

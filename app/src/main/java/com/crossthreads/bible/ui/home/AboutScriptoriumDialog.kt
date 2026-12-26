@@ -24,9 +24,11 @@ import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,15 +62,17 @@ import com.crossthreads.bible.ui.theme.UiFontFamily
 fun AboutScriptoriumDialog(
     onReplayWelcome: () -> Unit,
     onOpenFeatureGuide: (() -> Unit)? = null,
+    onOpenAccount: (() -> Unit)? = null,
+    onOpenScriptoriumPlus: (() -> Unit)? = null,
     onDismissRequest: () -> Unit
 ) {
     val context = LocalContext.current
     val isWideSpread = rememberIsWideStudySpread()
     val versionName = try {
         val pInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-        pInfo.versionName ?: "1.2.0"
+        pInfo.versionName ?: "1.3.0"
     } catch (_: Exception) {
-        "1.2.0"
+        "1.3.0"
     }
 
     Dialog(
@@ -212,9 +216,65 @@ fun AboutScriptoriumDialog(
                         item(key = "about_privacy") {
                             AttributionCard(
                                 icon = Icons.Default.PrivacyTip,
-                                title = "Privacy First — Zero Accounts",
-                                body = "CrossThreads requires no login, shows zero ads, and never sells or tracks your personal data. All bookmarks, highlights, study notes, prayers, and reading history remain stored privately on your device. When you tap Ask the Scriptorium, only the selected verse reference and question are sent to generate the study note."
+                                title = "Optional Accounts & Privacy First",
+                                body = "Core Scripture reading, Cross-Threads, Dictionary, Guides, Trivia, and streaming audio require no login and show zero ads. If you optionally sign in for Cloud Sync & Friends, your passphrase is stored only as a salted PBKDF2 hash and you can permanently delete your account anytime from Home → Account → Delete Account. When you tap Ask the Scriptorium, only the selected verse reference and question are sent to generate the study note."
                             )
+                        }
+
+                        if (onOpenAccount != null) {
+                            item(key = "about_open_account") {
+                                OutlinedButton(
+                                    onClick = {
+                                        onDismissRequest()
+                                        onOpenAccount()
+                                    },
+                                    shape = RoundedCornerShape(14.dp),
+                                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f)),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Person,
+                                        contentDescription = null,
+                                        tint = AntiqueGold,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.size(8.dp))
+                                    Text(
+                                        text = "Account, Cloud Sync & Friends",
+                                        fontFamily = UiFontFamily,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = AntiqueGold
+                                    )
+                                }
+                            }
+                        }
+
+                        if (onOpenScriptoriumPlus != null) {
+                            item(key = "about_open_scriptorium_plus") {
+                                OutlinedButton(
+                                    onClick = {
+                                        onDismissRequest()
+                                        onOpenScriptoriumPlus()
+                                    },
+                                    shape = RoundedCornerShape(14.dp),
+                                    border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.55f)),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.WorkspacePremium,
+                                        contentDescription = null,
+                                        tint = AntiqueGold,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.size(8.dp))
+                                    Text(
+                                        text = "Scriptorium+ & Founding Patron",
+                                        fontFamily = UiFontFamily,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = AntiqueGold
+                                    )
+                                }
+                            }
                         }
 
                         if (onOpenFeatureGuide != null) {
