@@ -4,68 +4,139 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Credits &amp; Support — CrossThreads Bible</title>
+  <meta name="description" content="Scripture attributions, Barry Hays studio audio credits, ambient soundscape credits, FAQ, and direct email support at support@crossthreads.app." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://crossthreads.app/support" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CrossThreads Bible" />
+  <meta property="og:title" content="Credits &amp; Support — CrossThreads Bible" />
+  <meta property="og:description" content="Attributions, Quick Help FAQ, and direct support for CrossThreads Bible." />
+  <meta property="og:url" content="https://crossthreads.app/support" />
+  <meta name="twitter:card" content="summary" />
   <style>
     :root {
       --bg: #0B0B0D;
       --surface: #141416;
       --border: rgba(207, 181, 59, 0.28);
+      --border-soft: rgba(207, 181, 59, 0.16);
       --gold: #CFB53B;
       --ink: #F4F0E8;
-      --muted: #A8A296;
+      --muted: #BCB6AA;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.7;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
     }
     .serif { font-family: Georgia, "Times New Roman", serif; }
-    header {
-      max-width: 860px;
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 11, 13, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .header-inner {
+      max-width: 880px;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 16px 20px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(207, 181, 59, 0.16);
+      gap: 10px 20px;
     }
-    header a { color: var(--ink); text-decoration: none; font-weight: 700; }
-    nav a { color: var(--muted); font-weight: 500; margin-left: 18px; font-size: 0.9rem; }
-    nav a:hover { color: var(--gold); }
-    main { max-width: 860px; margin: 0 auto; padding: 44px 20px 72px; }
-    h1 { font-size: 2.1rem; margin-bottom: 8px; }
-    .meta { color: var(--gold); font-size: 0.85rem; margin-bottom: 28px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.12rem;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    nav a:hover, nav a.active { color: var(--gold); }
+    nav a.active { font-weight: 600; }
+    main { max-width: 880px; margin: 0 auto; padding: 42px 20px 68px; }
+    h1 { font-size: clamp(1.8rem, 4.2vw, 2.2rem); margin-bottom: 8px; line-height: 1.2; }
+    .meta { color: var(--gold); font-size: 0.85rem; margin-bottom: 26px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
     }
-    h2 { font-size: 1.15rem; color: var(--gold); margin-bottom: 10px; }
+    h2 { font-size: 1.12rem; color: var(--gold); margin-bottom: 10px; }
     p, li { color: var(--muted); font-size: 0.95rem; }
     ul { padding-left: 20px; margin-top: 8px; }
     li { margin-bottom: 8px; }
+    a.gold { color: var(--gold); text-decoration: none; }
+    a.gold:hover { text-decoration: underline; }
     footer {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 24px 20px 44px;
-      border-top: 1px solid rgba(207, 181, 59, 0.16);
+      padding: 24px 20px 42px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
       font-size: 0.85rem;
       color: var(--muted);
     }
-    footer a { color: var(--gold); text-decoration: none; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    footer a { color: var(--gold); text-decoration: none; white-space: nowrap; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .header-inner { padding: 14px 16px; gap: 10px; }
+      nav { width: 100%; gap: 6px 14px; }
+      nav a { font-size: 0.85rem; }
+      main { padding: 30px 16px 52px; }
+      .card { padding: 18px; }
+      footer { padding: 20px 16px 36px; flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <a class="serif" href="/">CrossThreads Bible</a>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/delete-account">Delete Account</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand serif" href="/">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3C13 10 13 22 16 29M16 3C19 10 19 22 16 29M4 16C10 13 22 13 28 16M4 16C10 19 22 19 28 16" stroke="#CFB53B" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.2" fill="#CFB53B"/>
+        </svg>
+        CrossThreads Bible
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/delete-account">Delete Account</a>
+        <a class="active" href="/support">Support</a>
+      </nav>
+    </div>
   </header>
 
   <main>
@@ -76,7 +147,7 @@
       <h2>Scripture &amp; Audio Attributions</h2>
       <ul>
         <li><strong>Berean Standard Bible (BSB):</strong> The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain (CC0 1.0).</li>
-        <li><strong>Studio Audio Narration:</strong> Full Old &amp; New Testament studio narration of the Berean Standard Bible read by Barry Hays (open-licensed BSB Audio). Verse sync timings derived from BSB-publishing/bsb-align (MIT License).</li>
+        <li><strong>Studio Audio Narration:</strong> Full Old &amp; New Testament studio narration of the Berean Standard Bible read by Barry Hays (open-licensed BSB Audio). Verse sync timings derived from BSB-publishing/bsb-align (MIT License, Copyright (c) 2026 Lars Gson).</li>
         <li><strong>Ambient Soundscapes:</strong> Soft Rain (Liecio), Candlelit Hearth (King of the Christmas), Quiet Stream (AudioPapkin), and Peaceful Pad (Dragon Studio) via Pixabay Content License.</li>
         <li><strong>Additional Offline Translations:</strong> King James Version (KJV), American Standard Version (ASV), and Young's Literal Translation (YLT) — Public Domain.</li>
         <li><strong>Lexical &amp; Cross-Reference Datasets:</strong> Strong's Hebrew &amp; Greek Dictionaries and open public-domain Scripture cross-reference mappings.</li>
@@ -87,22 +158,27 @@
       <h2>Quick Help &amp; FAQ</h2>
       <ul>
         <li><strong>How do I back up my notes and prayers?</strong> Open the <em>Saved</em> tab and tap <em>Export Backup</em> to save a local JSON file, <em>Export PDF</em> for a printable notebook, or sign in optionally to <em>Cloud Sync &amp; Friends</em>.</li>
-        <li><strong>How do I delete an optional account?</strong> Open <em>Home → Account → Delete Account</em> inside the app to permanently remove your cloud profile, backup, and friend data. See our <a href="/delete-account" style="color:#CFB53B;">Delete Account</a> page for full details.</li>
         <li><strong>How do I listen offline?</strong> Tap the headphones icon in the Reader, then tap <em>Download Book Offline</em> to cache studio narration chapters for offline listening.</li>
         <li><strong>How do I report an AI study note issue?</strong> Tap <em>Report inaccurate response</em> at the bottom of any Ask the Scriptorium answer card.</li>
+        <li><strong>How do I delete an optional account?</strong> Open <em>Home → Account → Delete Account</em> inside the app to permanently remove your cloud profile, backup, and friend data. See our <a class="gold" href="/delete-account">Delete Account</a> page for full details.</li>
       </ul>
     </div>
 
     <div class="card">
       <h2>Need Support or Have Feedback?</h2>
       <p>
-        Have a suggestion, bug report, or prayer for the CrossThreads project? Email us directly at <a href="mailto:support@crossthreads.app" style="color:#CFB53B;">support@crossthreads.app</a> or reach out through the developer contact on our Google Play Store listing.
+        Have a suggestion, bug report, or prayer for the CrossThreads project? Email us directly at <a class="gold" href="mailto:support@crossthreads.app">support@crossthreads.app</a> or reach out through the developer contact on our Google Play Store listing.
       </p>
     </div>
   </main>
 
   <footer>
-    <a href="/">← Back to CrossThreads</a> · <a href="/privacy">Privacy Policy</a> · <a href="/delete-account">Delete Account</a>
+    <a href="/">← Back to CrossThreads</a>
+    <div class="footer-links">
+      <a href="/privacy">Privacy</a>
+      <a href="/delete-account">Delete Account</a>
+      <a href="mailto:support@crossthreads.app">support@crossthreads.app</a>
+    </div>
   </footer>
 </body>
 </html>

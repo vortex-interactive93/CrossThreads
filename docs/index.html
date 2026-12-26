@@ -4,56 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CrossThreads — Scripture Intersections &amp; Studio Audio Bible</title>
-  <meta name="description" content="Read 4 offline Bible translations, listen to full Barry Hays studio narration with calming rain, trace Old-to-New Testament cross-threads, and study deeper—100% free and ad-free." />
+  <meta name="description" content="Read 4 offline Bible translations, listen to full Barry Hays studio narration with calming soundscapes, trace scholarly Old-to-New Testament cross-threads, and study deeper—zero ads." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://crossthreads.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CrossThreads Bible" />
+  <meta property="og:title" content="CrossThreads — Scripture Intersections &amp; Studio Audio Bible" />
+  <meta property="og:description" content="4 offline translations, 1,189 Barry Hays studio audio chapters with calming soundscapes, scholarly cross-threads, 14,197 Strong's roots, and 68 offline guides—zero ads." />
+  <meta property="og:url" content="https://crossthreads.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CrossThreads — Scripture Intersections &amp; Studio Audio Bible" />
+  <meta name="twitter:description" content="Read, hear, and trace the unified story of Scripture. Core Scripture free forever with zero ads." />
   <style>
     :root {
       --bg: #0B0B0D;
       --surface: #141416;
-      --surface-2: #1E1D20;
+      --surface-2: #1C1B1E;
       --border: rgba(207, 181, 59, 0.28);
+      --border-soft: rgba(207, 181, 59, 0.16);
       --gold: #CFB53B;
       --gold-soft: rgba(207, 181, 59, 0.14);
       --ink: #F4F0E8;
-      --muted: #A8A296;
+      --muted: #BCB6AA;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at 50% 0%, rgba(207, 181, 59, 0.08), transparent 55%), var(--bg);
+    html, body {
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, rgba(207, 181, 59, 0.09), transparent 52%), var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     .serif { font-family: Georgia, "Times New Roman", serif; }
-    header {
-      max-width: 1040px;
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 11, 13, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .header-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 16px 20px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(207, 181, 59, 0.16);
+      gap: 10px 20px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       text-decoration: none;
       color: var(--ink);
+      flex-shrink: 0;
     }
-    .brand-title { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; }
-    .brand-sub { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
-    nav { display: flex; gap: 20px; align-items: center; }
+    .brand-title { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.15; }
+    .brand-sub { font-size: 0.68rem; color: var(--gold); letter-spacing: 0.09em; text-transform: uppercase; margin-top: 2px; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+    }
     nav a {
       color: var(--muted);
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 500;
+      white-space: nowrap;
       transition: color 0.15s ease;
     }
-    nav a:hover { color: var(--gold); }
-    main { max-width: 1040px; margin: 0 auto; padding: 56px 20px 80px; }
-    .hero { text-align: center; max-width: 760px; margin: 0 auto 64px; }
+    nav a:hover, nav a.active { color: var(--gold); }
+    nav a.active { font-weight: 600; }
+    main { max-width: 1080px; margin: 0 auto; padding: 54px 20px 76px; }
+    .hero { text-align: center; max-width: 760px; margin: 0 auto 44px; }
     .pill {
       display: inline-block;
       padding: 6px 14px;
@@ -61,22 +92,22 @@
       background: var(--gold-soft);
       border: 1px solid var(--border);
       color: var(--gold);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       margin-bottom: 20px;
     }
     h1 {
-      font-size: clamp(2.1rem, 5vw, 3.3rem);
-      line-height: 1.15;
+      font-size: clamp(2rem, 5.2vw, 3.35rem);
+      line-height: 1.14;
       margin-bottom: 18px;
       font-weight: 700;
     }
     .hero p {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       color: var(--muted);
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
     .cta-row {
       display: flex;
@@ -85,105 +116,175 @@
       justify-content: center;
     }
     .btn-primary {
-      display: inline-block;
-      padding: 13px 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
       border-radius: 14px;
       background: var(--gold);
       color: #121212;
       font-weight: 700;
       text-decoration: none;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
     .btn-secondary {
-      display: inline-block;
-      padding: 13px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--ink);
       font-weight: 600;
       text-decoration: none;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 0 auto 44px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.15;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-top: 4px;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-top: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      scroll-margin-top: 84px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .card-kicker {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 8px;
     }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .card p { font-size: 0.94rem; color: var(--muted); }
+    .card h3 { font-size: 1.14rem; line-height: 1.25; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
     .promise {
-      margin-top: 56px;
-      background: linear-gradient(135deg, rgba(207, 181, 59, 0.10), rgba(20, 20, 22, 0.95));
+      margin-top: 48px;
+      background: linear-gradient(135deg, rgba(207, 181, 59, 0.11), rgba(20, 20, 22, 0.96));
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 36px 28px;
+      padding: 36px 24px;
       text-align: center;
     }
-    .promise h2 { font-size: 1.65rem; margin-bottom: 10px; }
-    .promise p { max-width: 660px; margin: 0 auto; color: var(--muted); }
+    .promise h2 { font-size: clamp(1.4rem, 3.2vw, 1.75rem); margin-bottom: 12px; }
+    .promise p { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 0.97rem; }
     footer {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 20px 48px;
-      border-top: 1px solid rgba(207, 181, 59, 0.16);
+      padding: 26px 20px 44px;
+      border-top: 1px solid var(--border-soft);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      gap: 10px 20px;
       font-size: 0.85rem;
       color: var(--muted);
     }
-    footer a { color: var(--gold); text-decoration: none; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    footer a { color: var(--gold); text-decoration: none; white-space: nowrap; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .header-inner { padding: 14px 16px; gap: 10px; }
+      nav { width: 100%; gap: 6px 14px; }
+      nav a { font-size: 0.85rem; }
+      main { padding: 36px 16px 56px; }
+      .hero { margin-bottom: 32px; }
+      .pill { font-size: 0.68rem; padding: 5px 12px; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-secondary { width: 100%; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 32px; }
+      .stat-card { padding: 14px 10px; }
+      .grid { grid-template-columns: 1fr; }
+      .promise { padding: 28px 18px; margin-top: 34px; }
+      footer { padding: 22px 16px 36px; flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M16 3C13 10 13 22 16 29M16 3C19 10 19 22 16 29M4 16C10 13 22 13 28 16M4 16C10 19 22 19 28 16" stroke="#CFB53B" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="16" cy="16" r="2.2" fill="#CFB53B"/>
-      </svg>
-      <div>
-        <div class="brand-title serif">CrossThreads</div>
-        <div class="brand-sub">Scripture Intersections &amp; Study</div>
-      </div>
-    </a>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/delete-account">Delete Account</a>
-      <a href="/support">Credits &amp; Support</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3C13 10 13 22 16 29M16 3C19 10 19 22 16 29M4 16C10 13 22 13 28 16M4 16C10 19 22 19 28 16" stroke="#CFB53B" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.2" fill="#CFB53B"/>
+        </svg>
+        <div>
+          <div class="brand-title serif">CrossThreads</div>
+          <div class="brand-sub">Scripture Intersections &amp; Study</div>
+        </div>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a class="active" href="#features">Features</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/delete-account">Delete Account</a>
+        <a href="/support">Support</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="pill">100% Free · Zero Ads · Offline-First</div>
+      <div class="pill">Zero Ads · Offline-First · Optional Cloud Sync</div>
       <h1 class="serif">Read, Hear, and Trace the Unified Story of Scripture.</h1>
       <p>
         CrossThreads pairs four offline public-domain Bible translations with studio narration by Barry Hays,
-        calming ambient rain, Old-to-New Testament cross-threads, Hebrew &amp; Greek word studies,
-        and bespoke illuminated artwork—without subscriptions or distractions.
+        seamless ambient soundscapes, scholarly Old-to-New Testament cross-threads, a plain-English dictionary,
+        and Hebrew &amp; Greek word studies—built for calm, distraction-free study.
       </p>
       <div class="cta-row">
         <a class="btn-primary" href="#features">Available on Android (Google Play)</a>
-        <a class="btn-secondary" href="/privacy">Read Privacy Policy</a>
+        <a class="btn-secondary" href="/privacy">Privacy &amp; Data Safety</a>
+      </div>
+    </section>
+
+    <section class="stats-bar" aria-label="CrossThreads library highlights">
+      <div class="stat-card">
+        <div class="stat-num serif">4</div>
+        <div class="stat-label">Offline Translations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num serif">1,189</div>
+        <div class="stat-label">Studio Audio Chapters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num serif">14,197</div>
+        <div class="stat-label">Strong's Roots</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num serif">68</div>
+        <div class="stat-label">Where to Turn Guides</div>
       </div>
     </section>
 
@@ -194,46 +295,60 @@
         <p>Read side-by-side with Red-Letter Words of Christ, customizable serif typography, and Obsidian, Parchment, or Sepia themes.</p>
       </div>
       <div class="card">
-        <div class="card-kicker">Studio Audio + Rain</div>
+        <div class="card-kicker">Studio Audio + Soundscapes</div>
         <h3 class="serif">Hear Every Chapter</h3>
-        <p>Stream full Old &amp; New Testament narration by Barry Hays or download books offline, layered smoothly with calming ambient soundscapes.</p>
+        <p>Barry Hays narration with exact verse-synced highlighting, offline book downloads, and seamless Soft Rain, Candlelit Hearth, Peaceful Pad &amp; Quiet Stream stereo loops.</p>
       </div>
       <div class="card">
-        <div class="card-kicker">Cross-Threads &amp; Word Study</div>
+        <div class="card-kicker">Scholarly Cross-Threads</div>
         <h3 class="serif">See How Scripture Connects</h3>
-        <p>Tap any verse to explore Old &amp; New Testament echoes, the interactive Golden Arc, and 14,000+ offline Strong's Greek &amp; Hebrew roots.</p>
+        <p>Tap any verse to uncover Direct OT Quotes, Allusions, Gospel Parallels &amp; Thematic Links, plus the interactive Golden Arc and Constellation Map.</p>
       </div>
       <div class="card">
-        <div class="card-kicker">68 Topical Guides</div>
+        <div class="card-kicker">Plain-English Dictionary</div>
+        <h3 class="serif">Read With Confidence</h3>
+        <p>166 offline terms, customs, people &amp; places with 1-tap spoken pronunciations, plus 14,197 offline Strong's Greek &amp; Hebrew roots.</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">68 Offline Guides</div>
         <h3 class="serif">Where to Turn</h3>
-        <p>Find immediate biblical encouragement for anxiety, grief, decisions, marriage, strength, and worship—100% offline with verified passages.</p>
+        <p>Verified Scripture passages for anxiety, grief, marriage, forgiveness, guidance, and worship—always ready 100% offline.</p>
       </div>
       <div class="card">
         <div class="card-kicker">Plans, Insights &amp; Games</div>
         <h3 class="serif">Learn &amp; Remember</h3>
-        <p>Explore 15 guided reading plans, 48 illustrated Scripture insights, 280 trivia questions, Connect Thread, and Who Said It?</p>
+        <p>15 guided reading plans, 48 illustrated insights with bespoke oil-painting plates, 280 trivia questions, Connect Thread &amp; Who Said It?</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">Optional Cloud Sync &amp; Friends</div>
+        <h3 class="serif">Study Together</h3>
+        <p>Sync bookmarks, highlights, notes, prayers &amp; trails across devices and share verses or prayer requests privately with accepted friends.</p>
       </div>
       <div class="card">
         <div class="card-kicker">AI Passage Companion</div>
         <h3 class="serif">Ask the Scriptorium</h3>
-        <p>Get instant historical context, cross-references, study questions, and 1-tap chapter outlines grounded in the passage you're reading.</p>
+        <p>Instant historical context, cross-references, study questions &amp; 1-tap chapter outlines grounded in the passage you're reading.</p>
       </div>
     </section>
 
     <section class="promise">
-      <h2 class="serif">Core Scripture Free Forever. Zero Ads.</h2>
+      <h2 class="serif">Privacy First. Zero Ads. Core Scripture Free Forever.</h2>
       <p>
-        Every translation, Cross-Thread, dictionary entry, topical guide, trivia game, and Barry Hays streaming chapter
-        is free forever with zero ads. Optional accounts add cross-device Cloud Sync and a private Friends Verse Inbox,
-        and optional Scriptorium+ helps support AI hosting and future features.
+        Every Bible translation, Cross-Thread, dictionary entry, topical guide, trivia game, and Barry Hays streaming chapter
+        stays 100% free and ad-free forever—no login required. Optional accounts unlock Cloud Sync &amp; Friends, and optional
+        <strong>Scriptorium+</strong> &amp; <strong>Founding Patron</strong> support helps cover AI and cloud sync hosting
+        without ads or paywalling God's Word.
       </p>
     </section>
   </main>
 
   <footer>
     <div>© 2026 CrossThreads Bible · Built for distraction-free Scripture study.</div>
-    <div>
-      <a href="/privacy">Privacy Policy</a> · <a href="/delete-account">Delete Account</a> · <a href="/support">Credits &amp; Support</a>
+    <div class="footer-links">
+      <a href="/privacy">Privacy</a>
+      <a href="/delete-account">Delete Account</a>
+      <a href="/support">Support</a>
+      <a href="mailto:support@crossthreads.app">support@crossthreads.app</a>
     </div>
   </footer>
 </body>
