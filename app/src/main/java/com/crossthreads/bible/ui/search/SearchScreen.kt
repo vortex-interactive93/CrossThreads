@@ -891,20 +891,17 @@ private fun buildHighlightedScriptureText(text: String, query: String) = buildAn
         return@buildAnnotatedString
     }
 
-    val lowerText = text.lowercase(Locale.US)
     val matches = mutableListOf<Pair<Int, Int>>()
 
     for (kw in keywords) {
         val lowerKw = kw.lowercase(Locale.US)
-        var startIndex = 0
-        while (startIndex < lowerText.length) {
-            val found = lowerText.indexOf(lowerKw, startIndex)
-            if (found != -1) {
-                matches.add(Pair(found, found + lowerKw.length))
-                startIndex = found + lowerKw.length
-            } else {
-                break
-            }
+        val pattern = if (lowerKw.length < 4) {
+            """\b${Regex.escape(lowerKw)}s?\b"""
+        } else {
+            """\b${Regex.escape(lowerKw)}[a-z]*\b"""
+        }
+        for (hit in Regex(pattern, RegexOption.IGNORE_CASE).findAll(text)) {
+            matches.add(Pair(hit.range.first, hit.range.last + 1))
         }
     }
 

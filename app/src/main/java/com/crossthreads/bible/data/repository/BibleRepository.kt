@@ -354,42 +354,16 @@ object BibleRepository {
             directKeys.addAll(refResult.map { it.canonicalKey })
         }
 
-        // 2. Full-Text Search across verse texts (with tier ranking)
-        val textResults = searchFullText(cleanQuery, limit * 2)
+        // 2. Whole-word-first, word-boundary-filtered full-text search across the entire Bible
+        val textResults = searchFullText(cleanQuery, limit)
 
-        val rawKeywords = cleanQuery.split(Regex("""\s+"""))
-            .map { it.replace(Regex("""[^\w]"""), "") }
-            .filter { it.length >= 2 }
-
-        val rankedResults = textResults.map { res ->
-            val tier = calculateMatchTier(res.text, cleanQuery, rawKeywords)
-            Pair(tier, res)
-        }.sortedWith(
-            compareBy<Pair<Int, SearchVerseResult>> { it.first }
-        ).map { it.second }
-
-        for (res in rankedResults) {
+        for (res in textResults) {
             if (!directKeys.contains(res.canonicalKey) && results.size < limit) {
                 results.add(res)
             }
         }
 
         results.take(limit)
-    }
-
-    private fun calculateMatchTier(text: String, query: String, keywords: List<String>): Int {
-        val cleanText = text.replace("<wj>", "").replace("</wj>", "").lowercase(Locale.US)
-        val cleanQuery = query.lowercase(Locale.US)
-
-        if (cleanQuery.length >= 3 && cleanText.contains(cleanQuery)) {
-            return 1 // Tier 1: Exact phrase match
-        }
-
-        if (keywords.isNotEmpty() && keywords.all { kw -> cleanText.contains(kw.lowercase(Locale.US)) }) {
-            return 2 // Tier 2: All terms present
-        }
-
-        return 3 // Tier 3: Subset / Stem match
     }
 
     private suspend fun parseDirectReference(query: String): List<SearchVerseResult> {
@@ -482,28 +456,25 @@ object BibleRepository {
     }
 
     private suspend fun searchFullText(query: String, limit: Int): List<SearchVerseResult> = withContext(Dispatchers.IO) {
-        val rawKeywords = query.split(Regex("""\s+"""))
-            .map { it.replace(Regex("""[^\w]"""), "") }
-            .filter { it.length >= 2 }
-
-        if (rawKeywords.isEmpty()) return@withContext emptyList()
+        val compiled = ScriptureSearchMatcher.compile(query) ?: return@withContext emptyList()
 
         val db = helper().getReadableDatabase()
         val conditions = mutableListOf<String>()
         val queryArgs = mutableListOf<String>()
 
-        for (kw in rawKeywords) {
+        for (kw in compiled.keywords) {
             val (sqlClause, args) = buildKeywordCondition(kw)
             conditions.add(sqlClause)
             queryArgs.addAll(args)
         }
 
         val whereSql = conditions.joinToString(" AND ")
-        val sql = "SELECT v.book_id, b.name as book_name, b.testament, v.chapter, v.verse_number, v.text, v.canonical_key, (SELECT COUNT(*) FROM cross_references cr WHERE cr.from_key = v.canonical_key) as thread_count FROM verses v JOIN books b ON v.book_id = b.id WHERE $whereSql ORDER BY b.book_order, v.chapter, v.verse_number LIMIT ?"
+        val sql = "SELECT v.book_id, b.name as book_name, b.testament, v.chapter, v.verse_number, v.text, v.canonical_key FROM verses v JOIN books b ON v.book_id = b.id WHERE $whereSql ORDER BY b.book_order, v.chapter, v.verse_number"
 
-        queryArgs.add(limit.toString())
+        val tier1 = mutableListOf<SearchVerseResult>()
+        val tier2 = mutableListOf<SearchVerseResult>()
+        val tier3 = mutableListOf<SearchVerseResult>()
 
-        val list = mutableListOf<SearchVerseResult>()
         val cursor = db.rawQuery(sql, queryArgs.toTypedArray())
         cursor.use { c ->
             val bIdIdx = c.getColumnIndexOrThrow("book_id")
@@ -513,30 +484,58 @@ object BibleRepository {
             val vNumIdx = c.getColumnIndexOrThrow("verse_number")
             val textIdx = c.getColumnIndexOrThrow("text")
             val keyIdx = c.getColumnIndexOrThrow("canonical_key")
-            val threadIdx = c.getColumnIndexOrThrow("thread_count")
 
             while (c.moveToNext()) {
-                list.add(
+                val rawText = c.getString(textIdx)
+                val tier = compiled.matchTier(rawText) ?: continue
+                val targetBucket = when (tier) {
+                    1 -> tier1
+                    2 -> tier2
+                    else -> tier3
+                }
+                if (targetBucket.size >= limit) continue
+
+                targetBucket.add(
                     SearchVerseResult(
                         bookId = c.getString(bIdIdx),
                         bookName = c.getString(bNameIdx),
                         chapter = c.getInt(chIdx),
                         verseNumber = c.getInt(vNumIdx),
-                        text = c.getString(textIdx),
+                        text = rawText,
                         canonicalKey = c.getString(keyIdx),
-                        threadCount = c.getInt(threadIdx),
+                        threadCount = 0,
                         testament = normalizeTestament(c.getString(testIdx))
                     )
                 )
+
+                if (tier1.size >= limit) break
             }
         }
-        list
+
+        val winners = (tier1 + tier2 + tier3).take(limit)
+        if (winners.isEmpty()) return@withContext emptyList()
+
+        val placeholders = winners.joinToString(",") { "?" }
+        val threadCounts = HashMap<String, Int>(winners.size)
+        val countCursor = db.rawQuery(
+            "SELECT from_key, COUNT(*) FROM cross_references WHERE from_key IN ($placeholders) GROUP BY from_key",
+            winners.map { it.canonicalKey }.toTypedArray()
+        )
+        countCursor.use { cc ->
+            while (cc.moveToNext()) {
+                threadCounts[cc.getString(0)] = cc.getInt(1)
+            }
+        }
+
+        winners.map { res ->
+            res.copy(threadCount = threadCounts[res.canonicalKey] ?: 0)
+        }
     }
 
     private fun buildKeywordCondition(kw: String): Pair<String, List<String>> {
         val clean = kw.lowercase(Locale.US)
-        val stem = getStem(clean)
-        return if (stem != null && stem != clean && stem.length >= 3) {
+        val stem = ScriptureSearchMatcher.getStem(clean)
+        return if (stem != null && stem != clean && stem.length >= 4) {
             Pair("(v.text LIKE ? OR v.text LIKE ?)", listOf("%$clean%", "%$stem%"))
         } else {
             Pair("v.text LIKE ?", listOf("%$clean%"))
@@ -552,8 +551,48 @@ object BibleRepository {
             else -> "OT"
         }
     }
+}
 
-    private fun getStem(word: String): String? {
+/**
+ * Pure-Kotlin whole-word / word-boundary search ranker & filter.
+ * Prevents substring false positives such as "Abba" matching "Sabbath", "sin" matching "business",
+ * or "amen" matching "lament" while still supporting natural word-start inflections.
+ */
+object ScriptureSearchMatcher {
+
+    class CompiledQuery internal constructor(
+        val keywords: List<String>,
+        private val phraseRegex: Regex?,
+        private val exactWordRegexes: List<Regex>,
+        private val prefixOrStemRegexes: List<List<Regex>>
+    ) {
+        /**
+         * Returns 1 (exact whole-word/phrase), 2 (all exact whole words), 3 (word-start/stem match),
+         * or null if any keyword only matched mid-word.
+         */
+        fun matchTier(rawText: String): Int? {
+            val clean = stripVerseTags(rawText)
+            if (phraseRegex != null && phraseRegex.containsMatchIn(clean)) {
+                return 1
+            }
+            if (exactWordRegexes.all { it.containsMatchIn(clean) }) {
+                return if (keywords.size == 1) 1 else 2
+            }
+            if (prefixOrStemRegexes.all { options -> options.any { it.containsMatchIn(clean) } }) {
+                return 3
+            }
+            return null
+        }
+    }
+
+    fun stripVerseTags(raw: String): String = raw.replace("<wj>", "").replace("</wj>", "")
+
+    fun extractKeywords(query: String): List<String> = query
+        .split(Regex("""\s+"""))
+        .map { it.replace(Regex("""[^\w]"""), "").lowercase(Locale.US) }
+        .filter { it.length >= 2 }
+
+    fun getStem(word: String): String? {
         if (word.length < 5) return null
         return when {
             word.endsWith("ing") && word.length > 5 -> word.dropLast(3)
@@ -563,5 +602,51 @@ object BibleRepository {
             word.endsWith("s") && !word.endsWith("ss") && word.length > 5 -> word.dropLast(1)
             else -> null
         }
+    }
+
+    fun compile(query: String): CompiledQuery? {
+        val keywords = extractKeywords(query)
+        if (keywords.isEmpty()) return null
+
+        val phraseRegex = if (keywords.size > 1) {
+            val pattern = keywords.joinToString("""\W+""") { Regex.escape(it) }
+            Regex("""\b$pattern\b""", RegexOption.IGNORE_CASE)
+        } else {
+            null
+        }
+
+        val exactWordRegexes = keywords.map { kw ->
+            Regex("""\b${Regex.escape(kw)}\b""", RegexOption.IGNORE_CASE)
+        }
+
+        val prefixOrStemRegexes = keywords.map { kw ->
+            val options = mutableListOf<Regex>()
+            if (kw.length < 4) {
+                options.add(Regex("""\b${Regex.escape(kw)}s?\b""", RegexOption.IGNORE_CASE))
+            } else {
+                options.add(Regex("""\b${Regex.escape(kw)}[a-z]*\b""", RegexOption.IGNORE_CASE))
+                val stem = getStem(kw)
+                if (stem != null && stem != kw && stem.length >= 4) {
+                    options.add(Regex("""\b${Regex.escape(stem)}[a-z]*\b""", RegexOption.IGNORE_CASE))
+                }
+            }
+            options
+        }
+
+        return CompiledQuery(
+            keywords = keywords,
+            phraseRegex = phraseRegex,
+            exactWordRegexes = exactWordRegexes,
+            prefixOrStemRegexes = prefixOrStemRegexes
+        )
+    }
+
+    fun calculateMatchTier(
+        rawText: String,
+        query: String,
+        keywords: List<String> = extractKeywords(query)
+    ): Int? {
+        val compiled = if (keywords.isEmpty()) null else compile(keywords.joinToString(" "))
+        return compiled?.matchTier(rawText)
     }
 }

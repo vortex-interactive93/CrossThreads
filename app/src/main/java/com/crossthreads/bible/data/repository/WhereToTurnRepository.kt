@@ -76,6 +76,17 @@ data class WhereToTurnGuide(
  */
 object WhereToTurnMatcher {
 
+    private fun containsWord(text: String, term: String): Boolean {
+        val cleanTerm = term.trim()
+        if (cleanTerm.isEmpty()) return false
+        val pattern = if (cleanTerm.length < 4) {
+            """\b${Regex.escape(cleanTerm)}s?\b"""
+        } else {
+            """\b${Regex.escape(cleanTerm)}"""
+        }
+        return Regex(pattern, RegexOption.IGNORE_CASE).containsMatchIn(text)
+    }
+
     fun matchGuides(
         guides: List<WhereToTurnGuide>,
         query: String,
@@ -90,20 +101,20 @@ object WhereToTurnMatcher {
                 var score = 0
                 val titleLower = guide.title.lowercase(Locale.US)
                 val shortLower = guide.shortLabel.lowercase(Locale.US)
-                if (shortLower == clean || titleLower.contains(clean)) score += 6
+                if (shortLower == clean || containsWord(titleLower, clean)) score += 6
                 if (guide.keywords.contains(clean)) score += 6
-                if (guide.openingReflection.lowercase(Locale.US).contains(clean)) score += 2
+                if (containsWord(guide.openingReflection, clean)) score += 2
 
                 tokens.forEach { tok ->
                     if (guide.keywords.contains(tok)) {
                         score += 4
-                    } else if (guide.keywords.any { kw -> kw.contains(tok) || (kw.length >= 4 && tok.startsWith(kw)) }) {
+                    } else if (guide.keywords.any { kw -> containsWord(kw, tok) || (kw.length >= 4 && tok.startsWith(kw)) }) {
                         score += 2
                     }
-                    if (shortLower.contains(tok) || titleLower.contains(tok)) {
+                    if (containsWord(shortLower, tok) || containsWord(titleLower, tok)) {
                         score += 2
                     }
-                    if (guide.sections.any { it.heading.lowercase(Locale.US).contains(tok) }) {
+                    if (guide.sections.any { containsWord(it.heading, tok) }) {
                         score += 1
                     }
                 }
