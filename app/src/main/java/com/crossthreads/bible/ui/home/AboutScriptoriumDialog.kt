@@ -217,7 +217,9 @@ fun AboutScriptoriumDialog(
                             AttributionCard(
                                 icon = Icons.Default.PrivacyTip,
                                 title = "Optional Accounts & Privacy First",
-                                body = "Core Scripture reading, Cross-Threads, Dictionary, Guides, Trivia, and streaming audio require no login and show zero ads. If you optionally sign in for Cloud Sync & Friends, your passphrase is stored only as a salted PBKDF2 hash and you can permanently delete your account anytime from Home → Account → Delete Account. When you tap Ask the Scriptorium, only the selected verse reference and question are sent to generate the study note."
+                                body = "• No login, zero ads: All core Bible reading, Cross-Threads, Dictionary, Guides, Trivia, and streaming audio work with no account required.\n" +
+                                    "• Private optional accounts: If you sign in for Cloud Sync & Friends, your password is protected with one-way encryption (never readable by anyone) and you can permanently delete your account anytime in Home → Account → Delete Account.\n" +
+                                    "• Minimal AI requests: When you use Ask the Scriptorium, only the selected verse and your question are sent to generate your study note."
                             )
                         }
 
