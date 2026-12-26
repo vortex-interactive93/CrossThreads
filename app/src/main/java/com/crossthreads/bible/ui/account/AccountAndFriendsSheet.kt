@@ -452,6 +452,9 @@ fun AccountAndFriendsSheet(
                                             value = emailInput,
                                             onValueChange = { emailInput = it },
                                             label = { Text("Email (optional)") },
+                                            supportingText = {
+                                                Text("Saved for future recovery · No verification email sent yet")
+                                            },
                                             singleLine = true,
                                             keyboardOptions = KeyboardOptions(
                                                 keyboardType = KeyboardType.Email,

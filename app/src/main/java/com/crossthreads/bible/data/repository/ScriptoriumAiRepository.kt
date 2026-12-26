@@ -62,7 +62,7 @@ class ScriptoriumAiRepository(context: Context) {
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     companion object {
-        const val AI_ENDPOINT_URL = "https://crossthreads-ai.crossthreads-audio.workers.dev/ask"
+        const val AI_ENDPOINT_URL = "https://ai.crossthreads.app/ask"
         private const val PREFS_NAME = "crossthreads_ai_prefs"
         private const val KEY_DEVICE_ID = "anon_device_id"
         private const val KEY_CACHE_PREFIX = "resp_"

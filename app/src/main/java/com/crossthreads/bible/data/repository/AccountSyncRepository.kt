@@ -97,7 +97,7 @@ class AccountSyncRepository(context: Context) {
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     companion object {
-        const val SYNC_BASE_URL = "https://crossthreads-sync.crossthreads-audio.workers.dev"
+        const val SYNC_BASE_URL = "https://sync.crossthreads.app"
         private const val PREFS_NAME = "crossthreads_account_prefs"
         private const val KEY_TOKEN = "session_token"
         private const val KEY_USER_ID = "user_id"

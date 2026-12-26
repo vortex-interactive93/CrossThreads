@@ -22,7 +22,7 @@ class StudioAudioRepository(context: Context) {
     private val cacheDir: File = File(context.applicationContext.filesDir, "audio_cache/$BSB_HAYS_PREFIX")
 
     companion object {
-        const val STUDIO_AUDIO_BASE_URL = "https://pub-a74df8e6f94c4fba819a4703112d37bf.r2.dev"
+        const val STUDIO_AUDIO_BASE_URL = "https://audio.crossthreads.app"
         const val BSB_HAYS_PREFIX = "bsb_hays"
         const val NARRATOR_LABEL_STUDIO = "Barry Hays · BSB Studio"
         const val NARRATOR_LABEL_OFFLINE_TTS = "Offline Voice"

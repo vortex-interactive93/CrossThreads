@@ -8,7 +8,7 @@ class StudioAudioRepositoryTest {
     @Test
     fun buildChapterUrl_formatsCanonicalR2Path() {
         assertEquals(
-            "https://pub-a74df8e6f94c4fba819a4703112d37bf.r2.dev/bsb_hays/JHN/4.m4a",
+            "https://audio.crossthreads.app/bsb_hays/JHN/4.m4a",
             StudioAudioRepository.buildChapterUrl("JHN", 4)
         )
     }
@@ -16,7 +16,7 @@ class StudioAudioRepositoryTest {
     @Test
     fun buildChapterUrl_normalizesCaseAndWhitespace() {
         assertEquals(
-            "https://pub-a74df8e6f94c4fba819a4703112d37bf.r2.dev/bsb_hays/GEN/1.m4a",
+            "https://audio.crossthreads.app/bsb_hays/GEN/1.m4a",
             StudioAudioRepository.buildChapterUrl(" gen ", 1)
         )
     }
