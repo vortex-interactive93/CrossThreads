@@ -306,7 +306,7 @@ fun SoundscapeSheet(
                         // Offline Footer Caption
                         item(key = "soundscape_offline_caption") {
                             Text(
-                                text = "100% offline procedural audio · Plays gently beneath Quiet Time & Read Aloud",
+                                text = "100% offline studio stereo loops · Plays gently beneath Quiet Time & Read Aloud",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
                                 modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)

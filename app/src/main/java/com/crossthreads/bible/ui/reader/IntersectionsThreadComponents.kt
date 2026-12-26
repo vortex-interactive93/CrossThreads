@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.CrossReference
+import com.crossthreads.bible.data.repository.ThreadConnectionClassifier
+import com.crossthreads.bible.data.repository.ThreadConnectionType
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.ThemeMode
@@ -131,15 +133,45 @@ internal fun CrossReferenceCard(
     targetVerse: BibleVerse,
     currentTheme: ThemeMode,
     wordsOfChristEnabled: Boolean,
+    originCanonicalKey: String = originBookId,
+    originPlainText: String = "",
     onJumpToVerse: () -> Unit,
     onOpenSideBySide: (() -> Unit)? = null
 ) {
     val wordsOfChristColor = getWordsOfChristColor(currentTheme)
-    val (badgeLabel, isKeyThread) = getThreadRelationshipBadge(originBookId, targetVerse.bookId, ref.votes)
+    val classification = remember(originCanonicalKey, targetVerse.canonicalKey, ref.votes, originPlainText, targetVerse.plainText) {
+        ThreadConnectionClassifier.classify(
+            originCanonicalKey = originCanonicalKey,
+            targetCanonicalKey = targetVerse.canonicalKey,
+            votes = ref.votes,
+            originText = originPlainText,
+            targetText = targetVerse.plainText
+        )
+    }
+    val badgeLabel = classification.label
+    val isKeyThread = classification.isProminent
 
-    val badgeBgColor = if (isKeyThread) AntiqueGold.copy(alpha = 0.22f) else AntiqueGold.copy(alpha = 0.12f)
-    val badgeBorderColor = if (isKeyThread) AntiqueGold.copy(alpha = 0.6f) else AntiqueGold.copy(alpha = 0.35f)
-    val badgeTextColor = if (isKeyThread) AntiqueGold else MaterialTheme.colorScheme.onSurface
+    val badgeBgColor = when (classification.type) {
+        ThreadConnectionType.DIRECT_QUOTE -> AntiqueGold.copy(alpha = 0.28f)
+        ThreadConnectionType.ALLUSION_ECHO,
+        ThreadConnectionType.GOSPEL_PARALLEL -> AntiqueGold.copy(alpha = 0.20f)
+        ThreadConnectionType.TESTAMENT_PARALLEL -> AntiqueGold.copy(alpha = 0.14f)
+        ThreadConnectionType.THEMATIC -> MaterialTheme.colorScheme.surfaceVariant
+    }
+    val badgeBorderColor = when (classification.type) {
+        ThreadConnectionType.DIRECT_QUOTE -> AntiqueGold
+        ThreadConnectionType.ALLUSION_ECHO,
+        ThreadConnectionType.GOSPEL_PARALLEL -> AntiqueGold.copy(alpha = 0.6f)
+        ThreadConnectionType.TESTAMENT_PARALLEL -> AntiqueGold.copy(alpha = 0.38f)
+        ThreadConnectionType.THEMATIC -> MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+    }
+    val badgeTextColor = if (classification.type == ThreadConnectionType.THEMATIC) {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    } else if (isKeyThread) {
+        AntiqueGold
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
 
     Surface(
         shape = RoundedCornerShape(14.dp),
@@ -176,7 +208,7 @@ internal fun CrossReferenceCard(
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = if (isKeyThread) FontWeight.Bold else FontWeight.SemiBold,
                         color = badgeTextColor,
-                        fontSize = 10.5.sp,
+                        fontSize = 11.sp,
                         modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.5.dp)
                     )
                 }

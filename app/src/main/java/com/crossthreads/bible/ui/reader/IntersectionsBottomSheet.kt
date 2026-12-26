@@ -506,6 +506,8 @@ fun IntersectionsPaneContent(
                     targetVerse = targetVerse,
                     currentTheme = currentTheme,
                     wordsOfChristEnabled = wordsOfChristEnabled,
+                    originCanonicalKey = verse.canonicalKey,
+                    originPlainText = verse.plainText,
                     onJumpToVerse = {
                         onJumpToVerse(
                             targetVerse.bookId,

@@ -66,6 +66,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crossthreads.bible.data.model.BibleVerse
 import com.crossthreads.bible.data.model.CrossReference
+import com.crossthreads.bible.data.repository.ThreadConnectionClassifier
+import com.crossthreads.bible.data.repository.ThreadConnectionType
 import com.crossthreads.bible.ui.theme.AntiqueGold
 import com.crossthreads.bible.ui.theme.ScriptureFontFamily
 import com.crossthreads.bible.ui.theme.goldLeafFoilBorder
@@ -360,11 +362,18 @@ internal fun CrossThreadGraphCard(
 
             // Selected Node Preview Panel
             if (selectedNode != null) {
-                val (badgeLabel, _) = getThreadRelationshipBadge(
-                    anchorVerse.bookId,
-                    selectedNode.verse.bookId,
-                    selectedNode.ref.votes
+                val classification = ThreadConnectionClassifier.classify(
+                    originCanonicalKey = anchorVerse.canonicalKey,
+                    targetCanonicalKey = selectedNode.verse.canonicalKey,
+                    votes = selectedNode.ref.votes,
+                    originText = anchorVerse.plainText,
+                    targetText = selectedNode.verse.plainText
                 )
+                val badgeLabel = classification.label
+                val badgeAccentColor = when (classification.type) {
+                    ThreadConnectionType.DIRECT_QUOTE -> AntiqueGold
+                    else -> if (selectedNode.isOldTestament) OtThreadColor else NtThreadColor
+                }
                 Surface(
                     shape = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp),
                     color = Color(0xFF151417),
@@ -388,14 +397,17 @@ internal fun CrossThreadGraphCard(
                             )
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = (if (selectedNode.isOldTestament) OtThreadColor else NtThreadColor).copy(alpha = 0.18f)
+                                color = badgeAccentColor.copy(alpha = if (classification.type == ThreadConnectionType.DIRECT_QUOTE) 0.28f else 0.18f),
+                                border = if (classification.type == ThreadConnectionType.DIRECT_QUOTE) {
+                                    BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.75f))
+                                } else null
                             ) {
                                 Text(
                                     text = badgeLabel,
                                     style = MaterialTheme.typography.labelSmall,
-                                    fontSize = 9.5.sp,
+                                    fontSize = 10.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (selectedNode.isOldTestament) OtThreadColor else HighlightThreadColor,
+                                    color = if (selectedNode.isOldTestament && classification.type != ThreadConnectionType.DIRECT_QUOTE) OtThreadColor else HighlightThreadColor,
                                     modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                                 )
                             }

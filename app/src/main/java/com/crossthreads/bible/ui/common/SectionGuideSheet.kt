@@ -158,7 +158,7 @@ private fun stepsForSection(section: GuideSection): List<GuideStep> = when (sect
             id = "tap_verse",
             icon = Icons.Default.Hub,
             title = "Tap Any Verse to Go Deeper",
-            description = "Tapping any verse opens Scripture Intersections: cross-thread connections, study notes, highlights, and personal reflections."
+            description = "Tapping any verse opens Scripture Intersections—labeled clearly as Direct OT Quote, Allusion, Parallel, or Thematic Link—plus study notes, highlights, and personal reflections."
         ),
         GuideStep(
             id = "audio_highlight",
