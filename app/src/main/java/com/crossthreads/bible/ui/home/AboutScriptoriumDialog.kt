@@ -209,7 +209,9 @@ fun AboutScriptoriumDialog(
                             AttributionCard(
                                 icon = Icons.Default.AutoAwesome,
                                 title = "Ask the Scriptorium (AI Study Aid)",
-                                body = "AI study reflections and chapter outlines are generated on demand from the verse you open. AI responses are study aids—never a replacement for Scripture, prayer, or your local church. Use the \"Report inaccurate response\" option in any AI sheet to flag issues."
+                                body = "• Generated on request: Study reflections and chapter outlines are created only when you ask, grounded in the passage you're reading.\n" +
+                                    "• A helpful aid, not an authority: AI notes are study companions—never a replacement for Scripture, prayer, or fellowship in your local church.\n" +
+                                    "• Help keep it accurate: Spot something off? Tap \"Report inaccurate response\" at the bottom of any AI note to flag it."
                             )
                         }
 
